@@ -1,0 +1,86 @@
+id: gleichgewicht
+titel: Chemisches Gleichgewicht
+bereich: reaktionen
+grad: 3
+teaser: Drück ein braunes Gas zusammen und sieh zu, wie sich das Gleichgewicht wehrt.
+stichworte: [Gleichgewicht, Massenwirkungsgesetz, Le Chatelier, Gleichgewichtskonstante, umkehrbar, Hinreaktion, Rückreaktion, Haber-Bosch, dynamisch, Druck]
+fragen: ['Kann eine Reaktion rückwärts laufen?', 'Warum hört eine Reaktion auf, obwohl noch Stoff da ist?', 'Was sagt das Prinzip von Le Chatelier?', 'Wie wird Ammoniak hergestellt?']
+personen: [{ name: 'Cato Guldberg und Peter Waage', rolle: 'Stellten 1864 das Massenwirkungsgesetz auf.' }, { name: 'Henri Le Chatelier', rolle: 'Formulierte in den 1880er Jahren, wie ein Gleichgewicht auf Störungen reagiert.' }]
+simulationen: [{ id: gleichgewicht, titel: 'Stickstoffoxide im Zylinder' }]
+was: |
+  Viele Reaktionen laufen in beide Richtungen. Im Zylinder zerfällt farbloses $\mathrm{N_2O_4}$ in braunes $\mathrm{NO_2}$, und gleichzeitig bildet es sich wieder zurück. Irgendwann ändert sich nichts mehr, obwohl beide Reaktionen weiterlaufen. Verändere Temperatur und Volumen und beobachte die Farbe.
+warum: |
+  Am Anfang ist nur ein Stoff da, also läuft nur die Hinreaktion. Je mehr Produkt entsteht, desto öfter läuft die Rückreaktion. Irgendwann sind beide **gleich schnell**. Dann bleibt die Menge jedes Stoffs gleich. Das nennt man **dynamisches Gleichgewicht**.
+  Störst du es, verschiebt es sich so, dass die Störung kleiner wird. Das ist das **Prinzip von Le Chatelier**. Erwärmst du, gewinnt die Richtung, die Wärme verbraucht. Drückst du zusammen, gewinnt die Seite mit weniger Gasteilchen.
+vorstellung: |
+  Zwei Kinder werfen Äpfel über einen Zaun, eines in jede Richtung. Liegen drüben mehr Äpfel, findet das Kind dort schneller einen zum Werfen. Bald fliegen in beide Richtungen gleich viele. Die Haufen bleiben gleich groß, müssen aber nicht gleich viele Äpfel haben.
+alltag: |
+  - In der geschlossenen Sprudelflasche sind gelöstes und gasförmiges $\mathrm{CO_2}$ im Gleichgewicht. Öffnest du sie, sinkt der Druck, und Gas perlt aus.
+  - Im Blut bindet Hämoglobin Sauerstoff in der Lunge und gibt ihn in den Muskeln wieder ab. Beides ist dasselbe Gleichgewicht.
+  - Beim **Haber-Bosch-Verfahren** entsteht Ammoniak für Dünger. Hoher Druck hilft dem Gleichgewicht, Wärme und Eisenkatalysator bringen das nötige Tempo.
+wissenschaft: |
+  Für $a\,\mathrm{A} + b\,\mathrm{B} \rightleftharpoons c\,\mathrm{C} + d\,\mathrm{D}$ hat der Quotient aus Produkten und Ausgangsstoffen im Gleichgewicht bei fester Temperatur immer denselben Wert $K$. Ist der momentane Quotient $Q$ kleiner als $K$, läuft die Reaktion weiter nach rechts, sonst nach links.
+  Druck und Konzentration verschieben die Lage, ändern aber $K$ nicht. Nur die **Temperatur** ändert $K$. Bei $\mathrm{N_2O_4 \rightleftharpoons 2\,NO_2}$ mit $\Delta H = +57{,}2$ kJ/mol steigt $K_p$ zwischen 298 K und 340 K von 0,14 auf 2,5.
+  Ein Katalysator beschleunigt beide Richtungen gleich stark. $K$ hängt direkt mit der [freien Enthalpie](thema:gibbs-energie) zusammen: $\Delta G^\circ = -RT \ln K$.
+formeln:
+  - id: massenwirkungsgesetz
+    name: Massenwirkungsgesetz
+    latex: 'K_c = \frac{c(\mathrm{C})^c \cdot c(\mathrm{D})^d}{c(\mathrm{A})^a \cdot c(\mathrm{B})^b}'
+    aussage: Produkte geteilt durch Ausgangsstoffe, jede Konzentration hoch ihren Koeffizienten.
+    variablen:
+      - { s: 'K_c', name: 'Gleichgewichtskonstante', einheit: 'je nach Reaktion' }
+      - { s: 'c(\mathrm{A}),\ c(\mathrm{B})', name: 'Konzentrationen der Ausgangsstoffe im Gleichgewicht', einheit: 'mol/L' }
+      - { s: 'c(\mathrm{C}),\ c(\mathrm{D})', name: 'Konzentrationen der Produkte im Gleichgewicht', einheit: 'mol/L' }
+      - { s: 'a, b, c, d', name: 'Koeffizienten der Reaktionsgleichung' }
+    gueltig: 'Nur im Gleichgewicht und bei einer festen Temperatur. Exakt ist $K$ mit Aktivitäten definiert und hat dann keine Einheit. Reine Feststoffe und das Lösungsmittel zählen als 1.'
+    beispiel: 'Für $\mathrm{N_2 + 3\,H_2 \rightleftharpoons 2\,NH_3}$ gilt $K_c = c(\mathrm{NH_3})^2 / (c(\mathrm{N_2}) \cdot c(\mathrm{H_2})^3)$.'
+  - id: gleichgewicht-n2o4
+    name: Konstante für Distickstofftetroxid
+    latex: 'K_c = \frac{c(\mathrm{NO_2})^2}{c(\mathrm{N_2O_4})}'
+    aussage: Die Konzentration von NO₂ steht im Quadrat, weil aus einem Teilchen zwei werden.
+    variablen:
+      - { s: 'K_c', name: 'Gleichgewichtskonstante', einheit: 'mol/L' }
+      - { s: 'c(\mathrm{NO_2})', name: 'Konzentration von Stickstoffdioxid', einheit: 'mol/L', key: x, wert: 0.0094 }
+      - { s: 'c(\mathrm{N_2O_4})', name: 'Konzentration von Distickstofftetroxid', einheit: 'mol/L', key: y, wert: 0.0153 }
+    rechner: { ausdruck: 'x^2/y', s: 'K_c', einheit: 'mol/L' }
+    gueltig: Für ideale Gase im Gleichgewicht. Bei 25 °C beträgt der Wert rund 0,0058 mol/L.
+    beispiel: 'Die Startwerte sind die Konzentrationen aus der Simulation bei 298 K und 5 L.'
+herleitung:
+  titel: Vom Tempo zum Massenwirkungsgesetz
+  annahmen: ['Hin- und Rückreaktion sind einzelne Elementarschritte.', 'Die Temperatur bleibt gleich.']
+  schritte:
+    - { text: 'Ein $\mathrm{N_2O_4}$ zerfällt allein. Das Tempo hängt nur von seiner Konzentration ab.', latex: 'v_\mathrm{hin} = k_1 \cdot c(\mathrm{N_2O_4})' }
+    - { text: 'Für den Rückweg müssen sich zwei $\mathrm{NO_2}$ treffen. Deshalb steht hier ein Quadrat.', latex: 'v_\mathrm{rück} = k_2 \cdot c(\mathrm{NO_2})^2' }
+    - { text: 'Im Gleichgewicht sind beide gleich schnell.', latex: 'k_1 \cdot c(\mathrm{N_2O_4}) = k_2 \cdot c(\mathrm{NO_2})^2' }
+    - { text: 'Bring die Konzentrationen auf eine Seite. Links stehen nur Konstanten, also ist auch der Bruch konstant.', latex: '\frac{k_1}{k_2} = \frac{c(\mathrm{NO_2})^2}{c(\mathrm{N_2O_4})} = K_c' }
+  ergebnis: Die Gleichgewichtskonstante vergleicht das Tempo hin und zurück. Das Gesetz gilt auch für Reaktionen mit vielen Schritten. Dort begründet man es über die freie Enthalpie.
+fehler:
+  - { falsch: 'Im Gleichgewicht steht die Reaktion still.', richtig: 'Beide Richtungen laufen weiter, nur gleich schnell. Man sieht es bloß nicht.' }
+  - { falsch: 'Im Gleichgewicht liegen gleich viel Ausgangsstoff und Produkt vor.', richtig: 'Gleich sind die Geschwindigkeiten. Die Mengen können sich um viele Zehnerpotenzen unterscheiden.' }
+  - { falsch: 'Mehr Druck ändert die Gleichgewichtskonstante.', richtig: 'Druck verschiebt nur die Lage. Die Konstante ändert sich allein mit der Temperatur.' }
+gefahr: Stickstoffdioxid ist giftig und ätzend. Es entsteht auch in Dieselabgasen. Die Reaktion gehört nur in geschlossenen Gefäßen in geschulte Hände.
+versuche:
+  - { titel: 'Von links starten', auftrag: 'Warte, bis die Kurven waagrecht sind. Wie viel ist zerfallen?', werte: { T: 298, V: 5, start: n2o4 }, beobachtung: 'Rund 24 Prozent. Danach bleibt die Farbe gleich, obwohl ständig Teilchen zerfallen und sich neu bilden.' }
+  - { titel: 'Von rechts starten', auftrag: 'Jetzt ist am Anfang nur NO₂ da. Wo endet es?', werte: { T: 298, V: 5, start: no2 }, beobachtung: 'Beim selben Ergebnis. Es ist egal, von welcher Seite man kommt.' }
+  - { titel: 'Heiß', auftrag: 'Was macht Wärme mit der Farbe?', werte: { T: 360, V: 5, start: n2o4 }, beobachtung: 'Das Gas wird dunkelbraun. Der Zerfall verbraucht Wärme, deshalb verschiebt sich das Gleichgewicht zu NO₂.' }
+  - { titel: 'Zusammendrücken', auftrag: 'Verkleinere das Volumen auf 1 L. Welcher Anteil ist jetzt zerfallen?', werte: { T: 298, V: 1, start: n2o4 }, beobachtung: 'Nur noch rund 11 Prozent. Weniger Teilchen brauchen weniger Platz, also gewinnt N₂O₄. Dunkler wirkt das Gas trotzdem, weil alles dichter gepackt ist.' }
+quiz:
+  - frage: 'Was gilt im chemischen Gleichgewicht?'
+    grad: 1
+    antworten: [{ t: 'Hin- und Rückreaktion sind gleich schnell', richtig: true, weil: 'Darum ändern sich die Mengen nicht mehr.' }, { t: 'Beide Reaktionen haben aufgehört', weil: 'Es ist ein dynamisches Gleichgewicht, beide laufen weiter.' }, { t: 'Alle Stoffe haben dieselbe Konzentration', weil: 'Das wäre Zufall. Die Konstante legt nur das Verhältnis fest.' }]
+  - frage: 'Bei $\mathrm{N_2 + 3\,H_2 \rightleftharpoons 2\,NH_3}$ wird der Druck erhöht. Wohin verschiebt sich das Gleichgewicht?'
+    grad: 2
+    antworten: [{ t: 'Zum Ammoniak', richtig: true, weil: 'Rechts sind es zwei Gasteilchen, links vier.' }, { t: 'Zu Stickstoff und Wasserstoff', weil: 'Dort wären es mehr Gasteilchen, der Druck stiege weiter.' }, { t: 'Gar nicht', weil: 'Das gilt nur, wenn auf beiden Seiten gleich viele Gasteilchen stehen.' }]
+  - frage: 'Im Gleichgewicht sind $c(\mathrm{NO_2}) = 0{,}02$ mol/L und $c(\mathrm{N_2O_4}) = 0{,}08$ mol/L. Wie groß ist $K_c$?'
+    grad: 2
+    ergebnis: 0.005
+    einheit: mol/L
+    weil: '$0{,}02^2 / 0{,}08 = 0{,}005$.'
+  - frage: 'Wodurch ändert sich der Zahlenwert von $K$?'
+    grad: 3
+    antworten: [{ t: 'Durch die Temperatur', richtig: true, weil: 'Wärme beschleunigt Hin- und Rückreaktion unterschiedlich stark.' }, { t: 'Durch einen Katalysator', weil: 'Er beschleunigt beide Richtungen um denselben Faktor.' }, { t: 'Durch mehr Ausgangsstoff', weil: 'Die Lage verschiebt sich, bis derselbe Wert wieder erreicht ist.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 13: Fundamental Equilibrium Concepts', url: 'https://openstax.org/books/chemistry-2e/pages/13-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: chemical equilibrium', url: 'https://goldbook.iupac.org/terms/view/C01023' }
+  - { titel: 'PubChem: Nitrogen dioxide', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/Nitrogen-dioxide', hinweis: 'Eigenschaften und Gefahren.' }
+verbindungen: [{ zu: reaktionsgeschwindigkeit, warum: 'Gleichgewicht heißt gleiches Tempo in beide Richtungen.' }, { zu: gibbs-energie, warum: 'Sie legt fest, wo das Gleichgewicht liegt.' }, { zu: saeuren-und-basen, warum: 'Schwache Säuren reagieren nur bis zum Gleichgewicht.' }, { zu: puffer, warum: 'Ein Gleichgewicht, das den pH-Wert festhält.' }]

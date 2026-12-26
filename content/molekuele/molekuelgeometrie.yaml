@@ -1,0 +1,86 @@
+id: molekuelgeometrie
+titel: Die Form der Moleküle
+bereich: molekuele
+grad: 2
+teaser: Elektronenpaare gehen sich aus dem Weg. Daraus entsteht die Form jedes Moleküls.
+stichworte: [VSEPR, EPA-Modell, Elektronenpaarabstoßung, Molekülgeometrie, Tetraeder, Bindungswinkel, gewinkelt, trigonal planar, oktaedrisch, freies Elektronenpaar, Raumstruktur]
+fragen: ['Warum ist Wasser gewinkelt?', 'Was ist das VSEPR-Modell?', 'Warum hat Methan 109,5 Grad?', 'Wie bestimmt man die Form eines Moleküls?']
+personen: [{ name: 'Ronald Gillespie und Ronald Nyholm', rolle: 'Machten 1957 aus älteren Ideen das VSEPR-Modell.' }]
+simulationen: [{ id: vsepr, titel: 'Elektronenpaare suchen Platz' }, { id: molekuel, titel: 'Echte Moleküle in 3D' }]
+was: |
+  Auf Papier sieht Methan aus wie ein flaches Kreuz. In Wirklichkeit ist es ein Tetraeder. Der Grund ist einfach: Elektronenpaare stoßen sich ab und rücken so weit auseinander wie möglich. Stell ein, wie viele Paare es gibt, und sieh zu, wie sie ihren Platz finden.
+warum: |
+  Elektronen sind negativ und stoßen sich ab. Die Paare um ein Atom verteilen sich deshalb so, dass sie möglichst großen Abstand haben. Zwei Paare zeigen in entgegengesetzte Richtungen, drei bilden ein flaches Dreieck, vier einen **Tetraeder**.
+  **Freie Elektronenpaare** brauchen mehr Platz als bindende. Sie drücken die Bindungen enger zusammen. Darum hat Methan 109,5°, Ammoniak 106,7° und Wasser nur 104,5°.
+  Für den Namen der Form schaut man nur auf die Atome. Die freien Paare sieht man nicht, ihre Wirkung schon.
+vorstellung: |
+  Knote vier Luftballons am Ende zusammen. Sie ordnen sich ganz von selbst zu einem Tetraeder. Mit dreien bekommst du ein flaches Dreieck, mit sechsen einen Oktaeder. Ist ein Ballon besonders dick, drückt er die anderen zur Seite. Das ist das freie Elektronenpaar.
+alltag: |
+  - Weil Wasser gewinkelt ist, ist es polar. Nur deshalb ist es bei Zimmertemperatur flüssig und löst Salz.
+  - Duftstoffe passen in Riechrezeptoren wie ein Schlüssel ins Schloss. Schon eine andere Form riecht anders.
+  - Viele Medikamente wirken nur, weil ihre Form genau in eine Tasche eines Eiweißes passt.
+wissenschaft: |
+  Das Modell heißt **VSEPR** oder auf Deutsch EPA-Modell. Du zählst Bindungspartner und freie Paare am Zentralatom. Mehrfachbindungen zählen wie ein einziges Paar, brauchen aber etwas mehr Raum. Bei fünf Paaren sitzen freie Paare immer in der Ebene, weil sie dort nur zwei nahe Nachbarn im rechten Winkel haben. So entstehen Wippe, T-Form und lineare Form.
+  Das Modell ist eine Faustregel mit erstaunlich guter Trefferquote. Es erklärt aber nicht alles. [Schwefelwasserstoff](molekuel:h2s) hat 92° statt knapp 109°. Dort bindet Schwefel vor allem mit fast reinen p-Orbitalen. Auch bei vielen Übergangsmetallen versagt das Modell.
+  In der Quantenmechanik ist die Form einfach die Anordnung der Kerne mit der kleinsten Gesamtenergie.
+formeln:
+  - id: gleichmaessiger-winkel
+    name: Winkel bei gleichmäßiger Verteilung
+    latex: '\cos\theta = -\frac{1}{n-1}'
+    aussage: Für zwei, drei oder vier gleiche Paare folgt der Winkel aus reiner Geometrie.
+    variablen: [{ s: '\theta', name: 'Winkel zwischen zwei Bindungen', einheit: '°' }, { s: 'n', name: 'Anzahl der Paare: 2, 3 oder 4', key: n, wert: 4 }]
+    rechner: { ausdruck: 'deg(acos(-1/(n-1)))', s: '\theta', einheit: '°' }
+    gueltig: 'Nur wenn alle Winkel gleich sind, also für 2, 3 und 4 gleiche Paare ohne freie Paare. Fünf Punkte lassen sich auf einer Kugel nicht mehr völlig gleichmäßig verteilen, bei sechs gibt es 90° und 180°.'
+    beispiel: 'Vier Paare: $\cos\theta = -1/3$, also $\theta = 109{,}5°$.'
+  - id: dipol-gewinkelt
+    name: Dipolmoment eines gewinkelten Moleküls
+    latex: '\mu = 2\,\mu_B \cdot \cos\frac{\theta}{2}'
+    aussage: Die Form entscheidet, wie viel von den Bindungsdipolen übrig bleibt.
+    variablen: [{ s: '\mu', name: 'Dipolmoment des Moleküls', einheit: 'D' }, { s: '\mu_B', name: 'Dipolmoment einer Bindung, Startwert für O und H', einheit: 'D', key: m, wert: 1.51 }, { s: '\theta', name: 'Bindungswinkel', einheit: '°', key: w, wert: 104.5 }]
+    rechner: { ausdruck: '2*m*cos(rad(w/2))', s: '\mu', einheit: 'D' }
+    gueltig: 'Für Moleküle mit zwei gleichen Bindungen. Der Beitrag der freien Elektronenpaare steckt hier in $\mu_B$. Der Wert 1,51 D ist so gewählt, dass Wasser stimmt.'
+    beispiel: 'Wasser: 1,85 D. Wäre es gestreckt mit 180°, wäre das Dipolmoment null.'
+herleitung:
+  titel: Woher kommen die 109,5°?
+  annahmen: ['Vier gleiche Bindungen zeigen vom Mittelpunkt weg, als Vektoren der Länge 1.', 'Alle Winkel zwischen ihnen sind gleich.', 'Bei gleichmäßiger Verteilung heben sich alle vier Vektoren auf.']
+  schritte:
+    - { text: 'Die Summe der vier Vektoren ist null.', latex: '\vec a + \vec b + \vec c + \vec d = 0' }
+    - { text: 'Nimm die Gleichung mit $\vec a$ mal. Das Produkt mit sich selbst ist 1, jedes andere ist $\cos\theta$.', latex: '1 + 3\cos\theta = 0' }
+    - { text: 'Nach dem Winkel auflösen.', latex: '\cos\theta = -\tfrac13 \;\Rightarrow\; \theta = 109{,}47°' }
+  ergebnis: 'Der Tetraederwinkel ist keine Eigenschaft des Kohlenstoffs. Er folgt allein daraus, dass vier gleiche Dinge sich möglichst weit voneinander entfernen.'
+fehler:
+  - { falsch: 'Methan hat Winkel von 90°, so wie in der Zeichnung.', richtig: 'Die Zeichnung ist flach, das Molekül nicht. Im Raum sind 109,5° möglich, und das ist mehr Abstand als 90°.' }
+  - { falsch: 'Freie Elektronenpaare spielen für die Form keine Rolle.', richtig: 'Sie bestimmen sie mit. Ohne die beiden freien Paare wäre Wasser gestreckt wie CO₂ und nicht polar.' }
+  - { falsch: 'Wasser ist tetraedrisch.', richtig: 'Die vier Elektronenpaare stehen ungefähr tetraedrisch. Die Form des Moleküls beschreibt man aber nach den Atomen, und die ist gewinkelt.' }
+versuche:
+  - { titel: 'Vier Paare', auftrag: 'Welcher Winkel stellt sich bei vier bindenden Paaren ein?', werte: { b: 4, f: 0 }, beobachtung: '109,5°. Egal wie die Paare anfangs liegen, sie finden immer den Tetraeder.' }
+  - { titel: 'Wasser', auftrag: 'Ersetze zwei Bindungen durch freie Paare. Was macht der Winkel?', werte: { b: 2, f: 2 }, beobachtung: 'Er wird kleiner als 109,5°. Die freien Paare drücken die Bindungen zusammen.' }
+  - { titel: 'Fünf Paare', auftrag: 'Findest du bei fünf Paaren eine Anordnung mit gleichen Winkeln?', werte: { b: 5, f: 0 }, beobachtung: 'Nein. Drei Paare liegen in einer Ebene mit 120°, zwei stehen senkrecht dazu mit 90°.' }
+  - { titel: 'Nachmessen', sim: molekuel, auftrag: 'Vergleiche den Winkel in Ammoniak mit dem in Methan.', werte: { molekuel: nh3, winkel: true }, beobachtung: 'Ammoniak hat gemessen 106,7°, Methan 109,5°. Schuld ist das freie Paar am Stickstoff.' }
+quiz:
+  - frage: Welche Form hat ein Molekül mit drei Bindungen und keinem freien Paar am Zentralatom?
+    grad: 1
+    antworten: [{ t: 'Trigonal planar', richtig: true, weil: 'Drei Paare haben in einer Ebene mit 120° den größten Abstand.' }, { t: 'Trigonal pyramidal', weil: 'So sieht Ammoniak aus, dort gibt es zusätzlich ein freies Paar.' }, { t: 'Linear', weil: 'Das passt zu zwei Paaren.' }]
+  - frage: Wie viele Elektronenpaare umgeben den Sauerstoff im Wasser insgesamt?
+    grad: 1
+    ergebnis: 4
+    einheit: Paare
+    toleranz: 0.001
+    weil: 'Zwei bindende und zwei freie.'
+  - frage: Welches Molekül hat den kleinsten Bindungswinkel?
+    grad: 2
+    antworten: [{ t: 'H₂O', richtig: true, weil: 'Zwei freie Paare drücken den Winkel auf 104,5°.' }, { t: 'NH₃', weil: 'Nur ein freies Paar, der Winkel ist 106,7°.' }, { t: 'CO₂', weil: 'Es ist gestreckt mit 180°.' }]
+  - frage: Welchen Winkel in Grad liefert die Formel $\cos\theta = -1/(n-1)$ für drei Paare?
+    grad: 2
+    ergebnis: 120
+    einheit: '°'
+    toleranz: 0.005
+    weil: '$\cos\theta = -1/2$, das ist bei 120° der Fall.'
+  - frage: Xenondifluorid XeF₂ hat zwei Bindungen und drei freie Paare. Welche Form hat es?
+    grad: 3
+    antworten: [{ t: 'Linear', richtig: true, weil: 'Die drei freien Paare besetzen die Ebene, die Fluoratome stehen senkrecht dazu.' }, { t: 'Gewinkelt', weil: 'Das wäre bei zwei freien Paaren so, zum Beispiel bei Wasser.' }, { t: 'Trigonal planar', weil: 'Die drei freien Paare liegen zwar so, sie zählen aber nicht zum Namen der Form.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 7: Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST CCCBDB', url: 'https://cccbdb.nist.gov/', hinweis: 'Gemessene Winkel und Bindungslängen.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Fachbegriffe, englisch.' }
+verbindungen: [{ zu: lewis-formeln, warum: 'Damit zählst du die Elektronenpaare.' }, { zu: hybridisierung, warum: 'Dieselben Formen, mit Orbitalen erklärt.' }, { zu: polare-bindung, warum: 'Die Form entscheidet über die Polarität.' }, { zu: komplexe, warum: 'Auch Komplexe sind tetraedrisch oder oktaedrisch.' }]

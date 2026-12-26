@@ -1,0 +1,88 @@
+id: konzentration
+titel: Konzentration und Verdünnung
+bereich: berechnungen
+grad: 1
+teaser: Löse einen Stoff, fülle mit Wasser auf und beobachte, was gleich bleibt und was sich ändert.
+stichworte: [Konzentration, Stoffmengenkonzentration, Massenkonzentration, Verdünnung, verdünnen, Lösung, Mol pro Liter, molar, gesättigt, Massenanteil, Messkolben]
+fragen: ['Wie berechnet man die Konzentration?', 'Was bedeutet mol/L?', 'Wie verdünnt man eine Lösung richtig?', 'Wie viel Salz ist im Meerwasser?']
+simulationen: [{ id: konzentration, titel: 'Lösung ansetzen' }]
+was: |
+  Ein Löffel Sirup im Glas schmeckt süß, im Eimer fast nach nichts. Der Sirup ist gleich viel, nur das Volumen ist anders. Genau das beschreibt die Konzentration: wie viel Stoff in einem Liter Lösung steckt. Löse etwas auf, fülle auf und achte auf die gelben Punkte.
+warum: |
+  Die gelösten Teilchen verteilen sich im ganzen Volumen. Gibst du Wasser dazu, rücken sie weiter auseinander. Es werden aber **nicht weniger**.
+  In der Chemie zählt man die Teilchen in Mol. Die **Stoffmengenkonzentration** ist also Mol pro Liter. Im Alltag findest du eher Gramm pro Liter, das ist die **Massenkonzentration**. Umrechnen kannst du mit der molaren Masse.
+  Irgendwann passt nichts mehr hinein. Dann ist die Lösung **gesättigt**, und der Rest bleibt am Boden liegen.
+vorstellung: |
+  Stell dir 20 Leute in einem kleinen Zimmer vor. Es ist voll. Dieselben 20 Leute in einer Turnhalle wirken verloren. Die Anzahl ist gleich, die Dichte an Menschen nicht.
+  Verdünnen heißt, die Trennwand zu einem größeren Raum zu öffnen.
+alltag: |
+  - Eine Kochsalzlösung für Infusionen enthält 9 Gramm Salz pro Liter. Das sind etwa 0,15 mol/L.
+  - Meerwasser enthält im Mittel rund 35 Gramm Salze pro Kilogramm.
+  - Auf Mineralwasserflaschen steht der Gehalt an Ionen in Milligramm pro Liter.
+  - Fünf Prozent Essigsäure im Haushaltsessig entsprechen knapp 0,9 mol/L.
+wissenschaft: |
+  Die Stoffmengenkonzentration bezieht sich auf das Volumen der **fertigen Lösung**. Deshalb gibt man den Stoff in einen Messkolben und füllt bis zur Marke auf. Löst man dagegen in genau einem Liter Wasser, ist das Endvolumen meist etwas anders.
+  Weil sich das Volumen mit der Temperatur ändert, hängt auch $c$ leicht von ihr ab. Die **Molalität** (Mol pro Kilogramm Lösungsmittel) hat dieses Problem nicht.
+  Beim Mischen addieren sich Volumen nicht immer. Aus 50 mL Alkohol und 50 mL Wasser werden nur etwa 96 mL. Bei verdünnten wässrigen Lösungen ist der Fehler klein.
+  In konzentrierten Lösungen beeinflussen sich Ionen gegenseitig. Dann rechnet man für Gleichgewichte mit der Aktivität statt mit der Konzentration.
+formeln:
+  - id: stoffmengenkonzentration
+    name: Stoffmengenkonzentration
+    latex: 'c = \frac{n}{V}'
+    aussage: Mol gelöster Stoff pro Liter Lösung.
+    variablen: [{ s: 'c', name: 'Stoffmengenkonzentration', einheit: 'mol/L' }, { s: 'n', name: 'Stoffmenge des gelösten Stoffs', einheit: 'mol', key: n, wert: 0.1 }, { s: 'V', name: 'Volumen der fertigen Lösung', einheit: 'L', key: V, wert: 0.25 }]
+    rechner: { ausdruck: 'n/V', s: 'c', einheit: 'mol/L' }
+    gueltig: Für jede gleichmäßige Lösung. Das Volumen meint die Lösung und nicht das zugegebene Wasser.
+    beispiel: '0,1 mol in 250 mL ergeben $0{,}1 / 0{,}25 = 0{,}4\ \mathrm{mol/L}$.'
+  - id: massenkonzentration
+    name: Massenkonzentration
+    latex: '\beta = \frac{m}{V} = c \cdot M'
+    aussage: Gramm gelöster Stoff pro Liter Lösung.
+    variablen: [{ s: '\beta', name: 'Massenkonzentration', einheit: 'g/L' }, { s: 'm', name: 'Masse des gelösten Stoffs', einheit: 'g', key: m, wert: 4.5 }, { s: 'V', name: 'Volumen der fertigen Lösung', einheit: 'L', key: V, wert: 0.5 }, { s: 'c', name: 'Stoffmengenkonzentration', einheit: 'mol/L' }, { s: 'M', name: 'Molare Masse', einheit: 'g/mol' }]
+    rechner: { ausdruck: 'm/V', s: '\beta', einheit: 'g/L' }
+    gueltig: Nicht mit der Dichte der Lösung verwechseln. Bei der Dichte zählt das Wasser mit.
+    beispiel: '4,5 g Salz in einem halben Liter sind 9 g/L, wie in einer Infusionslösung.'
+  - id: verduennungsformel
+    name: Verdünnen
+    latex: 'c_1 \cdot V_1 = c_2 \cdot V_2'
+    aussage: Die Stoffmenge vor und nach dem Verdünnen ist gleich.
+    variablen: [{ s: 'c_1', name: 'Konzentration vorher', einheit: 'mol/L', key: ca, wert: 2 }, { s: 'V_1', name: 'Volumen vorher', einheit: 'mL', key: Va, wert: 50 }, { s: 'V_2', name: 'Volumen nachher', einheit: 'mL', key: Vb, wert: 500 }, { s: 'c_2', name: 'Konzentration nachher', einheit: 'mol/L' }]
+    rechner: { ausdruck: 'ca*Va/Vb', s: 'c_2', einheit: 'mol/L' }
+    gueltig: Wenn nur Lösungsmittel dazukommt und nichts reagiert. Beide Volumen brauchen dieselbe Einheit.
+    beispiel: '50 mL mit 2 mol/L, aufgefüllt auf 500 mL, haben noch 0,2 mol/L.'
+fehler:
+  - { falsch: 'Beim Verdünnen wird der gelöste Stoff weniger.', richtig: 'Die Menge bleibt gleich, nur das Volumen wächst. Deshalb sinkt die Konzentration.' }
+  - { falsch: 'Für eine Lösung mit 1 mol/L gibt man ein Mol in einen Liter Wasser.', richtig: 'Man löst ein Mol in etwas Wasser und füllt dann auf einen Liter auf.' }
+  - { falsch: 'Man darf Milliliter direkt in c = n/V einsetzen.', richtig: 'Für mol/L brauchst du Liter. 250 mL sind 0,25 L.' }
+gefahr: Beim Verdünnen konzentrierter Säuren und Laugen wird viel Wärme frei, die Lösung kann spritzen und schwer verätzen. Das machen nur Fachleute mit Schutzausrüstung. Kupfersulfat ist gesundheitsschädlich und giftig für Wasserlebewesen, Kaliumpermanganat ist zusätzlich brandfördernd.
+versuche:
+  - { titel: 'Lösung ansetzen', auftrag: '25 Gramm Kupfersulfat-Pentahydrat in 250 mL: Welche Konzentration ist das?', werte: { stoff: 'cuso4', m: 25, V: 250 }, beobachtung: '25 g sind 0,1 mol. In einem Viertelliter ergibt das 0,4 mol/L.' }
+  - { titel: 'Auf das Vierfache verdünnen', auftrag: 'Jetzt ist es ein ganzer Liter. Zähle grob die gelben Punkte. Was hat sich geändert?', werte: { stoff: 'cuso4', m: 25, V: 1000 }, beobachtung: 'Die Punkte sind gleich viele, sie liegen nur weiter auseinander. Die Konzentration ist auf 0,1 mol/L gesunken, die Farbe ist heller.' }
+  - { titel: 'Zu viel des Guten', auftrag: 'Gib 40 Gramm Kaliumpermanganat in 250 mL. Löst sich alles?', werte: { stoff: 'kmno4', m: 40, V: 250 }, beobachtung: 'Nein. Bei 20 °C lösen sich hier nur knapp 16 Gramm, der Rest bleibt liegen. Mehr Stoff erhöht die Konzentration dann nicht mehr.' }
+  - { titel: 'Infusionslösung', auftrag: 'Stell mit 4,5 Gramm Kochsalz eine Lösung mit 9 g/L her. Welches Volumen passt?', werte: { stoff: 'nacl', m: 4.5, V: 500 }, beobachtung: 'Bei 500 mL sind es 9 g/L und 0,154 mol/L.' }
+quiz:
+  - frage: Du füllst eine Salzlösung von 100 mL auf 200 mL auf. Was passiert mit der Konzentration?
+    grad: 1
+    antworten: [{ t: 'Sie halbiert sich.', richtig: true, weil: 'Gleich viel Salz verteilt sich auf doppelt so viel Volumen.' }, { t: 'Sie bleibt gleich.', weil: 'Gleich bleibt nur die Menge des Salzes.' }, { t: 'Sie verdoppelt sich.', weil: 'Dazu müsstest du Wasser entfernen, zum Beispiel verdunsten lassen.' }]
+  - frage: In 500 mL Lösung sind 0,2 mol Zucker. Wie groß ist die Konzentration?
+    grad: 1
+    ergebnis: 0.4
+    einheit: mol/L
+    weil: '$c = 0{,}2\ \mathrm{mol} / 0{,}5\ \mathrm{L} = 0{,}4\ \mathrm{mol/L}$.'
+  - frage: Wie viel Gramm Kochsalz (M = 58,44 g/mol) brauchst du für 250 mL Lösung mit 0,8 mol/L?
+    grad: 2
+    ergebnis: 11.69
+    einheit: g
+    weil: '$n = 0{,}8 \cdot 0{,}25 = 0{,}2\ \mathrm{mol}$. $m = 0{,}2 \cdot 58{,}44 = 11{,}7\ \mathrm{g}$.'
+  - frage: Aus einer Lösung mit 3 mol/L sollen 600 mL mit 0,5 mol/L werden. Wie viel mL der starken Lösung brauchst du?
+    grad: 2
+    ergebnis: 100
+    einheit: mL
+    weil: '$V_1 = 0{,}5 \cdot 600 / 3 = 100\ \mathrm{mL}$. Der Rest ist Wasser.'
+  - frage: Warum gibt man für genaue Lösungen erst den Stoff in den Messkolben und füllt dann auf?
+    grad: 3
+    antworten: [{ t: 'Weil sich das Volumen beim Lösen ändert.', richtig: true, weil: 'Die Konzentration bezieht sich auf das fertige Volumen. Nur so stimmt es genau.' }, { t: 'Weil sich der Stoff sonst nicht löst.', weil: 'Lösen würde er sich auch in abgemessenem Wasser. Nur das Endvolumen wäre unklar.' }, { t: 'Weil Wasser sonst verdunstet.', weil: 'In den paar Minuten verdunstet kaum etwas.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 3: Composition of Substances and Solutions', url: 'https://openstax.org/books/chemistry-2e/pages/3-introduction', hinweis: 'Englisch, mit Aufgaben zu Konzentration und Verdünnung.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definitionen der Konzentrationsmaße.' }
+verbindungen: [{ zu: stoffmenge, warum: 'Ohne Mol keine Stoffmengenkonzentration.' }, { zu: ph-wert, warum: 'Der pH-Wert ist eine Konzentration in anderer Schreibweise.' }, { zu: neutralisation, warum: 'Beim Titrieren bestimmt man eine unbekannte Konzentration.' }, { zu: salze, warum: 'Wie viel Salz sich höchstens löst.' }]

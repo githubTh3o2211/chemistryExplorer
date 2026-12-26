@@ -1,0 +1,71 @@
+id: korrosion
+titel: Korrosion und Rostschutz
+bereich: elektrochemie
+grad: 2
+teaser: Setz Eisen unter Wasser, gib Salz dazu und finde heraus, warum ausgerechnet Zink es rettet.
+stichworte: [Korrosion, Rost, rosten, Eisen, Verzinken, Opferanode, Lokalelement, Kontaktkorrosion, Rostschutz, Sauerstoffkorrosion, Salz, Passivierung, Edelstahl]
+fragen: ['Warum rostet Eisen?', 'Warum rosten Autos im Winter schneller?', 'Wie schützt Zink vor Rost?', 'Warum rostet Aluminium nicht?']
+simulationen: [{ id: korrosion, titel: 'Eisen unter dem Tropfen' }, { id: reaktion, titel: 'Rosten Schritt für Schritt' }]
+was: |
+  Ein Wassertropfen auf blankem Eisen genügt, und es beginnt zu rosten. Unter dem Tropfen arbeitet eine winzige Batterie ohne Kabel. Das Eisen gibt Elektronen ab, Sauerstoff nimmt sie auf. Probier verschiedene Umgebungen und Schutzarten aus. Womit bleibt das Eisen heil?
+warum: |
+  In der Mitte des Tropfens gibt Eisen Elektronen ab und geht als Ion in Lösung. Am Rand kommt mehr **Sauerstoff** aus der Luft an. Dort nimmt er zusammen mit Wasser die Elektronen auf. Aus Eisenionen, Hydroxid und noch mehr Sauerstoff entsteht **Rost**.
+  Ohne Wasser können sich keine Ionen bewegen, ohne Sauerstoff nimmt niemand die Elektronen ab. Darum braucht Rost beides. **Salz** macht das Wasser leitfähiger und beschleunigt den Vorgang.
+  Rost ist bröckelig und durchlässig. Er schützt das Eisen darunter nicht, es rostet immer weiter.
+vorstellung: |
+  Denk an zwei Kinder, die Süßigkeiten verteilen müssen. Kommt jemand vorbei und fragt danach, gibt zuerst das großzügigere etwas ab. Zink ist großzügiger mit Elektronen als Eisen. Solange noch Zink da ist, behält das Eisen seine Elektronen.
+  Mit Kupfer ist es umgekehrt. Dann ist Eisen das großzügige Metall und wird umso schneller aufgebraucht.
+alltag: |
+  - Streusalz im Winter lässt Autos und Fahrräder schneller rosten.
+  - Leitplanken und Laternenmasten sind verzinkt. Das graue Muster heißt Zinkblume.
+  - An Schiffsrümpfen sind Blöcke aus Zink oder Aluminium befestigt. Sie lösen sich anstelle des Stahls auf und werden regelmäßig ersetzt.
+  - Aluminium bekommt eine dünne, dichte Oxidschicht. Sie schützt das Metall, deshalb frisst sich die Korrosion nicht weiter.
+wissenschaft: |
+  Anode: $\mathrm{Fe \rightarrow Fe^{2+} + 2\,e^-}$. Kathode in neutraler Lösung: $\mathrm{O_2 + 2\,H_2O + 4\,e^- \rightarrow 4\,OH^-}$. Weil beide Orte auf demselben Metallstück liegen, spricht man von einem **Lokalelement**.
+  $\mathrm{Fe^{2+}}$ wird weiter zu $\mathrm{Fe^{3+}}$ oxidiert. Rost ist kein einheitlicher Stoff, sondern ein Gemisch aus Oxidhydroxiden wie $\mathrm{FeO(OH)}$ und wasserhaltigen Oxiden. In saurer Lösung können auch Oxoniumionen die Elektronen aufnehmen, dann entsteht Wasserstoff.
+  Zink ($E^\circ = -0{,}76\ \mathrm{V}$) ist unedler als Eisen ($-0{,}45\ \mathrm{V}$). Es schützt als **Opferanode** auch dort, wo die Schicht einen Kratzer hat. Eine Zinnschicht ($-0{,}14\ \mathrm{V}$) schützt nur, solange sie dicht ist. Edelstahl enthält mindestens etwa 10,5 Prozent Chrom, das eine dichte Oxidschicht bildet. Das heißt **Passivierung**.
+formeln:
+  - id: korrosion-rostmasse
+    name: Wie viel Rost entsteht?
+    latex: 'm(\mathrm{Rost}) = m(\mathrm{Fe})\cdot \frac{M(\mathrm{FeO(OH)})}{M(\mathrm{Fe})}'
+    aussage: Rost wiegt mehr als das Eisen, aus dem er entsteht, denn Sauerstoff und Wasserstoff kommen dazu.
+    variablen: [{ s: 'm(\mathrm{Rost})', name: 'Masse des Rosts', einheit: 'g' }, { s: 'm(\mathrm{Fe})', name: 'Masse des umgesetzten Eisens', einheit: 'g', key: m, wert: 10 }, { s: 'M(\mathrm{FeO(OH)})', name: 'Molare Masse von Eisenoxidhydroxid', einheit: 'g/mol', key: Mr, wert: 88.85 }, { s: 'M(\mathrm{Fe})', name: 'Molare Masse von Eisen', einheit: 'g/mol', key: Mf, wert: 55.845 }]
+    rechner: { ausdruck: 'm*Mr/Mf', s: 'm(\mathrm{Rost})', einheit: 'g' }
+    gueltig: Wenn der ganze Rost aus FeO(OH) besteht. Echter Rost ist ein Gemisch und enthält oft noch mehr Wasser.
+    beispiel: Aus 10 g Eisen werden 15,9 g Eisenoxidhydroxid.
+  - id: korrosion-spannung
+    name: Antrieb im Lokalelement
+    latex: '\Delta E = E_\mathrm{edel} - E_\mathrm{unedel}'
+    aussage: Das unedlere Metall löst sich auf. Je größer die Differenz, desto stärker ist der Antrieb.
+    variablen: [{ s: '\Delta E', name: 'Spannung zwischen den Metallen', einheit: 'V' }, { s: 'E_\mathrm{edel}', name: 'Potenzial des edleren Metalls, hier Eisen', einheit: 'V', key: a, wert: -0.447 }, { s: 'E_\mathrm{unedel}', name: 'Potenzial des unedleren Metalls, hier Zink', einheit: 'V', key: b, wert: -0.762 }]
+    rechner: { ausdruck: 'a-b', s: '\Delta E', einheit: 'V' }
+    gueltig: Mit Standardpotenzialen nur als grobe Orientierung. In echtem Wasser und mit Oxidschichten verschieben sich die Werte deutlich. Wie schnell es geht, sagt die Spannung nicht.
+    beispiel: 'Zink schützt Eisen mit einem Unterschied von 0,315 Volt.'
+fehler:
+  - { falsch: 'Eisen rostet, sobald Luft drankommt.', richtig: 'In trockener Luft rostet es praktisch nicht. Es braucht Wasser und Sauerstoff.' }
+  - { falsch: 'Zink schützt nur, weil es die Oberfläche abdeckt.', richtig: 'Es deckt ab und opfert sich zusätzlich. Auch an einem Kratzer löst sich zuerst das Zink auf.' }
+  - { falsch: 'Eisen wird beim Rosten leichter.', richtig: 'Der Rost wiegt mehr als das verschwundene Eisen. Leichter wird das Teil nur, wenn der Rost abbröckelt.' }
+versuche:
+  - { titel: 'Trocken oder nass', auftrag: 'Zuerst trocken: Rostet das Eisen? Stell danach auf Wassertropfen um.', werte: { umgebung: 'trocken', schutz: 'ohne' }, beobachtung: 'Trocken passiert nichts. Mit Wasser geht Eisen in der Mitte des Tropfens in Lösung, und ringsum sammelt sich Rost.' }
+  - { titel: 'Salzwasser', auftrag: 'Vergleiche das Tempo mit reinem Wasser.', werte: { umgebung: 'salz', schutz: 'ohne' }, beobachtung: 'Der Rost wächst deutlich schneller. Ionen aus dem Salz lassen den Strom im Tropfen besser fließen. Der genaue Faktor ist in der Simulation angenommen.' }
+  - { titel: 'Kratzer im Zink', auftrag: 'Die Zinkschicht ist beschädigt. Was löst sich auf?', werte: { umgebung: 'nass', schutz: 'zink' }, beobachtung: 'Das Zink löst sich auf, das Eisen bleibt heil. Es ist sogar am blanken Kratzer geschützt.' }
+  - { titel: 'Kupfer daneben', auftrag: 'Eisen berührt Kupfer. Hilft das?', werte: { umgebung: 'nass', schutz: 'kupfer' }, beobachtung: 'Nein, es wird schlimmer. Kupfer ist edler, das Eisen gibt seine Elektronen ab und rostet schneller.' }
+quiz:
+  - frage: Was braucht Eisen, um bei Raumtemperatur zu rosten?
+    grad: 1
+    antworten: [{ t: 'Wasser und Sauerstoff', richtig: true, weil: 'Sauerstoff nimmt die Elektronen auf, im Wasser können Ionen wandern.' }, { t: 'Nur Sauerstoff', weil: 'In trockener Luft bleibt Eisen jahrelang blank.' }, { t: 'Nur Wasser', weil: 'In sauerstofffreiem, neutralem Wasser rostet Eisen kaum. Es fehlt der Partner für die Elektronen.' }]
+  - frage: Welches Metall eignet sich als Opferanode für Stahl?
+    grad: 2
+    antworten: [{ t: 'Magnesium', richtig: true, weil: 'Es ist viel unedler als Eisen und löst sich an seiner Stelle auf. In Warmwasserspeichern macht man das so.' }, { t: 'Kupfer', weil: 'Kupfer ist edler. Dann würde sich das Eisen opfern.' }, { t: 'Silber', weil: 'Silber ist noch edler als Kupfer und würde das Rosten beschleunigen.' }]
+  - frage: Wie viel Gramm FeO(OH) entstehen aus 56 g Eisen? (Fe 55,8 g/mol, FeO(OH) 88,9 g/mol)
+    grad: 2
+    ergebnis: 89.2
+    einheit: g
+    weil: 'Aus jedem Eisenatom wird eine Einheit FeO(OH). $56 \cdot 88{,}9 / 55{,}8 \approx 89\ \mathrm{g}$.'
+  - frage: Eine Konservendose ist innen verzinnt. Was geschieht an einem tiefen Kratzer, wenn Feuchtigkeit und Luft hinzukommen?
+    grad: 3
+    antworten: [{ t: 'Das Eisen rostet schneller als ohne Zinn.', richtig: true, weil: 'Nach den Standardpotenzialen ist Zinn edler. Eisen wird zur Anode und löst sich auf.' }, { t: 'Das Zinn opfert sich wie Zink.', weil: 'Dazu müsste es unedler als Eisen sein. In Kontakt mit manchen Lebensmitteln ohne Luft kann sich das umkehren, im Freien nicht.' }, { t: 'Nichts, Zinn dichtet den Kratzer ab.', weil: 'Die Schicht wächst nicht nach. Blankes Eisen liegt frei.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 17: Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction', hinweis: 'Englisch, mit Abschnitt zur Korrosion.' }
+  - { titel: 'Chemistry LibreTexts', url: 'https://chem.libretexts.org/', hinweis: 'Freie Lehrtexte, englisch.' }
+verbindungen: [{ zu: galvanische-zelle, warum: 'Rost entsteht durch eine ungewollte Zelle auf dem Metall.' }, { zu: elektrodenpotenziale, warum: 'Die Spannungsreihe zeigt, wer sich opfert.' }, { zu: oxide-hydroxide, warum: 'Rost besteht aus Oxiden und Oxidhydroxiden.' }, { zu: metalle-nichtmetalle, warum: 'Warum manche Metalle beständiger sind als andere.' }]

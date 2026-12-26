@@ -1,0 +1,88 @@
+- { begriff: 'Aggregatzustand', erklaerung: 'Fest, flüssig oder gasförmig. Er hängt davon ab, wie stark sich die Teilchen anziehen und wie schnell sie sich bewegen.', thema: zwischenmolekulare-kraefte }
+- { begriff: 'Aktivierungsenergie', erklaerung: 'Die Energie, die Teilchen beim Zusammenstoß mindestens brauchen, damit eine Reaktion startet.', thema: aktivierungsenergie }
+- { begriff: 'Aktivität', erklaerung: 'Die wirksame Konzentration eines Stoffs. In stark verdünnten Lösungen ist sie fast gleich der Konzentration.', thema: ph-wert }
+- { begriff: 'Aldehyd', erklaerung: 'Organischer Stoff mit der Gruppe CHO am Ende der Kohlenstoffkette.', thema: funktionelle-gruppen }
+- { begriff: 'Alkan', erklaerung: 'Kohlenwasserstoff, der nur Einfachbindungen enthält, zum Beispiel Methan.', thema: kohlenwasserstoffe }
+- { begriff: 'Alken', erklaerung: 'Kohlenwasserstoff mit mindestens einer Doppelbindung zwischen Kohlenstoffatomen.', thema: kohlenwasserstoffe }
+- { begriff: 'Alkin', erklaerung: 'Kohlenwasserstoff mit mindestens einer Dreifachbindung zwischen Kohlenstoffatomen.', thema: kohlenwasserstoffe }
+- { begriff: 'Alkohol', erklaerung: 'Organischer Stoff mit einer OH-Gruppe an einem Kohlenstoffatom, das sonst nur Einfachbindungen hat.', thema: funktionelle-gruppen }
+- { begriff: 'Anion', erklaerung: 'Negativ geladenes Ion. Es hat mehr Elektronen als Protonen.', thema: ionen }
+- { begriff: 'Anode', erklaerung: 'Die Elektrode, an der die Oxidation stattfindet. In der Batterie ist sie der Minuspol, bei der Elektrolyse der Pluspol.', thema: galvanische-zelle }
+- { begriff: 'Aromat', erklaerung: 'Ringförmiger, besonders stabiler Stoff, dessen Elektronen gleichmäßig über den Ring verteilt sind, zum Beispiel Benzol.', thema: aromaten }
+- { begriff: 'Atom', erklaerung: 'Das kleinste Teilchen eines Elements. Es besteht aus einem Kern und einer Hülle aus Elektronen.', thema: atombau }
+- { begriff: 'Atombindung', erklaerung: 'Zwei Atome teilen sich Elektronenpaare. Sie heißt auch kovalente Bindung.', thema: atombindung }
+- { begriff: 'Ausbeute', erklaerung: 'Der Anteil der berechneten Produktmenge, den man wirklich erhält.', thema: stoechiometrie }
+- { begriff: 'Außenelektron', erklaerung: 'Elektron in der äußersten Schale. Es entscheidet, wie ein Atom reagiert. Ein anderes Wort ist Valenzelektron.', thema: atombau }
+- { begriff: 'Avogadro-Konstante', erklaerung: 'Die Anzahl der Teilchen in einem Mol, etwa $6{,}022 \cdot 10^{23}$ pro Mol.', thema: stoffmenge }
+- { begriff: 'Base', erklaerung: 'Ein Stoff, der nach Brønsted Protonen aufnimmt.', thema: saeuren-und-basen }
+- { begriff: 'Carbonsäure', erklaerung: 'Organische Säure mit der Gruppe COOH, zum Beispiel Essigsäure.', thema: funktionelle-gruppen }
+- { begriff: 'Dipol', erklaerung: 'Ein Teilchen mit einer leicht positiven und einer leicht negativen Seite.', thema: polare-bindung }
+- { begriff: 'Dissoziation', erklaerung: 'Der Zerfall in kleinere Teilchen, oft in Ionen, zum Beispiel beim Lösen eines Salzes.', thema: saeuren-und-basen }
+- { begriff: 'Edelgas', erklaerung: 'Element der Gruppe 18. Seine äußere Schale ist voll besetzt, deshalb reagiert es kaum.', thema: periodensystem }
+- { begriff: 'Edukt', erklaerung: 'Ausgangsstoff einer Reaktion. Er steht in der Gleichung links vom Pfeil.', thema: reaktionsgleichungen }
+- { begriff: 'Elektrolyse', erklaerung: 'Eine Reaktion, die durch elektrischen Strom erzwungen wird.', thema: elektrolyse }
+- { begriff: 'Elektrolyt', erklaerung: 'Ein Stoff, der Strom durch bewegliche Ionen leitet, zum Beispiel Salzwasser.', thema: galvanische-zelle }
+- { begriff: 'Elektron', erklaerung: 'Negativ geladenes Teilchen in der Hülle des Atoms, rund 1800-mal leichter als ein Proton.', thema: atombau }
+- { begriff: 'Elektronegativität', erklaerung: 'Ein Maß dafür, wie stark ein Atom die Elektronen einer Bindung zu sich zieht.', thema: polare-bindung }
+- { begriff: 'Element', erklaerung: 'Ein Stoff aus Atomen mit gleich vielen Protonen. Bekannt sind 118.', thema: periodensystem }
+- { begriff: 'endotherm', erklaerung: 'So heißt eine Reaktion, die Wärme aus der Umgebung aufnimmt.', thema: energie-waerme }
+- { begriff: 'Enthalpie', erklaerung: 'Die Änderung der Enthalpie ist die Wärme, die bei gleichbleibendem Druck aufgenommen oder abgegeben wird.', thema: energie-waerme }
+- { begriff: 'Entropie', erklaerung: 'Ein Maß dafür, auf wie viele Arten sich Teilchen und Energie verteilen können.', thema: entropie }
+- { begriff: 'Ester', erklaerung: 'Verbindung aus einer Säure und einem Alkohol. Viele kleine Ester riechen fruchtig.', thema: funktionelle-gruppen }
+- { begriff: 'exotherm', erklaerung: 'So heißt eine Reaktion, die Wärme an die Umgebung abgibt.', thema: energie-waerme }
+- { begriff: 'Freie Enthalpie', erklaerung: 'Sie verbindet Wärme und Entropie. Wird sie kleiner, kann eine Reaktion von selbst ablaufen. Ein anderer Name ist Gibbs-Energie.', thema: gibbs-energie }
+- { begriff: 'Funktionelle Gruppe', erklaerung: 'Der Teil eines organischen Moleküls, der sein Verhalten bestimmt, zum Beispiel die OH-Gruppe.', thema: funktionelle-gruppen }
+- { begriff: 'Galvanische Zelle', erklaerung: 'Eine Anordnung, die chemische Energie in elektrische umwandelt.', thema: galvanische-zelle }
+- { begriff: 'Gesättigte Lösung', erklaerung: 'Eine Lösung, die bei dieser Temperatur keinen weiteren Stoff mehr aufnimmt.', thema: salze }
+- { begriff: 'Gleichgewicht', erklaerung: 'Hin- und Rückreaktion laufen gleich schnell. Von außen scheint alles stillzustehen.', thema: gleichgewicht }
+- { begriff: 'Gruppe', erklaerung: 'Eine Spalte im Periodensystem. Ihre Elemente verhalten sich oft ähnlich.', thema: periodensystem }
+- { begriff: 'Halogen', erklaerung: 'Element der Gruppe 17, zum Beispiel Chlor. Ihm fehlt ein Elektron zur vollen Schale.', thema: periodensystem }
+- { begriff: 'Hybridisierung', erklaerung: 'Ein Modell, das Orbitale rechnerisch mischt, um die Form von Molekülen zu beschreiben.', thema: hybridisierung }
+- { begriff: 'Hydrathülle', erklaerung: 'Wassermoleküle, die sich um ein gelöstes Ion legen.', thema: salze }
+- { begriff: 'Hydroxidion', erklaerung: 'Das Ion OH⁻. Je mehr davon in Wasser sind, desto basischer ist die Lösung.', thema: ph-wert }
+- { begriff: 'Indikator', erklaerung: 'Ein Farbstoff, der bei einem bestimmten pH-Wert seine Farbe wechselt.', thema: neutralisation }
+- { begriff: 'Ion', erklaerung: 'Ein geladenes Teilchen. Es entsteht, wenn ein Atom oder Molekül Elektronen abgibt oder aufnimmt.', thema: ionen }
+- { begriff: 'Ionenbindung', erklaerung: 'Die Anziehung zwischen positiven und negativen Ionen in einem Gitter.', thema: ionenbindung }
+- { begriff: 'Ionisierungsenergie', erklaerung: 'Die Energie, die nötig ist, um einem Atom im Gaszustand ein Elektron zu entreißen.', thema: periodentrends }
+- { begriff: 'Isomere', erklaerung: 'Stoffe mit gleicher Summenformel, aber anderem Aufbau.', thema: isomerie }
+- { begriff: 'Isotope', erklaerung: 'Atome desselben Elements mit verschieden vielen Neutronen.', thema: isotope }
+- { begriff: 'Katalysator', erklaerung: 'Ein Stoff, der eine Reaktion beschleunigt und am Ende wieder unverändert vorliegt.', thema: aktivierungsenergie }
+- { begriff: 'Kathode', erklaerung: 'Die Elektrode, an der die Reduktion stattfindet.', thema: galvanische-zelle }
+- { begriff: 'Kation', erklaerung: 'Positiv geladenes Ion. Es hat weniger Elektronen als Protonen.', thema: ionen }
+- { begriff: 'Kelvin', erklaerung: 'Temperaturskala ab dem absoluten Nullpunkt. 0 °C sind 273,15 Kelvin.', thema: gasvolumen }
+- { begriff: 'Komplex', erklaerung: 'Ein Metallion, an das sich Moleküle oder Ionen mit ihren Elektronenpaaren gebunden haben.', thema: komplexe }
+- { begriff: 'Konzentration', erklaerung: 'Die Menge eines Stoffs in einem bestimmten Volumen, meist in Mol pro Liter.', thema: konzentration }
+- { begriff: 'Korrosion', erklaerung: 'Die Zerstörung eines Metalls durch Reaktionen mit seiner Umgebung, bei Eisen heißt sie Rosten.', thema: korrosion }
+- { begriff: 'Kristallgitter', erklaerung: 'Die regelmäßige räumliche Anordnung der Teilchen in einem Feststoff.', thema: mineralien-kristalle }
+- { begriff: 'Lewis-Formel', erklaerung: 'Schreibweise für Moleküle, die alle Außenelektronen als Punkte oder Striche zeigt.', thema: lewis-formeln }
+- { begriff: 'Ligand', erklaerung: 'Ein Molekül oder Ion, das in einem Komplex an das Metall gebunden ist.', thema: komplexe }
+- { begriff: 'Massenzahl', erklaerung: 'Die Anzahl der Protonen und Neutronen im Atomkern zusammen.', thema: atombau }
+- { begriff: 'Metallbindung', erklaerung: 'Metallatome teilen sich bewegliche Elektronen mit dem ganzen Gitter. Darum leiten Metalle Strom.', thema: metallbindung }
+- { begriff: 'Mol', erklaerung: 'Die Einheit der Stoffmenge. Ein Mol sind etwa $6{,}022 \cdot 10^{23}$ Teilchen.', thema: stoffmenge }
+- { begriff: 'Molare Masse', erklaerung: 'Die Masse von einem Mol eines Stoffs in Gramm.', thema: stoffmenge }
+- { begriff: 'Molekül', erklaerung: 'Ein Teilchen aus mindestens zwei Atomen, die durch Atombindungen verbunden sind.', thema: atombindung }
+- { begriff: 'Monomer', erklaerung: 'Ein kleiner Baustein, aus dem lange Ketten entstehen.', thema: polymere }
+- { begriff: 'Neutralisation', erklaerung: 'Säure und Base reagieren miteinander. Oxoniumionen und Hydroxidionen werden dabei zu Wasser.', thema: neutralisation }
+- { begriff: 'Neutron', erklaerung: 'Ungeladenes Teilchen im Atomkern.', thema: atombau }
+- { begriff: 'Oktettregel', erklaerung: 'Viele Atome gehen Bindungen so ein, dass sie acht Außenelektronen haben. Es gibt Ausnahmen.', thema: lewis-formeln }
+- { begriff: 'Orbital', erklaerung: 'Eine Funktion der Quantenmechanik für ein Elektron. Sie verrät, wo man es mit welcher Wahrscheinlichkeit findet.', thema: orbitale }
+- { begriff: 'Ordnungszahl', erklaerung: 'Die Anzahl der Protonen im Kern. Sie legt das Element fest.', thema: atombau }
+- { begriff: 'Oxidation', erklaerung: 'Abgabe von Elektronen. Die Oxidationszahl steigt.', thema: redoxreaktionen }
+- { begriff: 'Oxidationszahl', erklaerung: 'Eine gedachte Ladung, mit der man verfolgt, wohin Elektronen in einer Reaktion wandern.', thema: redoxreaktionen }
+- { begriff: 'Oxoniumion', erklaerung: 'Das Ion H₃O⁺. Es entsteht, wenn ein Wassermolekül ein Proton aufnimmt.', thema: ph-wert }
+- { begriff: 'Periode', erklaerung: 'Eine Zeile im Periodensystem.', thema: periodensystem }
+- { begriff: 'pH-Wert', erklaerung: 'Ein Maß dafür, wie sauer oder basisch eine Lösung ist. Unter 7 ist sie bei 25 °C sauer, darüber basisch.', thema: ph-wert }
+- { begriff: 'Polymer', erklaerung: 'Ein sehr großes Molekül aus vielen gleichen oder ähnlichen Bausteinen.', thema: polymere }
+- { begriff: 'Produkt', erklaerung: 'Ein Stoff, der bei einer Reaktion entsteht. Er steht rechts vom Pfeil.', thema: reaktionsgleichungen }
+- { begriff: 'Proton', erklaerung: 'Positiv geladenes Teilchen im Atomkern. In der Säurechemie ist damit das Ion H⁺ gemeint.', thema: atombau }
+- { begriff: 'Puffer', erklaerung: 'Eine Lösung, deren pH-Wert sich bei Zugabe von etwas Säure oder Base kaum ändert.', thema: puffer }
+- { begriff: 'Redoxreaktion', erklaerung: 'Eine Reaktion, bei der Elektronen übertragen werden. Oxidation und Reduktion laufen immer zusammen ab.', thema: redoxreaktionen }
+- { begriff: 'Reduktion', erklaerung: 'Aufnahme von Elektronen. Die Oxidationszahl sinkt.', thema: redoxreaktionen }
+- { begriff: 'Salz', erklaerung: 'Ein Stoff aus positiven und negativen Ionen, die ein Gitter bilden.', thema: salze }
+- { begriff: 'Säure', erklaerung: 'Ein Stoff, der nach Brønsted Protonen abgibt.', thema: saeuren-und-basen }
+- { begriff: 'Spannungsreihe', erklaerung: 'Metalle und andere Redoxpaare, sortiert nach ihrem Standardpotenzial, also von unedel nach edel.', thema: elektrodenpotenziale }
+- { begriff: 'Stoffmenge', erklaerung: 'Sie gibt an, wie viele Teilchen vorhanden sind, gezählt in Mol.', thema: stoffmenge }
+- { begriff: 'Titration', erklaerung: 'Ein Messverfahren: Man gibt so lange eine bekannte Lösung zu, bis die unbekannte genau umgesetzt ist.', thema: neutralisation }
+- { begriff: 'Van-der-Waals-Kräfte', erklaerung: 'Schwache Anziehung zwischen Teilchen. Sie wächst mit der Zahl der Elektronen und der Größe der Berührungsfläche.', thema: zwischenmolekulare-kraefte }
+- { begriff: 'VSEPR-Modell', erklaerung: 'Modell, das die Form von Molekülen damit erklärt, dass sich Elektronenpaare abstoßen.', thema: molekuelgeometrie }
+- { begriff: 'Wasserstoffbrücke', erklaerung: 'Anziehung zwischen einem Wasserstoffatom, das an N, O oder F gebunden ist, und einem freien Elektronenpaar daneben.', thema: zwischenmolekulare-kraefte }

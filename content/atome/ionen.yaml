@@ -1,0 +1,72 @@
+id: ionen
+titel: Ionen
+bereich: atome
+grad: 1
+teaser: Nimm einem Natriumatom ein Elektron weg und sieh nach, was übrig bleibt.
+stichworte: [Ion, Kation, Anion, Ladung, Elektron, Edelgasregel, Oktettregel, Elektrolyt, Ionisierung, Natrium-Ion, Chlorid]
+fragen: ['Was ist ein Ion?', 'Warum ist Natrium im Salz ungefährlich?', 'Was sind Elektrolyte im Sportgetränk?', 'Warum gibt Natrium ein Elektron ab?']
+personen: [{ name: 'Michael Faraday', rolle: 'Prägte 1834 die Wörter Ion, Kation und Anion.' }, { name: 'Svante Arrhenius', rolle: 'Zeigte 1884, dass Salze in Wasser in Ionen zerfallen.' }]
+simulationen: [{ id: atommodell, titel: 'Elektronen abgeben und aufnehmen' }]
+was: |
+  Atome sind nach außen neutral. Gibt ein Atom Elektronen ab oder nimmt es welche auf, ist es geladen. Dann heißt es Ion. In Kochsalz stecken zum Beispiel keine Natriumatome, sondern Natrium-Ionen. Verändere die Ladung und achte auf die äußere Schale.
+warum: |
+  Im neutralen Atom gleichen sich positive Protonen und negative Elektronen aus. Fehlt ein Elektron, überwiegen die Protonen: Ein positives **Kation** entsteht. Kommt eines dazu, entsteht ein negatives **Anion**.
+  Metalle haben wenige Außenelektronen, die nur locker gebunden sind. Sie geben sie leicht ab. Nichtmetallen fehlen nur ein paar Elektronen zur vollen Schale, sie nehmen welche auf. Danach haben beide oft dieselbe Elektronenverteilung wie ein **Edelgas**.
+  Von selbst springt ein Elektron nicht einfach ab. Es kostet immer Energie, es wegzunehmen. Lohnend wird es erst, weil sich die entstehenden Ionen danach stark anziehen.
+vorstellung: |
+  Stell dir einen Kontostand vor. Protonen sind Guthaben, Elektronen sind Schulden. Sind beide gleich groß, steht das Konto auf null. Verschwindet eine Schuld, bist du im Plus. Kommt eine dazu, bist du im Minus. Am Guthaben, also an den Protonen, ändert sich dabei nie etwas.
+alltag: |
+  - Mineralwasser enthält Calcium-, Magnesium- und Natrium-Ionen. Sie stehen auf dem Etikett.
+  - Nerven leiten Signale weiter, indem Natrium- und Kalium-Ionen durch die Zellwand strömen.
+  - Blitze und Flammen enthalten Ionen, deshalb können sie Strom leiten.
+gefahr: 'Metallisches Natrium und Chlorgas sind gefährlich. Ihre Ionen im Kochsalz sind es nicht. Ein Ion verhält sich völlig anders als das Atom.'
+wissenschaft: |
+  Die Energie, um einem Gasatom ein Elektron zu entreißen, heißt **Ionisierungsenergie**. Beim Natrium sind es 5,14 eV für das erste und 47,3 eV für das zweite Elektron. Das zweite müsste aus der vollen Schale darunter kommen, deshalb gibt es in Salzen nur $\mathrm{Na^+}$. Die Energie, die bei der Aufnahme eines Elektrons frei wird, heißt **Elektronenaffinität**.
+  Die Edelgasregel ist eine Faustregel. Viele Ionen der Übergangsmetalle halten sich nicht daran. $\mathrm{Fe^{2+}}$ und $\mathrm{Fe^{3+}}$ haben keine Edelgaskonfiguration. Eisen gibt dabei zuerst die 4s-Elektronen ab, obwohl sie nach den 3d-Elektronen notiert werden.
+  Kationen sind kleiner als ihre Atome, weil oft eine ganze Schale wegfällt. Anionen sind größer, weil sich mehr Elektronen gegenseitig abstoßen.
+formeln:
+  - id: ionenladung
+    name: Ladung eines Ions
+    latex: 'q = Z - N_e'
+    aussage: Die Ladungszahl ist die Anzahl der Protonen minus die Anzahl der Elektronen.
+    variablen: [{ s: 'q', name: 'Ladungszahl' }, { s: 'Z', name: 'Anzahl der Protonen', key: Z, wert: 12 }, { s: 'N_e', name: 'Anzahl der Elektronen', key: Ne, wert: 10 }]
+    rechner: { ausdruck: 'Z-Ne', s: 'q', einheit: 'Elementarladungen' }
+    gueltig: 'Immer. Die Ladung in Coulomb erhältst du, wenn du mit der Elementarladung $e = 1{,}602 \cdot 10^{-19}\ \mathrm{C}$ malnimmst.'
+    beispiel: 'Magnesium hat 12 Protonen. Mit 10 Elektronen ist die Ladung $12 - 10 = +2$, also $\mathrm{Mg^{2+}}$.'
+  - id: ionenbildung-hauptgruppen
+    name: Übliche Ladung in den Hauptgruppen
+    latex: 'q = V \ \text{(Metalle)} \qquad q = V - 8 \ \text{(Nichtmetalle)}'
+    aussage: Metalle geben alle Außenelektronen ab, Nichtmetalle füllen auf acht auf.
+    variablen: [{ s: 'q', name: 'Ladungszahl' }, { s: 'V', name: 'Anzahl der Außenelektronen, hier für ein Nichtmetall', key: V, wert: 6 }]
+    rechner: { ausdruck: 'V-8', s: 'q', einheit: 'Elementarladungen' }
+    gueltig: 'Eine Faustregel für einfache Ionen der Gruppen 1, 2, 16 und 17, dazu Aluminium und Stickstoff. Für Übergangsmetalle gilt sie nicht. Der Rechner nutzt die Form für Nichtmetalle.'
+    beispiel: 'Sauerstoff hat 6 Außenelektronen. $6 - 8 = -2$, also $\mathrm{O^{2-}}$.'
+fehler:
+  - { falsch: 'Ein positives Ion hat Protonen dazubekommen.', richtig: 'Es hat Elektronen verloren. Protonen sitzen fest im Kern, chemische Reaktionen ändern ihre Zahl nie.' }
+  - { falsch: 'Natrium will ein Elektron loswerden.', richtig: 'Atome wollen nichts. Das Abgeben kostet sogar Energie. Insgesamt wird aber Energie frei, wenn sich die Ionen zu einem Kristall verbinden, siehe [Ionenbindung](thema:ionenbindung).' }
+  - { falsch: 'Anionen sind kleiner, weil sie negativ sind.', richtig: 'Sie sind größer als das Atom. Mehr Elektronen stoßen sich stärker ab, und der Kern zieht nicht stärker.' }
+versuche:
+  - { titel: 'Natrium wird zum Ion', auftrag: 'Vergleiche Natrium mit Ladung 0 und Ladung 1+. Was passiert mit der dritten Schale?', werte: { element: Na, modell: schale, ladung: 1 }, beobachtung: 'Die dritte Schale ist leer und fällt weg. Übrig bleiben zehn Elektronen, so viele wie bei Neon.' }
+  - { titel: 'Chlor nimmt auf', auftrag: 'Gib Chlor ein Elektron dazu. Wie viele sitzen jetzt außen?', werte: { element: Cl, modell: schale, ladung: -1 }, beobachtung: 'Acht. Das Chlorid-Ion hat dieselbe Elektronenverteilung wie Argon.' }
+  - { titel: 'Eisen hält sich nicht daran', auftrag: 'Prüfe bei Eisen mit der Ladung 3+, ob eine Edelgaskonfiguration entsteht.', werte: { element: Fe, modell: schale, ladung: 3 }, beobachtung: 'Nein. Es bleiben 23 Elektronen übrig. Trotzdem ist dieses Ion sehr häufig, zum Beispiel im Rost.' }
+quiz:
+  - frage: Ein Calciumatom gibt zwei Elektronen ab. Welches Teilchen entsteht?
+    grad: 1
+    antworten: [{ t: '$\mathrm{Ca^{2+}}$', richtig: true, weil: 'Zwei negative Ladungen fehlen, also ist es zweifach positiv.' }, { t: '$\mathrm{Ca^{2-}}$', weil: 'Dafür müsste es zwei Elektronen aufnehmen.' }, { t: 'Ein Argonatom', weil: 'Die Elektronen sind gleich verteilt wie bei Argon. Im Kern sind aber weiter 20 Protonen.' }]
+  - frage: Wie viele Elektronen hat ein Aluminium-Ion $\mathrm{Al^{3+}}$? Aluminium hat die Ordnungszahl 13.
+    grad: 1
+    ergebnis: 10
+    einheit: Elektronen
+    toleranz: 0.001
+    weil: '$13 - 3 = 10$. Das ist die Elektronenzahl von Neon.'
+  - frage: Welches Teilchen ist am kleinsten? Alle haben zehn Elektronen.
+    grad: 2
+    antworten: [{ t: '$\mathrm{Mg^{2+}}$', richtig: true, weil: 'Zwölf Protonen ziehen an zehn Elektronen, das ist hier die stärkste Anziehung.' }, { t: 'Ne', weil: 'Hier ziehen nur zehn Protonen.' }, { t: '$\mathrm{F^-}$', weil: 'Nur neun Protonen für zehn Elektronen. Das Fluorid-Ion ist das größte der drei.' }]
+  - frage: Warum gibt es im Kochsalz kein $\mathrm{Na^{2+}}$?
+    grad: 3
+    antworten: [{ t: 'Das zweite Elektron käme aus einer vollen, viel fester gebundenen Schale', richtig: true, weil: 'Dafür wären 47,3 eV nötig, fast zehnmal so viel wie für das erste. Das holt kein Kristall wieder herein.' }, { t: 'Natrium hat nur ein Elektron', weil: 'Es hat elf. Nur in der äußersten Schale ist es eines.' }, { t: 'Zweifach geladene Ionen gibt es nicht', weil: 'Doch, zum Beispiel $\mathrm{Mg^{2+}}$ und $\mathrm{Ca^{2+}}$.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 2: Atoms, Molecules, and Ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST Atomic Spectra Database', url: 'https://www.nist.gov/pml/atomic-spectra-database', hinweis: 'Gemessene Ionisierungsenergien.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Offizielle Definitionen von Ion, Kation und Anion, englisch.' }
+verbindungen: [{ zu: atombau, warum: 'Der Aufbau des neutralen Atoms.' }, { zu: ionenbindung, warum: 'Was passiert, wenn sich Ionen treffen.' }, { zu: periodentrends, warum: 'Warum manche Atome leichter Elektronen abgeben.' }, { zu: redoxreaktionen, warum: 'Elektronen wechseln von einem Teilchen zum anderen.' }]

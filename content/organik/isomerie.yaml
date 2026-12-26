@@ -1,0 +1,78 @@
+id: isomerie
+titel: Isomerie
+bereich: organik
+grad: 2
+teaser: Gleiche Atome, gleiche Formel und doch zwei verschiedene Stoffe.
+stichworte: [Isomer, Isomerie, Konstitutionsisomer, Stereoisomer, cis, trans, Chiralität, Spiegelbild, Enantiomer, Butan, Alanin, optische Aktivität, Doppelbindung]
+fragen: ['Können zwei verschiedene Stoffe dieselbe Formel haben?', 'Was bedeutet chiral?', 'Was sind Transfette?', 'Warum riechen Spiegelbilder von Molekülen verschieden?']
+personen: [{ name: 'Louis Pasteur', rolle: 'Trennte 1848 spiegelbildliche Kristalle eines Salzes der Weinsäure mit der Pinzette.' }, { name: 'Jacobus Henricus van ’t Hoff', rolle: 'Erklärte 1874 die Spiegelbilder mit dem Kohlenstofftetraeder.' }]
+simulationen: [{ id: isomerie, titel: 'Isomere vergleichen' }]
+was: |
+  Aus denselben Bausteinen kannst du verschiedene Dinge bauen. Bei Molekülen ist es genauso. Hier stehen immer zwei Stoffe mit derselben Summenformel nebeneinander. Dreh sie und finde den Unterschied.
+warum: |
+  Die Summenformel zählt nur die Atome. Sie verrät nicht, wer mit wem verbunden ist. Dabei gibt es zwei Fälle:
+  - Bei **Konstitutionsisomeren** sind die Atome anders verknüpft. Butan ist eine Kette, Isobutan hat einen Zweig.
+  - Bei **Stereoisomeren** sind dieselben Atome verbunden, sie liegen aber anders im Raum. Das passiert an Doppelbindungen, um die sich nichts drehen kann. Oder das Molekül ist ein Spiegelbild des anderen.
+  Eine andere Form bedeutet andere Kräfte zwischen den Molekülen. Deshalb unterscheiden sich Siedepunkt, Geruch oder Wirkung.
+vorstellung: |
+  Leg deine Hände aufeinander. Beide haben fünf Finger in derselben Reihenfolge, trotzdem liegen sie nicht deckungsgleich. Sie sind Spiegelbilder. Ein rechter Handschuh passt nur an die rechte Hand. Genauso passt oft nur eines von zwei spiegelbildlichen Molekülen in einen Rezeptor deines Körpers.
+  Konstitutionsisomere sind eher wie zwei Häuser aus demselben Satz Legosteine.
+alltag: |
+  - Fast alle Aminosäuren in deinen Eiweißen haben dieselbe Händigkeit, zum Beispiel [L-Alanin](molekuel:l-alanin).
+  - Der Duftstoff Carvon riecht in der einen Form nach Kümmel und in der anderen nach grüner Minze.
+  - Transfette haben an der Doppelbindung eine andere Lage als die meisten natürlichen Pflanzenfette und gelten als ungesund.
+  - Beim Medikament Contergan kamen beide Spiegelbilder zusammen vor. Es löste um 1960 schwere Fehlbildungen aus. Seitdem prüft man Spiegelbilder von Wirkstoffen einzeln.
+wissenschaft: |
+  Konstitutionsisomere können sogar zu verschiedenen Stoffklassen gehören. [Ethanol](molekuel:ethanol) siedet bei 78 °C, [Dimethylether](molekuel:dimethylether) mit derselben Formel $\mathrm{C_2H_6O}$ schon bei −25 °C. Nur der Alkohol bildet untereinander Wasserstoffbrücken.
+  An einer Doppelbindung verhindert die $\pi$-Bindung die freie Drehung. Liegen gleiche Reste auf derselben Seite, heißt das Isomer **cis**, sonst **trans**. Für beliebige Reste verwendet man $Z$ und $E$ mit festen Vorrangregeln. cis-But-2-en hat einen kleinen Dipol und siedet etwas höher.
+  Ein C-Atom mit vier verschiedenen Resten ist ein **Stereozentrum**. Bild und Spiegelbild heißen **Enantiomere**. Sie haben gleiche Schmelzpunkte und gleiche Energie. Sie drehen aber die Ebene von polarisiertem Licht in entgegengesetzte Richtung und reagieren mit anderen händigen Stoffen verschieden.
+formeln:
+  - id: doppelbindungsaequivalente
+    name: Ringe und Mehrfachbindungen aus der Formel
+    latex: '\mathrm{DBE} = \frac{2\,N_\mathrm{C} + 2 + N_\mathrm{N} - N_\mathrm{H}}{2}'
+    aussage: 'Die Summenformel verrät, wie viele Ringe und zusätzliche Bindungen ein Molekül zusammen hat. Das grenzt mögliche Isomere ein.'
+    variablen:
+      - { s: '\mathrm{DBE}', name: 'Doppelbindungsäquivalente: Ringe und zusätzliche Bindungen zusammen' }
+      - { s: 'N_\mathrm{C}', name: 'Anzahl der C-Atome', key: C, wert: 4 }
+      - { s: 'N_\mathrm{N}', name: 'Anzahl der N-Atome', key: Nz, wert: 0 }
+      - { s: 'N_\mathrm{H}', name: 'Anzahl der H-Atome, Halogene zählen mit', key: H, wert: 8 }
+    rechner: { ausdruck: '(2*C+2+Nz-H)/2', s: '\mathrm{DBE}', einheit: 'Ringe oder Mehrfachbindungen' }
+    gueltig: 'Für ungeladene Moleküle mit üblichen Bindungszahlen. Sauerstoff ändert nichts. Eine Dreifachbindung zählt als zwei.'
+    beispiel: '$\mathrm{C_4H_8}$ ergibt 1. Es ist also entweder ein Buten oder ein Ring.'
+  - id: stereoisomere-anzahl
+    name: Höchstzahl der Stereoisomere
+    latex: 'N = 2^{\,k}'
+    aussage: 'Jedes Stereozentrum kann zwei Anordnungen haben.'
+    variablen: [{ s: 'N', name: 'Größte Zahl der Stereoisomere' }, { s: 'k', name: 'Anzahl der Stereozentren', key: k, wert: 4 }]
+    rechner: { ausdruck: '2^k', s: 'N', einheit: 'Stereoisomere' }
+    gueltig: 'Das ist eine Obergrenze. Ist ein Molekül in sich spiegelbildlich gebaut, fallen Formen zusammen und es sind weniger.'
+    beispiel: 'Glucose hat als offene Kette 4 Stereozentren. Mit derselben Verknüpfung gibt es $2^4 = 16$ Zucker.'
+fehler:
+  - { falsch: 'Gleiche Summenformel heißt gleicher Stoff.', richtig: 'Erst die Strukturformel legt den Stoff fest. Ethanol und Dimethylether haben dieselbe Summenformel und völlig andere Eigenschaften.' }
+  - { falsch: 'Eine gedrehte Kette ist schon ein anderes Isomer.', richtig: 'Um Einfachbindungen drehen sich Moleküle ständig von selbst. Verschiedene Drehstellungen heißen Konformationen, es bleibt derselbe Stoff.' }
+  - { falsch: 'Spiegelbildliche Moleküle haben verschiedene Siedepunkte.', richtig: 'Reine Enantiomere sieden gleich. Unterschiede zeigen sich bei polarisiertem Licht und im Kontakt mit anderen händigen Molekülen.' }
+versuche:
+  - { titel: 'Kette oder Zweig', auftrag: 'Zähle bei beiden Molekülen, an wie viele andere C-Atome jedes C-Atom gebunden ist.', werte: { paar: 'geruest' }, beobachtung: 'In Butan hat kein C-Atom mehr als zwei C-Nachbarn. In Isobutan hat das mittlere drei. Das kompaktere Isobutan siedet tiefer, bei −11,7 °C statt −0,5 °C.' }
+  - { titel: 'Ein Atom sitzt anders', auftrag: 'Wo sitzt links und rechts das Sauerstoffatom?', werte: { paar: 'funktion', symbole: true }, beobachtung: 'In Ethanol sitzt es am Ende und trägt ein H-Atom. In Dimethylether steckt es zwischen zwei C-Atomen. Der Siedepunkt fällt dadurch um rund 100 °C.' }
+  - { titel: 'Gleiche oder andere Seite', auftrag: 'Schau auf die beiden CH₃-Gruppen an der Doppelbindung.', werte: { paar: 'cistrans' }, beobachtung: 'Links liegen sie auf derselben Seite (cis), rechts gegenüber (trans). Ohne die Doppelbindung zu brechen, kommst du nicht von einer Form zur anderen.' }
+  - { titel: 'Spiegelbilder', auftrag: 'Versuche, die beiden Alanine durch Drehen gleich aussehen zu lassen.', werte: { paar: 'spiegel', drehung: 120, symbole: true }, beobachtung: 'Es klappt in keiner Stellung. Auch in Gedanken nicht: Bringst du zwei Gruppen am mittleren C-Atom zur Deckung, sind die anderen beiden vertauscht.' }
+quiz:
+  - frage: Was haben Isomere gemeinsam?
+    grad: 1
+    antworten: [{ t: 'Die Summenformel', richtig: true, weil: 'Es sind dieselben Atome in derselben Anzahl.' }, { t: 'Den Siedepunkt', weil: 'Der hängt von der Form und den Kräften ab. Butan und Isobutan sieden verschieden.' }, { t: 'Die Strukturformel', weil: 'Dann wäre es derselbe Stoff.' }]
+  - frage: Warum gibt es bei Butan keine cis- und trans-Form wie bei But-2-en?
+    grad: 2
+    antworten: [{ t: 'Um die Einfachbindung kann sich das Molekül frei drehen.', richtig: true, weil: 'Die Formen gehen ständig ineinander über und lassen sich nicht trennen.' }, { t: 'Butan hat zu wenige C-Atome.', weil: 'Beide haben vier C-Atome. Es kommt auf die Doppelbindung an.' }, { t: 'Butan ist ein Gas.', weil: 'But-2-en ist bei Zimmertemperatur ebenfalls ein Gas.' }]
+  - frage: Ein Molekül hat die Formel $\mathrm{C_6H_6}$. Wie viele Doppelbindungsäquivalente sind das?
+    grad: 2
+    ergebnis: 4
+    einheit: Ringe oder Mehrfachbindungen
+    weil: '$(2 \cdot 6 + 2 - 6)/2 = 4$. Bei Benzol sind das ein Ring und drei Doppelbindungen.'
+  - frage: Wann ist ein C-Atom ein Stereozentrum?
+    grad: 3
+    antworten: [{ t: 'Wenn es vier verschiedene Reste trägt', richtig: true, weil: 'Dann gibt es zwei Anordnungen, die sich wie Bild und Spiegelbild verhalten.' }, { t: 'Wenn es eine Doppelbindung hat', weil: 'Dann trägt es nur drei Reste, und die liegen in einer Ebene. Diese Umgebung ist mit ihrem Spiegelbild deckungsgleich.' }, { t: 'Wenn es zwei gleiche Reste trägt', weil: 'Dann lässt sich das Spiegelbild durch Drehen mit dem Original zur Deckung bringen.' }]
+quellen:
+  - { titel: 'OpenStax Organic Chemistry, Kapitel 5: Stereochemistry', url: 'https://openstax.org/books/organic-chemistry/pages/5-why-this-chapter', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'PubChem: L-Alanin', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5950', hinweis: 'Struktur und Eigenschaften.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 20.1: Hydrocarbons', url: 'https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons', hinweis: 'Isomere der Kohlenwasserstoffe.' }
+verbindungen: [{ zu: kohlenwasserstoffe, warum: 'Mit jedem C-Atom wächst die Zahl der Isomere.' }, { zu: funktionelle-gruppen, warum: 'Isomere können zu verschiedenen Stoffklassen gehören.' }, { zu: molekuelgeometrie, warum: 'Der Tetraeder macht Spiegelbilder möglich.' }]

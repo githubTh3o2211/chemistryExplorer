@@ -1,0 +1,10 @@
+- { id: periodensystem, titel: Periodensystem, beschreibung: '118 Elemente, eine Ordnung. Hier lernst du, warum Elemente in einer Spalte sich ähneln und wie sich Eigenschaften vorhersagen lassen.' }
+- { id: atome, titel: Atome, beschreibung: 'Protonen, Neutronen, Elektronen: Woraus Atome bestehen, wie aus ihnen Ionen und Isotope werden und wo sich Elektronen aufhalten.' }
+- { id: molekuele, titel: Moleküle und Bindungen, beschreibung: 'Was Atome zusammenhält, welche Form Moleküle annehmen und warum Wasser flüssig ist.' }
+- { id: reaktionen, titel: Chemische Reaktionen, beschreibung: 'Aus Stoffen werden andere Stoffe. Wie das abläuft, wie schnell es geht und wann es zum Stillstand kommt.' }
+- { id: saeuren-basen, titel: Säuren und Basen, beschreibung: 'Protonen wechseln den Besitzer. Vom pH-Wert über die Neutralisation bis zum Puffer im Blut.' }
+- { id: organik, titel: Organische Chemie, beschreibung: 'Die Chemie des Kohlenstoffs: Kraftstoffe, Alkohole, Duftstoffe und Kunststoffe.' }
+- { id: anorganik, titel: Anorganische Chemie, beschreibung: 'Salze, Oxide, Metalle, Mineralien und farbige Komplexe.' }
+- { id: thermodynamik, titel: Thermodynamik, beschreibung: 'Woher die Wärme einer Reaktion kommt und warum manche Vorgänge von selbst ablaufen und andere nicht.' }
+- { id: elektrochemie, titel: Elektrochemie, beschreibung: 'Strom aus Stoffen und Stoffe aus Strom: Batterien, Akkus, Elektrolyse und Rost.' }
+- { id: berechnungen, titel: Chemisches Rechnen, beschreibung: 'Mol, Konzentration, Gasvolumen und Stöchiometrie. Mit Rechenwegen zum Nachvollziehen.' }

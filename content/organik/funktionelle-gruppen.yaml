@@ -1,0 +1,91 @@
+id: funktionelle-gruppen
+titel: Funktionelle Gruppen
+bereich: organik
+grad: 2
+teaser: Finde die kleinen Atomgruppen, die über Geruch, Geschmack und Siedepunkt entscheiden.
+stichworte: [funktionelle Gruppe, Alkohol, Aldehyd, Keton, Carbonsäure, Ester, Hydroxygruppe, Carbonylgruppe, Carboxygruppe, Ethanol, Aceton, Essigsäure, Aroma, Veresterung, Oxidation]
+fragen: ['Warum riecht Nagellackentferner so stark?', 'Woraus besteht Essig?', 'Was ist ein Ester?', 'Warum mischt sich Alkohol mit Wasser?']
+personen: [{ name: 'Emil Fischer', rolle: 'Klärte den Bau vieler Zucker auf und beschrieb 1895 mit Arthur Speier eine Methode der Veresterung.' }]
+simulationen: [{ id: molekuel, titel: 'Moleküle in 3D' }, { id: homologe-reihe, titel: 'Alkane und Alkohole' }]
+was: |
+  In einem organischen Molekül passiert das Spannende meist nur an einer Stelle. Diese Stelle heißt funktionelle Gruppe. Schalte die Hervorhebung ein und suche sie in Ethanol, Aceton und Essigsäure.
+warum: |
+  Die Kohlenstoffkette ist fast unpolar und reagiert träge. Sauerstoff zieht Elektronen stärker an als Kohlenstoff. Wo er sitzt, entstehen **Teilladungen**, und dort greifen andere Stoffe an.
+  - **Alkohole** tragen eine OH-Gruppe, zum Beispiel [Methanol](molekuel:methanol) und [Ethanol](molekuel:ethanol).
+  - **Aldehyde** haben eine C=O-Gruppe am Ende der Kette, an der noch ein H-Atom hängt. Beispiele sind [Methanal](molekuel:methanal) und [Ethanal](molekuel:ethanal).
+  - **Ketone** haben die C=O-Gruppe zwischen zwei C-Atomen, zum Beispiel [Aceton](molekuel:aceton).
+  - **Carbonsäuren** tragen die Gruppe COOH, zum Beispiel [Ameisensäure](molekuel:ameisensaeure) und [Essigsäure](molekuel:essigsaeure).
+  - **Ester** entstehen aus einer Säure und einem Alkohol, zum Beispiel [Essigsäureethylester](molekuel:ethylacetat).
+vorstellung: |
+  Stell dir ein Multifunktionswerkzeug vor. Der Griff ist die Kohlenstoffkette. Was du damit tun kannst, hängt davon ab, welcher Aufsatz vorne steckt. Tauschst du den Aufsatz, wird aus demselben Griff ein anderes Werkzeug.
+  Ganz ohne Einfluss ist der Griff aber nicht: Mit einer langen Kette löst sich auch ein Alkohol kaum noch in Wasser.
+alltag: |
+  - Essig enthält etwa 5 Prozent Essigsäure, eine Carbonsäure.
+  - Viele Fruchtaromen sind Ester. Klebstoffe und Nagellackentferner enthalten oft Essigsäureethylester oder Aceton.
+  - [Vanillin](molekuel:vanillin) hat gleich mehrere Gruppen: Aldehyd, Ether und eine OH-Gruppe am Ring.
+  - Fette sind Ester aus [Glycerin](molekuel:glycerin) und langen Carbonsäuren.
+wissenschaft: |
+  Die Klasse bestimmt die Eigenschaften. Alkohole und Carbonsäuren bilden untereinander [Wasserstoffbrücken](thema:zwischenmolekulare-kraefte) und sieden deshalb hoch. Aldehyde und Ketone sind polar, haben aber kein H-Atom am Sauerstoff. Ihr Siedepunkt liegt dazwischen.
+  Die Klassen hängen über [Redoxreaktionen](thema:redoxreaktionen) zusammen: Ein **primärer** Alkohol lässt sich zum Aldehyd und weiter zur Carbonsäure oxidieren. Ein **sekundärer** Alkohol ergibt ein Keton. Ein **tertiärer** Alkohol lässt sich so nicht oxidieren, ohne dass die Kette zerbricht.
+  Carbonsäuren sind viel saurer als Alkohole. Gibt die COOH-Gruppe ihr Proton ab, verteilt sich die negative Ladung auf zwei gleichwertige O-Atome. Diese **Mesomerie** macht das Ion stabil. Der $\mathrm{p}K_S$-Wert von Essigsäure ist 4,76, der von Ethanol etwa 16.
+  Die Veresterung ist ein [Gleichgewicht](thema:gleichgewicht). Säure und Alkohol setzen sich nie ganz um.
+formeln:
+  - id: alkohol-masse
+    name: Molare Masse eines Alkohols
+    latex: 'M(\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}) = n \cdot 12{,}011 + (2n+2) \cdot 1{,}008 + 15{,}999'
+    aussage: 'Aus der allgemeinen Formel der Alkohole folgt für jede Kettenlänge die molare Masse.'
+    variablen: [{ s: 'M', name: 'Molare Masse', einheit: 'g/mol' }, { s: 'n', name: 'Anzahl der Kohlenstoffatome', key: n, wert: 2 }]
+    rechner: { ausdruck: 'n*12.011+(2*n+2)*1.008+15.999', s: 'M', einheit: 'g/mol' }
+    gueltig: 'Für gesättigte Alkohole ohne Ring und mit genau einer OH-Gruppe.'
+    beispiel: 'Ethanol mit $n = 2$ hat 46,07 g/mol.'
+  - id: veresterung
+    name: Veresterung
+    latex: '\mathrm{R{-}COOH + R''{-}OH \rightleftharpoons R{-}COO{-}R'' + H_2O}'
+    aussage: 'Säure und Alkohol verbinden sich zum Ester, dabei wird Wasser frei. Rückwärts heißt die Reaktion Hydrolyse.'
+    variablen: [{ s: '\mathrm{R},\ \mathrm{R''}', name: 'Reste, also beliebige Kohlenstoffgerüste. Bei der Säure kann R auch ein H-Atom sein' }]
+    gueltig: 'Die Gleichung zeigt nur Anfang und Ende. Der Weg dorthin läuft über mehrere Zwischenstufen und braucht meist eine Säure als Katalysator.'
+    beispiel: 'Essigsäure und Ethanol ergeben Essigsäureethylester und Wasser.'
+  - id: ester-ausbeute
+    name: Ausbeute im Gleichgewicht
+    latex: '\eta = \frac{\sqrt{K}}{1 + \sqrt{K}}'
+    aussage: 'So viel Ester entsteht höchstens, wenn du gleiche Stoffmengen Säure und Alkohol einsetzt.'
+    variablen: [{ s: '\eta', name: 'Ausbeute', einheit: '%' }, { s: 'K', name: 'Gleichgewichtskonstante', key: K, wert: 4 }]
+    rechner: { ausdruck: 'sqrt(K)/(1+sqrt(K))*100', s: '\eta', einheit: '%' }
+    gueltig: 'Für gleiche Stoffmengen am Anfang und ohne zusätzliches Wasser. Genau genommen gehören Aktivitäten in $K$, hier stehen dafür Stoffmengen.'
+    beispiel: 'Für Essigsäure und Ethanol ist $K \approx 4$. Es werden also höchstens rund 67 % zu Ester.'
+fehler:
+  - { falsch: 'Alkohole sind Basen, weil sie eine OH-Gruppe haben.', richtig: 'Die OH-Gruppe ist fest an ein C-Atom gebunden. In Wasser entsteht daraus kein Hydroxidion. Ethanol in Wasser ist neutral.' }
+  - { falsch: 'Aldehyd und Keton sind dasselbe, beide haben C=O.', richtig: 'Am C=O des Aldehyds hängt mindestens ein H-Atom. Darum lässt es sich leicht weiter oxidieren, ein Keton nicht.' }
+  - { falsch: 'Bei einer Veresterung wird alles zu Ester.', richtig: 'Es stellt sich ein Gleichgewicht ein. Nimmt man Wasser oder Ester heraus, läuft die Reaktion weiter.' }
+gefahr: 'Methanol ist sehr giftig, schon kleine Mengen können blind machen oder töten. Methanal ist giftig und gilt als krebserzeugend. Viele Lösungsmittel wie Aceton und Essigsäureethylester sind leicht entzündlich, ihre Dämpfe soll man nicht einatmen.'
+versuche:
+  - { titel: 'Die OH-Gruppe finden', auftrag: 'Wo sitzt die funktionelle Gruppe in Ethanol?', werte: { molekuel: 'ethanol', gruppen: true, symbole: true }, beobachtung: 'Die OH-Gruppe am Ende leuchtet. Der Rest ist eine Ethankette, der ein H-Atom fehlt.' }
+  - { titel: 'Aldehyd oder Keton?', auftrag: 'Sieh dir Aceton an und wechsle dann zu Ethanal. Wo sitzt die C=O-Gruppe?', werte: { molekuel: 'aceton', gruppen: true }, beobachtung: 'In Aceton sitzt sie in der Mitte zwischen zwei C-Atomen. In Ethanal sitzt sie am Ende und trägt ein H-Atom.' }
+  - { titel: 'Ein Ester unter der Lupe', auftrag: 'Suche im Essigsäureethylester die beiden Bausteine Säure und Alkohol.', werte: { molekuel: 'ethylacetat', gruppen: true }, beobachtung: 'Auf der einen Seite des einfach gebundenen O-Atoms sitzt der Rest der Essigsäure, auf der anderen die zwei C-Atome des Ethanols.' }
+  - { titel: 'Kette gegen Gruppe', sim: homologe-reihe, auftrag: 'Vergleiche Alkohol und Alkan bei einem und bei zehn C-Atomen. Wann macht die OH-Gruppe mehr aus?', werte: { art: 'alkohol', n: 1 }, beobachtung: 'Bei einem C-Atom liegen 226 °C zwischen den Siedepunkten, bei zehn nur noch 57 °C. Je länger die Kette, desto weniger fällt die Gruppe auf.' }
+quiz:
+  - frage: Welche Gruppe macht Essigsäure zur Säure?
+    grad: 1
+    antworten: [{ t: 'Die Carboxygruppe COOH', richtig: true, weil: 'Sie gibt das H-Atom am Sauerstoff als Proton ab.' }, { t: 'Die Methylgruppe CH₃', weil: 'Ihre H-Atome sitzen fest am Kohlenstoff.' }, { t: 'Die Estergruppe', weil: 'Essigsäure ist kein Ester. Einem Ester fehlt gerade das saure H-Atom.' }]
+  - frage: Was entsteht, wenn ein primärer Alkohol schrittweise oxidiert wird?
+    grad: 2
+    antworten: [{ t: 'Erst ein Aldehyd, dann eine Carbonsäure', richtig: true, weil: 'Aus Ethanol wird Ethanal und daraus Essigsäure. So wird Wein zu Essig.' }, { t: 'Ein Keton', weil: 'Das entsteht aus sekundären Alkoholen, bei denen die OH-Gruppe mitten in der Kette sitzt.' }, { t: 'Ein Alken', weil: 'Dafür müsste Wasser abgespalten werden. Das ist keine Oxidation des Moleküls.' }]
+  - frage: Welche molare Masse hat Methanol, also der Alkohol mit $n = 1$?
+    grad: 2
+    ergebnis: 32.04
+    einheit: g/mol
+    toleranz: 0.01
+    weil: '$12{,}011 + 4 \cdot 1{,}008 + 15{,}999 = 32{,}04$.'
+  - frage: Du setzt 1 mol Säure und 1 mol Alkohol ein, die Gleichgewichtskonstante ist 9. Wie viel Prozent werden zu Ester?
+    grad: 3
+    ergebnis: 75
+    einheit: '%'
+    weil: '$\sqrt{9} = 3$, also $\eta = 3/(1+3) = 0{,}75$.'
+  - frage: Warum siedet Ethanol höher als Ethanal, obwohl beide zwei C-Atome haben?
+    grad: 2
+    antworten: [{ t: 'Ethanol bildet untereinander Wasserstoffbrücken, Ethanal nicht.', richtig: true, weil: 'Nur im Ethanol sitzt ein H-Atom direkt am Sauerstoff.' }, { t: 'Ethanol ist viel schwerer.', weil: 'Die molaren Massen sind fast gleich: 46 und 44 g/mol.' }, { t: 'Ethanal ist unpolar.', weil: 'Die C=O-Gruppe ist sogar deutlich polar.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 20.2: Alcohols and Ethers', url: 'https://openstax.org/books/chemistry-2e/pages/20-2-alcohols-and-ethers', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 20.3: Aldehydes, Ketones, Carboxylic Acids, and Esters', url: 'https://openstax.org/books/chemistry-2e/pages/20-3-aldehydes-ketones-carboxylic-acids-and-esters', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'PubChem: Methanol', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/887', hinweis: 'Eigenschaften und Gefahren.' }
+verbindungen: [{ zu: kohlenwasserstoffe, warum: 'Das Gerüst, an dem die Gruppen sitzen.' }, { zu: zwischenmolekulare-kraefte, warum: 'Erklärt Siedepunkte und Löslichkeit.' }, { zu: gleichgewicht, warum: 'Die Veresterung bleibt auf halbem Weg stehen.' }, { zu: saeuren-und-basen, warum: 'Carbonsäuren geben Protonen ab.' }]

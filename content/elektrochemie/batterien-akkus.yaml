@@ -1,0 +1,78 @@
+id: batterien-akkus
+titel: Batterien und Akkus
+bereich: elektrochemie
+grad: 2
+teaser: Lade und entlade einen Lithium-Ionen-Akku und folge den Ionen von einer Seite zur anderen.
+stichworte: [Batterie, Akku, Lithium-Ionen-Akku, Lithium, Handy, Elektroauto, Laden, Entladen, Kapazität, Graphit, Bleiakku, Alkali-Mangan, Brennstoffzelle, Amperestunde]
+fragen: ['Warum kann man einen Akku wieder aufladen und eine Batterie nicht?', 'Wie funktioniert ein Handyakku?', 'Was bedeutet mAh?', 'Warum werden Akkus mit der Zeit schlechter?']
+personen: [{ name: 'John B. Goodenough', rolle: 'Fand um 1980 mit seinem Team Lithiumcobaltoxid als Pluspol. Nobelpreis 2019.' }, { name: 'M. Stanley Whittingham', rolle: 'Baute in den 1970er-Jahren frühe Lithiumakkus. Nobelpreis 2019.' }, { name: 'Akira Yoshino', rolle: 'Baute 1985 den Vorläufer der heutigen Lithium-Ionen-Akkus. Nobelpreis 2019.' }]
+simulationen: [{ id: akku, titel: 'Lithium-Ionen-Akku' }, { id: galvanisch, titel: 'Zum Vergleich: Zink und Kupfer' }]
+was: |
+  In einer Batterie wartet eine Reaktion darauf, dass du den Stromkreis schließt. Ist der Vorrat verbraucht, ist sie leer. Beim Akku lässt sich die Reaktion mit Strom zurückdrehen. Schalte zwischen Laden und Entladen um und beobachte, wohin die Lithiumionen und die Elektronen wandern.
+warum: |
+  Im geladenen Akku steckt das Lithium zwischen den Schichten von **Graphit**. Dort hat es mehr Energie als auf der anderen Seite im Cobaltoxid. Beim Entladen wandert es als Ion durch die Flüssigkeit im Akku. Sein Elektron darf dort nicht durch und nimmt den Weg durch dein Handy.
+  Beim Laden drückt das Netzteil die Elektronen zurück. Die Ionen folgen, und das Lithium sitzt wieder im Graphit.
+  Eine normale **Batterie** lässt sich nicht sicher aufladen. Ihre Stoffe verändern sich so, dass sie nicht sauber in den Ausgangszustand zurückkehren.
+vorstellung: |
+  Stell dir zwei Bücherregale vor. Die Lithiumionen sind Bücher, die von einem Regal ins andere geräumt werden. Die Regale selbst bleiben fast gleich, deshalb klappt das viele hundert Mal.
+  Jedes Mal geht aber ein wenig kaputt oder verloren. Darum hält ein alter Akku kürzer durch.
+alltag: |
+  - Eine Alkali-Mangan-Batterie liefert 1,5 Volt aus Zink und Mangandioxid.
+  - Ein Bleiakku im Auto hat sechs Zellen mit je etwa 2 Volt, zusammen 12 Volt.
+  - Handys und Elektroautos nutzen Lithium-Ionen-Akkus. Sie speichern viel Energie bei wenig Gewicht.
+  - Eine Brennstoffzelle ist eine Zelle, der man den Brennstoff laufend zuführt, meist Wasserstoff.
+wissenschaft: |
+  Beim Entladen gilt vereinfacht am Minuspol $\mathrm{LiC_6 \rightarrow C_6 + Li^+ + e^-}$ und am Pluspol $\mathrm{CoO_2 + Li^+ + e^- \rightarrow LiCoO_2}$. Lithium lagert sich in Schichten ein, ohne deren Gerüst zu zerstören. Das nennt man **Interkalation**. Die mittlere Spannung liegt bei etwa 3,7 V.
+  In der Praxis entfernt man nur etwa die Hälfte des Lithiums aus $\mathrm{LiCoO_2}$, weil das Gitter sonst instabil wird. Viele neuere Akkus verwenden Nickel, Mangan und Cobalt gemischt oder Lithiumeisenphosphat.
+  Der Elektrolyt ist wasserfrei, denn Lithium im Graphit würde mit Wasser reagieren. Auf dem Graphit bildet sich beim ersten Laden eine dünne Schutzschicht. Wächst sie weiter, verbraucht sie Lithium, und die Kapazität sinkt.
+formeln:
+  - id: akku-energie
+    name: Gespeicherte Energie
+    latex: 'W = Q \cdot U'
+    aussage: Kapazität mal Spannung ergibt die Energie.
+    variablen: [{ s: 'W', name: 'Energie', einheit: 'Wh' }, { s: 'Q', name: 'Kapazität', einheit: 'Ah', key: Q, wert: 4.5 }, { s: 'U', name: 'Mittlere Spannung', einheit: 'V', key: U, wert: 3.7 }]
+    rechner: { ausdruck: 'Q*U', s: 'W', einheit: 'Wh' }
+    gueltig: Mit der mittleren Spannung. Genau genommen summiert man über den ganzen Verlauf, denn die Spannung sinkt beim Entladen.
+    beispiel: 'Ein Handyakku mit 4500 mAh speichert $4{,}5 \cdot 3{,}7 \approx 17\ \mathrm{Wh}$.'
+  - id: akku-kapazitaet
+    name: Theoretische Kapazität eines Stoffs
+    latex: 'q = \frac{z \cdot F}{3{,}6 \cdot M}'
+    aussage: Leichte Stoffe, die viele Elektronen liefern, speichern am meisten Ladung je Gramm.
+    variablen: [{ s: 'q', name: 'Ladung je Gramm', einheit: 'mAh/g' }, { s: 'z', name: 'Elektronen je Formeleinheit', key: z, wert: 1 }, { s: 'M', name: 'Molare Masse, hier sechs C-Atome im Graphit', einheit: 'g/mol', key: M, wert: 72.066 }, { s: 'F', name: 'Faraday-Konstante. Der Faktor 3,6 rechnet Coulomb in mAh um', einheit: 'C/mol' }]
+    rechner: { ausdruck: 'z*Far/(3.6*M)', s: 'q', einheit: 'mAh/g' }
+    gueltig: Als oberste Grenze für den reinen Stoff. Gehäuse, Folien und Elektrolyt wiegen mit und senken den Wert der ganzen Zelle deutlich.
+    beispiel: 'Graphit nimmt höchstens ein Lithium je sechs Kohlenstoffatome auf, das sind 372 mAh/g.'
+fehler:
+  - { falsch: 'In einer Batterie ist Strom gespeichert.', richtig: 'Gespeichert ist chemische Energie. Der Strom entsteht erst, wenn die Reaktion läuft.' }
+  - { falsch: 'Beim Entladen werden die Lithiumionen verbraucht.', richtig: 'Sie wechseln nur die Seite. Beim Laden kommen sie zurück.' }
+  - { falsch: 'mAh gibt die Energie an.', richtig: 'Milliamperestunden messen die Ladung. Erst mit der Spannung wird daraus Energie.' }
+gefahr: Beschädigte, überladene oder überhitzte Lithium-Ionen-Akkus können sich selbst entzünden. Nicht öffnen, nicht durchstechen, aufgeblähte Akkus nicht mehr benutzen. Leere Batterien und Akkus gehören zur Sammelstelle. Knopfzellen sind für Kinder lebensgefährlich, wenn sie verschluckt werden.
+versuche:
+  - { titel: 'Handy benutzen', auftrag: 'In welche Richtung wandern Lithiumionen und Elektronen beim Entladen?', werte: { modus: 'entladen', start: 100 }, beobachtung: 'Beide bewegen sich vom Graphit zum Cobaltoxid. Die Ionen gehen innen durch den Separator, die Elektronen außen durch das Gerät.' }
+  - { titel: 'Akku laden', auftrag: 'Was ist beim Laden anders?', werte: { modus: 'laden', start: 10 }, beobachtung: 'Alles läuft rückwärts. Das Netzteil zwingt die Elektronen zum Graphit, die Ionen folgen. Die Spannung steigt dabei.' }
+  - { titel: 'Spannung im Blick', auftrag: 'Beobachte die Spannung, wenn der Akku fast leer ist.', werte: { modus: 'entladen', start: 20, I: 0.5 }, beobachtung: 'Lange sinkt sie nur langsam, kurz vor Schluss bricht sie ein. Daran erkennt das Handy, dass es sich abschalten muss.' }
+  - { titel: 'Einfache Zelle', sim: galvanisch, auftrag: 'Vergleiche mit Zink und Kupfer. Welche Zelle hat mehr Spannung?', werte: { links: 'Zn', rechts: 'Cu' }, beobachtung: 'Zink und Kupfer liefern 1,1 Volt, der Lithium-Ionen-Akku im Mittel etwa 3,7 Volt. Deshalb reicht dort oft eine einzige Zelle.' }
+quiz:
+  - frage: Was unterscheidet einen Akku von einer normalen Batterie?
+    grad: 1
+    antworten: [{ t: 'Seine Reaktion lässt sich mit Strom umkehren.', richtig: true, weil: 'Beim Laden entstehen wieder die ursprünglichen Stoffe.' }, { t: 'Er enthält keine Chemikalien.', weil: 'Auch im Akku läuft eine chemische Reaktion ab, ohne sie gäbe es keine Spannung.' }, { t: 'Er kann nicht leer werden.', weil: 'Ist das Lithium auf der anderen Seite angekommen, ist auch der Akku leer.' }]
+  - frage: Welchen Weg nehmen die Elektronen beim Entladen?
+    grad: 1
+    antworten: [{ t: 'Außen herum durch das Gerät', richtig: true, weil: 'Der Elektrolyt leitet Ionen, aber keine Elektronen. So leisten sie unterwegs Arbeit.' }, { t: 'Durch den Separator', weil: 'Dort kommen nur Ionen durch. Kämen Elektronen durch, wäre das ein Kurzschluss.' }, { t: 'Sie bleiben im Graphit', weil: 'Dann würde kein Strom fließen, und das Lithium könnte nicht als Ion wegwandern.' }]
+  - frage: Ein Akku hat 5000 mAh und im Mittel 3,8 V. Wie viele Wattstunden speichert er?
+    grad: 2
+    ergebnis: 19
+    einheit: Wh
+    weil: '5000 mAh sind 5 Ah. $5 \cdot 3{,}8 = 19\ \mathrm{Wh}$.'
+  - frage: Warum enthält der Elektrolyt eines Lithium-Ionen-Akkus kein Wasser?
+    grad: 2
+    antworten: [{ t: 'Lithium im Graphit würde mit Wasser reagieren.', richtig: true, weil: 'Außerdem würde Wasser bei fast vier Volt zerlegt. Man nutzt deshalb organische Flüssigkeiten.' }, { t: 'Wasser leitet keine Ionen.', weil: 'Salzwasser leitet Ionen sogar gut. Das Problem ist die Reaktion mit Lithium.' }, { t: 'Wasser wäre zu schwer.', weil: 'Das Gewicht ist nicht der Grund, die üblichen Lösungsmittel sind ähnlich dicht.' }]
+  - frage: 'Metallisches Lithium hat $M = 6{,}94\ \mathrm{g/mol}$ und gibt ein Elektron ab. Wie viele mAh liefert ein Gramm höchstens?'
+    grad: 3
+    ergebnis: 3862
+    einheit: mAh
+    weil: '$96\,485 / (3{,}6 \cdot 6{,}94) \approx 3862$. Das ist gut zehnmal so viel wie bei Graphit. Deshalb forscht man an Akkus mit Lithiummetall.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 17: Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction', hinweis: 'Englisch, mit Abschnitt zu Batterien und Brennstoffzellen.' }
+  - { titel: 'Nobelpreis für Chemie 2019', url: 'https://www.nobelprize.org/prizes/chemistry/2019/summary/', hinweis: 'Zur Entwicklung der Lithium-Ionen-Akkus, englisch.' }
+verbindungen: [{ zu: galvanische-zelle, warum: 'Das Grundprinzip jeder Batterie.' }, { zu: elektrolyse, warum: 'Laden heißt, eine Reaktion mit Strom zu erzwingen.' }, { zu: redoxreaktionen, warum: 'Auch hier werden Elektronen abgegeben und aufgenommen.' }, { zu: energie-waerme, warum: 'Chemische Energie wird in andere Formen umgewandelt.' }]

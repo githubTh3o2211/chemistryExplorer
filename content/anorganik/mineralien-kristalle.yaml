@@ -1,0 +1,84 @@
+id: mineralien-kristalle
+titel: Mineralien und Kristalle
+bereich: anorganik
+grad: 2
+teaser: Geh in das Innere von Salz, Diamant und Graphit und zähle die Nachbarn.
+stichworte: [Mineral, Kristall, Kristallgitter, Elementarzelle, Diamant, Graphit, Quarz, Halit, Fluorit, Zinkblende, Koordinationszahl, Gestein, Mohs, Härte, Dichte, Edelstein]
+fragen: ['Warum ist Diamant so hart?', 'Warum schreibt ein Bleistift?', 'Warum haben Kristalle glatte Flächen?', 'Was ist der Unterschied zwischen Mineral und Gestein?']
+personen: [{ name: 'Max von Laue', rolle: 'Ließ 1912 Röntgenstrahlen an Kristallen beugen und bewies so das Gitter.' }, { name: 'William Henry und William Lawrence Bragg', rolle: 'Bestimmten ab 1913 die ersten Kristallstrukturen, darunter Kochsalz und Diamant.' }, { name: 'Friedrich Mohs', rolle: 'Führte 1812 die Härteskala für Minerale ein.' }]
+simulationen: [{ id: kristallgitter, titel: 'Kristallgitter' }]
+was: |
+  In einem Kristall sitzen die Teilchen in einem Muster, das sich in alle Richtungen wiederholt. Das kleinste Stück dieses Musters heißt Elementarzelle. Wähle einen Kristall, zähle die Nachbarn und vergleiche.
+warum: |
+  Teilchen ordnen sich so an, dass sie möglichst wenig Energie haben. Bei Ionen heißt das: viele Gegenladungen nah, gleiche Ladungen fern. Bei Kohlenstoff im Diamant heißt es: vier feste Bindungen in genau festgelegte Richtungen.
+  Weil sich dieselbe Anordnung immer wiederholt, wachsen auch die Außenflächen eben. Deshalb haben Kristalle glatte Flächen und feste Winkel. Ein **Mineral** ist ein natürlich entstandener Feststoff mit bestimmter Zusammensetzung und meist mit Kristallgitter. Ein **Gestein** ist ein Gemisch aus Mineralen.
+vorstellung: |
+  Denk an ein Tapetenmuster. Es genügt, ein kleines Stück zu kennen, der Rest ist Wiederholung. Ein Kristall ist dasselbe in drei Dimensionen.
+  Die Kugeln und Stäbe sind nur ein Modell. Schalte auf raumfüllend um, dann siehst du, wie dicht die Teilchen wirklich liegen.
+alltag: |
+  - Diamant schneidet Glas und Beton. Graphit, derselbe Stoff, schreibt auf Papier.
+  - Kochsalz bricht in Würfel. Schau dir ein Salzkorn mit der Lupe an.
+  - Quarz schwingt in Uhren sehr gleichmäßig und gibt den Takt vor.
+  - Fluorit liefert Fluor für die Industrie, aus Zinkblende gewinnt man Zink.
+  - Kalkstein und Marmor bestehen vor allem aus dem Mineral Calcit.
+wissenschaft: |
+  Alle Kristalle lassen sich sieben Kristallsystemen und 14 Bravais-Gittern zuordnen. In der Zelle zählen Teilchen nur anteilig: an einer Ecke zu $\tfrac18$, auf einer Kante zu $\tfrac14$, auf einer Fläche zu $\tfrac12$ und im Inneren ganz.
+  Bei Ionenkristallen hängt die **Koordinationszahl** stark vom Größenverhältnis ab. Das große $\mathrm{Cs^+}$ hat 8 Nachbarn, $\mathrm{Na^+}$ hat 6, $\mathrm{Zn^{2+}}$ in der Zinkblende nur 4. Die Regel über die Radien ist eine Näherung und versagt in manchen Fällen.
+  Diamant und Graphit sind **Modifikationen** des Kohlenstoffs. Diamant ist $sp^3$-gebunden und isoliert. Graphit ist $sp^2$-gebunden. Seine übrigen Elektronen sind in den Schichten beweglich, deshalb leitet er Strom. Bei Normaldruck ist Graphit die etwas stabilere Form. Diamant wandelt sich trotzdem nicht um, weil die Aktivierungsenergie zu hoch ist.
+  Farben entstehen oft durch Spuren fremder Ionen: Wenig Chrom macht Aluminiumoxid zum roten Rubin.
+formeln:
+  - id: dichte-elementarzelle
+    name: Dichte aus der Elementarzelle
+    latex: '\rho = \frac{Z \cdot M}{N_A \cdot a^3}'
+    aussage: 'Aus einer winzigen Zelle folgt die Dichte des ganzen Kristalls.'
+    variablen: [{ s: '\rho', name: 'Dichte', einheit: '$\mathrm{g/cm^3}$' }, { s: 'Z', name: 'Formeleinheiten je Zelle', key: Zz, wert: 4 }, { s: 'M', name: 'Molare Masse, hier NaCl', einheit: 'g/mol', key: M, wert: 58.443 }, { s: 'a', name: 'Kantenlänge der Zelle', einheit: 'pm', key: a, wert: 564 }, { s: 'N_A', name: 'Avogadro-Konstante', einheit: '1/mol' }]
+    rechner: { ausdruck: 'Zz*M/(NA*(a*1e-10)^3)', s: '\rho', einheit: '$\mathrm{g/cm^3}$' }
+    gueltig: 'Für würfelförmige Zellen. Allgemein steht statt $a^3$ das Zellvolumen. Fehlstellen im echten Kristall senken die Dichte minimal.'
+    beispiel: 'Kochsalz ergibt $2{,}16\ \mathrm{g/cm^3}$, das passt gut zum gemessenen Wert.'
+  - id: ecken-zaehlen
+    name: Teilchen je Zelle
+    latex: 'Z = \frac{N_\mathrm{Ecke}}{8} + \frac{N_\mathrm{Kante}}{4} + \frac{N_\mathrm{Fl\ddot{a}che}}{2} + N_\mathrm{innen}'
+    aussage: 'Teilchen am Rand gehören mehreren Zellen gemeinsam und zählen nur teilweise.'
+    variablen: [{ s: 'Z', name: 'Teilchen je Zelle' }, { s: 'N_\mathrm{Ecke}', name: 'Teilchen auf Ecken', key: Ne, wert: 8 }, { s: 'N_\mathrm{Kante}', name: 'Teilchen auf Kanten', key: Nk, wert: 0 }, { s: 'N_\mathrm{Fl\ddot{a}che}', name: 'Teilchen auf Flächen', key: Nf, wert: 6 }, { s: 'N_\mathrm{innen}', name: 'Teilchen im Inneren', key: Ni, wert: 0 }]
+    rechner: { ausdruck: 'Ne/8+Nk/4+Nf/2+Ni', s: 'Z', einheit: 'Teilchen' }
+    gueltig: 'Für würfel- und quaderförmige Zellen.'
+    beispiel: 'Kupfer: 8 Ecken und 6 Flächen ergeben $1 + 3 = 4$ Atome je Zelle.'
+herleitung:
+  titel: Wie wiegt man einen Kristall mit dem Lineal?
+  annahmen: ['Der Kristall besteht aus lauter gleichen Zellen ohne Lücken.', 'Die Zelle ist ein Würfel mit der Kante $a$.', 'Die Kantenlänge kennt man aus der Beugung von Röntgenstrahlen.']
+  schritte:
+    - { text: 'Eine Formeleinheit wiegt die molare Masse geteilt durch die Avogadro-Konstante.', latex: 'm_1 = \frac{M}{N_A}' }
+    - { text: 'In einer Zelle stecken $Z$ Formeleinheiten.', latex: 'm_\mathrm{Zelle} = \frac{Z \cdot M}{N_A}' }
+    - { text: 'Dichte ist Masse durch Volumen, und das Volumen des Würfels ist $a^3$.', latex: '\rho = \frac{Z \cdot M}{N_A \cdot a^3}' }
+    - { text: 'Für Kochsalz mit $a = 564\ \mathrm{pm} = 5{,}64 \cdot 10^{-8}\ \mathrm{cm}$ einsetzen.', latex: '\rho = \frac{4 \cdot 58{,}44}{6{,}022 \cdot 10^{23} \cdot (5{,}64 \cdot 10^{-8})^3} = 2{,}16\ \mathrm{g/cm^3}' }
+  ergebnis: Dichte und Zellgröße hängen über die Avogadro-Konstante zusammen. Umgekehrt hat man diese Konstante mit sehr reinen Siliciumkristallen besonders genau bestimmt.
+fehler:
+  - { falsch: 'Die Stäbe im Modell sind bei Salz echte Bindungen.', richtig: 'Bei Ionenkristallen wirkt die Anziehung in alle Richtungen. Die Linien zeigen nur die nächsten Nachbarn.' }
+  - { falsch: 'Diamant und Graphit bestehen aus verschiedenen Atomen.', richtig: 'Beide sind reiner Kohlenstoff. Nur die Anordnung ist anders.' }
+  - { falsch: 'Glas ist ein Kristall, weil es klar und hart ist.', richtig: 'Glas hat kein regelmäßiges Gitter. Es ist amorph, seine Teilchen liegen ungeordnet.' }
+versuche:
+  - { titel: 'Vier Nachbarn, vier Bindungen', auftrag: 'Hebe im Diamant die nächsten Nachbarn hervor. Welche Form bilden sie?', werte: { stoff: 'diamant', nachbarn: true }, beobachtung: 'Vier Nachbarn sitzen auf den Ecken eines Tetraeders. Dieses feste Netz geht in alle Richtungen weiter, das macht Diamant hart.' }
+  - { titel: 'Schichten im Bleistift', auftrag: 'Dreh Graphit so, dass du von der Seite auf die Schichten schaust.', werte: { stoff: 'graphit', n: 2 }, beobachtung: 'In der Schicht sind es 142 pm bis zum Nachbarn, von Schicht zu Schicht rund 335 pm, die halbe Höhe der Zelle. Die Schichten hängen nur lose aneinander und reiben sich ab.' }
+  - { titel: 'Wie voll ist ein Kristall?', auftrag: 'Zeig Kochsalz raumfüllend an. Welche Ionen sind größer?', werte: { stoff: 'nacl', voll: true }, beobachtung: 'Die Chloridionen sind viel größer und berühren sich fast. Die kleinen Natriumionen füllen die Lücken.' }
+  - { titel: 'Zwei Fluor, ein Calcium', auftrag: 'Vergleiche im Fluorit die Zahl der Teilchen je Elementarzelle.', werte: { stoff: 'caf2', n: 1 }, beobachtung: 'Auf 4 Calciumionen kommen 8 Fluoridionen. So gleicht sich die Ladung aus, daher die Formel CaF₂.' }
+quiz:
+  - frage: Was ist eine Elementarzelle?
+    grad: 1
+    antworten: [{ t: 'Das kleinste Stück, aus dem sich das ganze Gitter durch Wiederholen ergibt', richtig: true, weil: 'Du kannst sie in alle Richtungen verschieben und erhältst den Kristall.' }, { t: 'Ein einzelnes Atom', weil: 'Eine Zelle enthält meist mehrere Teilchen und legt auch die Abstände fest.' }, { t: 'Das kleinste sichtbare Stück eines Minerals', weil: 'Elementarzellen sind weniger als einen Nanometer groß und mit dem Auge nicht zu sehen.' }]
+  - frage: Eine Zelle hat 8 Atome auf den Ecken und 1 Atom in der Mitte, so wie Eisen. Wie viele Atome gehören zur Zelle?
+    grad: 2
+    ergebnis: 2
+    einheit: Atome
+    weil: '$8/8 + 1 = 2$.'
+  - frage: Warum leitet Graphit Strom, Diamant aber nicht?
+    grad: 2
+    antworten: [{ t: 'In Graphit bleibt je Atom ein Elektron übrig, das sich in der Schicht bewegen kann.', richtig: true, weil: 'Jedes C-Atom hat dort nur drei Bindungen. Im Diamant sind alle vier Elektronen fest gebunden.' }, { t: 'Graphit enthält Metallatome.', weil: 'Beide bestehen nur aus Kohlenstoff.' }, { t: 'Graphit besteht aus Ionen.', weil: 'Es sind ungeladene Atome. Auch Ionen in einem festen Kristall leiten kaum.' }]
+  - frage: 'Kupfer hat $a = 361$ pm, $Z = 4$ und $M = 63{,}55$ g/mol. Welche Dichte ergibt sich?'
+    grad: 3
+    ergebnis: 8.97
+    einheit: '$\mathrm{g/cm^3}$'
+    weil: '$4 \cdot 63{,}55 / (6{,}022 \cdot 10^{23} \cdot (3{,}61 \cdot 10^{-8})^3) = 8{,}97$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 10.6: Lattice Structures in Crystalline Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 10.5: The Solid State of Matter', url: 'https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter', hinweis: 'Ionische, metallische, kovalente und molekulare Kristalle.' }
+verbindungen: [{ zu: ionenbindung, warum: 'Sie hält Salzkristalle zusammen.' }, { zu: metallbindung, warum: 'Auch Metalle bilden Gitter.' }, { zu: salze, warum: 'Was passiert, wenn sich der Kristall löst.' }, { zu: hybridisierung, warum: 'Erklärt den Unterschied zwischen Diamant und Graphit.' }]

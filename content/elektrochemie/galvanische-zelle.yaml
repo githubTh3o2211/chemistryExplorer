@@ -1,0 +1,77 @@
+id: galvanische-zelle
+titel: Galvanische Zelle
+bereich: elektrochemie
+grad: 2
+teaser: Kombiniere zwei Metalle und sieh zu, wie daraus eine Spannung und ein Strom aus Elektronen entsteht.
+stichworte: [Galvanische Zelle, Batterie, Daniell-Element, Halbzelle, Anode, Kathode, Ionenbrücke, Salzbrücke, Spannung, Redoxreaktion, Zink, Kupfer, Minuspol, Pluspol]
+fragen: ['Wie erzeugt eine Batterie Strom?', 'Wozu braucht man eine Salzbrücke?', 'Warum fließen Elektronen vom Zink zum Kupfer?', 'Was ist die Anode?']
+personen: [{ name: 'Alessandro Volta', rolle: 'Baute um 1800 die erste Batterie aus gestapelten Metallscheiben.' }, { name: 'John Frederic Daniell', rolle: 'Entwickelte 1836 die Zelle aus Zink und Kupfer, die nach ihm benannt ist.' }]
+simulationen: [{ id: galvanisch, titel: 'Zelle bauen' }, { id: spannungsreihe, titel: 'Metall in Salzlösung' }]
+was: |
+  Zwei verschiedene Metalle stecken in zwei Lösungen. Verbindest du sie mit einem Kabel, fließen Elektronen, und das Messgerät zeigt eine Spannung. Eine chemische Reaktion liefert den Strom. Wähle zwei Metalle aus und finde die Kombination mit der höchsten Spannung.
+warum: |
+  Zink gibt seine Elektronen leichter ab als Kupfer. Berühren sich Zink und Kupferionen direkt, springen die Elektronen einfach über, und es entsteht nur Wärme.
+  In der galvanischen Zelle sind beide Teile getrennt. Die Elektronen müssen den **Umweg durch das Kabel** nehmen. Unterwegs können sie eine Lampe leuchten lassen.
+  Am Zink lösen sich Atome als Ionen auf, dort ist der **Minuspol**. Am Kupfer nehmen Ionen aus der Lösung die Elektronen auf und werden zu Metall, dort ist der **Pluspol**. Die **Ionenbrücke** gleicht die Ladungen aus. Ohne sie wäre nach einem winzigen Moment Schluss.
+vorstellung: |
+  Stell dir zwei Wasserbecken in verschiedener Höhe vor. Öffnest du das Verbindungsrohr, fließt Wasser nach unten und kann ein Mühlrad drehen. Die Spannung entspricht dem Höhenunterschied, die Elektronen entsprechen dem Wasser.
+  Das Bild hat eine Grenze: Bei der Zelle müssen auch Ionen wandern, sonst bleibt der Fluss sofort stehen. Dafür gibt es im Wasserbild kein Gegenstück.
+alltag: |
+  - Jede Batterie ist im Kern eine galvanische Zelle, nur ohne schwappende Flüssigkeit.
+  - Steckst du einen verzinkten Nagel und ein Stück Kupfer in eine Zitrone, misst du knapp ein Volt. Die Energie kommt aus dem Zink und nicht aus der Zitrone. Danach solltest du sie nicht mehr essen.
+  - Berühren sich an einem Haus zwei verschiedene Metalle und wird es nass, entsteht ungewollt eine Zelle. Das unedlere Metall zerfrisst dann, siehe [Korrosion](thema:korrosion).
+wissenschaft: |
+  In jeder Halbzelle stellt sich ein Gleichgewicht zwischen Metall und Ionen ein: $\mathrm{M^{z+} + z\,e^- \rightleftharpoons M}$. Sein Potenzial $E$ lässt sich nur im Vergleich mit einer zweiten Halbzelle messen.
+  Oxidation und Reduktion laufen räumlich getrennt ab. Die **Anode** ist immer der Ort der Oxidation, die **Kathode** der Ort der Reduktion. In der galvanischen Zelle ist die Anode der Minuspol. Bei der [Elektrolyse](thema:elektrolyse) ist es umgekehrt.
+  Für das Daniell-Element gilt $\mathrm{Zn + Cu^{2+} \rightarrow Zn^{2+} + Cu}$ mit $\Delta E^\circ = 1{,}10\ \mathrm{V}$. Die gemessene Spannung ohne Strom hängt mit der freien Enthalpie zusammen: $\Delta G = -z F \Delta E$. Fließt Strom, sinkt die Spannung durch den Innenwiderstand und langsame Vorgänge an den Elektroden.
+formeln:
+  - id: zellspannung
+    name: Zellspannung
+    latex: '\Delta E^\circ = E^\circ_\mathrm{Kathode} - E^\circ_\mathrm{Anode}'
+    aussage: Die Spannung ist die Differenz der beiden Standardpotenziale.
+    variablen: [{ s: '\Delta E^\circ', name: 'Spannung der Zelle ohne Strom', einheit: 'V' }, { s: 'E^\circ_\mathrm{Kathode}', name: 'Potenzial am Pluspol', einheit: 'V', key: Ek, wert: 0.342 }, { s: 'E^\circ_\mathrm{Anode}', name: 'Potenzial am Minuspol', einheit: 'V', key: Ea, wert: -0.762 }]
+    rechner: { ausdruck: 'Ek-Ea', s: '\Delta E^\circ', einheit: 'V' }
+    gueltig: Bei 25 °C, wenn alle Ionen die Konzentration 1 mol/L haben (genau genommen die Aktivität 1) und kein Strom fließt. Für andere Konzentrationen braucht man die [Nernst-Gleichung](thema:elektrodenpotenziale).
+    beispiel: 'Zink und Kupfer: $0{,}342\ \mathrm{V} - (-0{,}762\ \mathrm{V}) = 1{,}10\ \mathrm{V}$.'
+  - id: zellenergie
+    name: Freie Enthalpie einer Zelle
+    latex: '\Delta G = -z \cdot F \cdot \Delta E'
+    aussage: Je höher die Spannung und je mehr Elektronen fließen, desto mehr nutzbare Energie liefert die Reaktion.
+    variablen: [{ s: '\Delta G', name: 'Freie Enthalpie der Reaktion', einheit: 'kJ/mol' }, { s: 'z', name: 'Übertragene Elektronen je Formelumsatz', key: z, wert: 2 }, { s: 'F', name: 'Faraday-Konstante, 96 485 C/mol', einheit: 'C/mol' }, { s: '\Delta E', name: 'Spannung der Zelle ohne Strom', einheit: 'V', key: U, wert: 1.104 }]
+    rechner: { ausdruck: '-z*Far*U', faktor: 0.001, s: '\Delta G', einheit: 'kJ/mol' }
+    gueltig: Für die Zelle ohne Stromfluss. Das ist die größte elektrische Arbeit, die möglich ist. Echte Zellen liefern etwas weniger.
+    beispiel: 'Daniell-Element: $-2 \cdot 96\,485 \cdot 1{,}104\ \mathrm{J/mol} \approx -213\ \mathrm{kJ/mol}$.'
+fehler:
+  - { falsch: 'Elektronen fließen durch die Lösung zurück.', richtig: 'Durch das Kabel fließen Elektronen, durch Lösung und Ionenbrücke wandern Ionen. Freie Elektronen gibt es im Wasser praktisch nicht.' }
+  - { falsch: 'Die Anode ist immer der Pluspol.', richtig: 'Die Anode ist der Ort der Oxidation. In der galvanischen Zelle ist sie der Minuspol, bei der Elektrolyse der Pluspol.' }
+  - { falsch: 'Die Ionenbrücke leitet Elektronen.', richtig: 'Sie lässt Ionen wandern. So lädt sich keine der beiden Lösungen auf.' }
+gefahr: Kupfer- und vor allem Nickel- und Bleisalze sind gesundheitsschädlich oder giftig und gehören nicht in den Ausguss. Versuche damit macht man nur im Unterricht mit Schutzbrille.
+versuche:
+  - { titel: 'Das Daniell-Element', auftrag: 'Verfolge die Elektronen im Kabel. Welches Metall wird weniger?', werte: { links: 'Zn', rechts: 'Cu' }, beobachtung: 'Die Elektronen laufen vom Zink zum Kupfer. Zinkatome gehen als Ionen in Lösung, Kupferionen setzen sich als Metall ab. Es sind 1,1 Volt.' }
+  - { titel: 'Seiten tauschen', auftrag: 'Was ändert sich, wenn Kupfer links steht?', werte: { links: 'Cu', rechts: 'Zn' }, beobachtung: 'Die Spannung bleibt gleich, die Elektronen laufen jetzt von rechts nach links. Minuspol ist immer das unedlere Metall.' }
+  - { titel: 'Höchste Spannung', auftrag: 'Magnesium und Gold liegen in der Liste am weitesten auseinander. Wie viel Volt ergibt das?', werte: { links: 'Mg', rechts: 'Au' }, beobachtung: 'Rechnerisch sind es 3,87 Volt. In Wasser erreicht man das nicht, weil Magnesium auch mit dem Wasser reagiert.' }
+  - { titel: 'Ohne Trennung', sim: spannungsreihe, auftrag: 'Stell den Zinkstab direkt in die Kupferlösung. Wo ist der Strom geblieben?', werte: { metall: 'Zn', loesung: 'Cu' }, beobachtung: 'Das Kupfer scheidet sich direkt auf dem Zink ab. Die Elektronen springen ohne Umweg über, nutzbarer Strom entsteht nicht.' }
+quiz:
+  - frage: Was passiert am Minuspol einer galvanischen Zelle?
+    grad: 1
+    antworten: [{ t: 'Metallatome geben Elektronen ab und gehen als Ionen in Lösung.', richtig: true, weil: 'Das ist die Oxidation. Die Elektronen fließen von dort ins Kabel.' }, { t: 'Ionen nehmen Elektronen auf.', weil: 'Das ist die Reduktion, und sie läuft am Pluspol ab.' }, { t: 'Protonen fließen ins Kabel.', weil: 'Im Kabel bewegen sich nur Elektronen. Atomkerne bleiben, wo sie sind.' }]
+  - frage: Wozu dient die Ionenbrücke?
+    grad: 2
+    antworten: [{ t: 'Sie gleicht die Ladungen in den Lösungen aus.', richtig: true, weil: 'Ohne sie würde sich eine Seite positiv und die andere negativ aufladen. Der Strom käme sofort zum Stillstand.' }, { t: 'Sie leitet die Elektronen zurück.', weil: 'Elektronen fließen nur durch das Kabel. In der Brücke wandern Ionen.' }, { t: 'Sie mischt die beiden Lösungen.', weil: 'Gerade das soll sie verhindern. Kämen Kupferionen ans Zink, gäbe es keinen nutzbaren Strom mehr.' }]
+  - frage: 'Wie groß ist die Standardspannung aus Eisen ($-0{,}447\ \mathrm{V}$) und Silber ($+0{,}800\ \mathrm{V}$)?'
+    grad: 2
+    ergebnis: 1.247
+    einheit: V
+    weil: 'Pluspol minus Minuspol: $0{,}800 - (-0{,}447) = 1{,}247\ \mathrm{V}$.'
+  - frage: Du steckst zwei gleiche Kupferstäbe in zwei gleich konzentrierte Kupfersalzlösungen. Welche Spannung misst du?
+    grad: 2
+    antworten: [{ t: 'Keine, sie ist null.', richtig: true, weil: 'Beide Halbzellen haben dasselbe Potenzial. Ohne Unterschied fließt nichts.' }, { t: '0,34 Volt', weil: 'Das ist das Potenzial von Kupfer gegen Wasserstoff. Hier vergleichst du Kupfer mit Kupfer.' }, { t: '0,68 Volt', weil: 'Potenziale werden voneinander abgezogen und nicht addiert.' }]
+  - frage: 'Eine Zelle liefert $1{,}50\ \mathrm{V}$, je Formelumsatz fließen zwei Elektronen. Wie groß ist $\Delta G$ in kJ/mol?'
+    grad: 3
+    ergebnis: -289.5
+    einheit: kJ/mol
+    weil: '$\Delta G = -2 \cdot 96\,485 \cdot 1{,}50\ \mathrm{J/mol} \approx -289\ \mathrm{kJ/mol}$. Das Minus zeigt: Die Reaktion läuft freiwillig ab.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 17: Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax: Chemistry 2e, Anhang L, Standardpotenziale', url: 'https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials', hinweis: 'Standardpotenziale der Halbzellen.' }
+verbindungen: [{ zu: redoxreaktionen, warum: 'Die Zelle trennt Oxidation und Reduktion räumlich.' }, { zu: elektrodenpotenziale, warum: 'Woher die Spannung kommt und wie die Konzentration mitspielt.' }, { zu: batterien-akkus, warum: 'Dasselbe Prinzip im handlichen Gehäuse.' }, { zu: elektrolyse, warum: 'Der umgekehrte Vorgang: Strom erzwingt eine Reaktion.' }]

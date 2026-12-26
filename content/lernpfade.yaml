@@ -1,0 +1,40 @@
+- id: einstieg
+  titel: Einstieg in die Chemie
+  grad: 1
+  beschreibung: Vom einzelnen Atom bis zur ersten Reaktion. Hier fängst du an, wenn Chemie neu für dich ist.
+  themen: [atombau, periodensystem, isotope, ionen, atombindung, reaktionsablauf, reaktionsgleichungen]
+- id: bindungen
+  titel: Bindungen und Moleküle verstehen
+  grad: 2
+  beschreibung: Warum halten Atome zusammen, und woher bekommt ein Molekül seine Form? Am Ende weißt du, warum Eis schwimmt.
+  themen: [periodentrends, orbitale, atombindung, lewis-formeln, molekuelgeometrie, polare-bindung, zwischenmolekulare-kraefte, hybridisierung]
+- id: stoffe-der-welt
+  titel: Stoffe der Welt
+  grad: 1
+  beschreibung: Salze, Metalle, Mineralien und farbige Lösungen. Du lernst, wie der Aufbau die Eigenschaften bestimmt.
+  themen: [ionenbindung, salze, metallbindung, metalle-nichtmetalle, oxide-hydroxide, mineralien-kristalle, komplexe]
+- id: kohlenstoff
+  titel: Die Welt des Kohlenstoffs
+  grad: 2
+  beschreibung: Benzin, Alkohol, Duftstoffe und Plastik haben eines gemeinsam. Ein Element baut sie alle.
+  themen: [kohlenwasserstoffe, funktionelle-gruppen, isomerie, aromaten, polymere]
+- id: reaktionen-energie
+  titel: Reaktionen und Energie
+  grad: 2
+  beschreibung: Warum brennt Holz erst nach dem Anzünden? Und warum bleiben manche Reaktionen auf halbem Weg stehen?
+  themen: [reaktionsablauf, energie-waerme, aktivierungsenergie, reaktionsgeschwindigkeit, gleichgewicht, entropie, gibbs-energie]
+- id: saeuren-basen-pfad
+  titel: Säuren und Basen
+  grad: 2
+  beschreibung: Von der Zitrone bis zum Blut. Du lernst, was sauer wirklich bedeutet und wie man es berechnet.
+  themen: [konzentration, saeuren-und-basen, ph-wert, neutralisation, puffer]
+- id: strom-aus-chemie
+  titel: Strom aus Chemie
+  grad: 3
+  beschreibung: Elektronen wechseln den Besitzer, und das Handy läuft. Dieser Pfad führt vom Redoxprinzip bis zum Akku.
+  themen: [redoxreaktionen, galvanische-zelle, elektrodenpotenziale, batterien-akkus, elektrolyse, korrosion]
+- id: rechnen
+  titel: Rechnen wie im Labor
+  grad: 2
+  beschreibung: Mol, Liter und Gramm sicher umrechnen. Mit Rechnern, die dir jeden Schritt zeigen.
+  themen: [stoffmenge, konzentration, gasvolumen, reaktionsgleichungen, stoechiometrie]

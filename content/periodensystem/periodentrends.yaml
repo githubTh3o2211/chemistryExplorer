@@ -1,0 +1,81 @@
+id: periodentrends
+titel: Trends im Periodensystem
+bereich: periodensystem
+grad: 2
+teaser: Mehr Protonen, aber kleineres Atom? Finde heraus, warum das stimmt.
+stichworte: [Trend, Atomradius, Kovalenzradius, Elektronegativität, Ionisierungsenergie, Elektronenaffinität, Abschirmung, effektive Kernladung, Slater, Reaktivität]
+fragen: ['Welches Element hat das größte Atom?', 'Was ist Elektronegativität?', 'Warum reagiert Caesium heftiger als Lithium?', 'Warum werden Atome in einer Periode kleiner?']
+personen: [{ name: 'Linus Pauling', rolle: 'Stellte 1932 die Skala der Elektronegativität auf.' }, { name: 'John C. Slater', rolle: 'Gab 1930 einfache Regeln für die Abschirmung an.' }]
+simulationen: [{ id: trends, titel: 'Eigenschaften vergleichen' }]
+was: |
+  Wer das Periodensystem lesen kann, muss Eigenschaften nicht auswendig lernen. Atome werden von links nach rechts kleiner und von oben nach unten größer. Damit hängt fast alles andere zusammen. Wähle eine Eigenschaft und such nach dem Muster.
+warum: |
+  Es ist ein Tauziehen. Der Kern zieht die Außenelektronen an, die inneren Elektronen schirmen ihn ab.
+  **Nach rechts** kommt in jedem Schritt ein Proton dazu. Die neuen Elektronen landen in derselben Schale und schirmen sich gegenseitig kaum ab. Der Zug nach innen wird stärker, das Atom schrumpft.
+  **Nach unten** kommt eine ganze Schale dazu. Die Außenelektronen sind weiter weg und gut abgeschirmt. Das Atom wächst, und sie lassen sich leichter wegnehmen.
+vorstellung: |
+  Stell dir ein Lagerfeuer vor. Die inneren Elektronen sitzen direkt am Feuer und nehmen denen dahinter die Wärme weg. Wer in der letzten Reihe sitzt, spürt wenig und geht leicht. Legst du Holz nach, also Protonen, wird es für alle in derselben Reihe wärmer, und sie rücken näher heran.
+alltag: |
+  - Alkalimetalle geben ihr Elektron so leicht ab, dass man sie unter Öl aufbewahrt.
+  - Fluor zieht Elektronen am stärksten an. Seine Bindung zu Kohlenstoff ist sehr fest, deshalb hält eine Teflonpfanne viel aus.
+  - Caesium verliert sein Elektron besonders leicht. Es steckt in den Atomuhren, die unsere Zeit vorgeben, denn sein einzelnes Außenelektron lässt sich gut messen.
+gefahr: 'Alkalimetalle reagieren mit Wasser sehr heftig, nach unten in der Gruppe immer stärker. Dabei entsteht brennbarer Wasserstoff und ätzende Lauge.'
+wissenschaft: |
+  Die Außenelektronen spüren nur die **effektive Kernladung** $Z_\mathrm{eff} = Z - S$. In der dritten Periode steigt sie nach den Slater-Regeln von 2,2 bei Natrium auf 6,1 bei Chlor. In einer Gruppe bleibt sie nach diesen Regeln etwa gleich, aber der Abstand wächst.
+  Die Trends haben Ausnahmen, die sich erklären lassen. Bor hat eine kleinere Ionisierungsenergie als Beryllium, denn sein Elektron kommt aus dem höher liegenden 2p-Orbital. Sauerstoff liegt unter Stickstoff, weil sich zwei Elektronen ein p-Orbital teilen und abstoßen.
+  Nach den Lanthanoiden sind die Atome kleiner als erwartet, weil f-Elektronen schlecht abschirmen. Darum sind Zirconium und Hafnium fast gleich groß. Diese **Lanthanoidenkontraktion** trägt auch zur hohen Dichte von Osmium und Gold bei.
+  Die Elektronegativität ist keine direkt messbare Größe. Pauling leitete sie aus Bindungsenergien ab.
+formeln:
+  - id: effektive-kernladung
+    name: Effektive Kernladung
+    latex: 'Z_\mathrm{eff} = Z - S'
+    aussage: Die inneren Elektronen verdecken einen Teil der Kernladung.
+    variablen: [{ s: 'Z_\mathrm{eff}', name: 'Kernladung, die ein Außenelektron spürt' }, { s: 'Z', name: 'Ordnungszahl', key: Z, wert: 17 }, { s: 'S', name: 'Abschirmung nach Slater', key: S, wert: 10.9 }]
+    rechner: { ausdruck: 'Z-S', s: 'Z_\mathrm{eff}', einheit: 'Elementarladungen' }
+    gueltig: 'Eine Näherung. In der Schule setzt man für $S$ oft einfach die Zahl der inneren Elektronen ein und erhält für Chlor 7. Slater rechnet genauer mit 0,35 und 0,85 je Elektron. Noch genauer sind Computerrechnungen.'
+    beispiel: 'Für Chlor: $17 - 10{,}9 = 6{,}1$.'
+  - id: kovalenzradius-definition
+    name: Kovalenzradius
+    latex: 'r_\mathrm{kov} = \frac{d}{2}'
+    aussage: Der Radius ist der halbe Abstand zweier gleicher, einfach verbundener Atome.
+    variablen: [{ s: 'r_\mathrm{kov}', name: 'Kovalenzradius', einheit: 'pm' }, { s: 'd', name: 'Abstand der Atomkerne', einheit: 'pm', key: d, wert: 198.8 }]
+    rechner: { ausdruck: 'd/2', s: 'r_\mathrm{kov}', einheit: 'pm' }
+    gueltig: 'Für Einfachbindungen zwischen gleichen Atomen. Tabellenwerte sind Mittel aus vielen Kristallstrukturen und weichen deshalb leicht ab, für Chlor sind es 102 pm.'
+    beispiel: 'In $\mathrm{Cl_2}$ sind die Kerne 198,8 pm voneinander entfernt, der Radius ist also 99,4 pm.'
+herleitung:
+  titel: Warum ist Chlor kleiner als Natrium?
+  annahmen: ['Beide Atome haben drei Schalen.', 'Abschirmung nach Slater: 0,35 je Elektron in derselben Schale, 0,85 je Elektron eine Schale tiefer, 1 für alle weiteren.']
+  schritte:
+    - { text: 'Natrium hat elf Protonen. Das eine Außenelektron wird von acht Elektronen der zweiten und zwei der ersten Schale abgeschirmt.', latex: 'Z_\mathrm{eff}(\mathrm{Na}) = 11 - (8 \cdot 0{,}85 + 2 \cdot 1) = 2{,}2' }
+    - { text: 'Chlor hat 17 Protonen. Ein Außenelektron hat sechs Nachbarn in derselben Schale, darunter ist alles wie bei Natrium.', latex: 'Z_\mathrm{eff}(\mathrm{Cl}) = 17 - (6 \cdot 0{,}35 + 8 \cdot 0{,}85 + 2 \cdot 1) = 6{,}1' }
+    - { text: 'Der Zug auf die äußere Schale ist fast dreimal so stark.', latex: '\frac{6{,}1}{2{,}2} \approx 2{,}8' }
+  ergebnis: 'Bei gleicher Schalenzahl entscheidet die Kernladung. Chlor ist mit 102 pm deutlich kleiner als Natrium mit 166 pm, obwohl es mehr Teilchen enthält.'
+fehler:
+  - { falsch: 'Mehr Protonen, Neutronen und Elektronen machen ein Atom immer größer.', richtig: 'In einer Periode ist es umgekehrt. Die stärkere Kernladung zieht die Schale zusammen.' }
+  - { falsch: 'Edelgase haben die höchste Elektronegativität.', richtig: 'Den höchsten Wert hat Fluor mit 3,98. Für Helium, Neon und Argon gibt es keinen Pauling-Wert, weil keine gewöhnlichen Verbindungen bekannt sind.' }
+  - { falsch: 'Trends gelten ohne Ausnahme.', richtig: 'Es sind Tendenzen. Zwischen Beryllium und Bor oder Stickstoff und Sauerstoff macht die Ionisierungsenergie einen Knick nach unten.' }
+versuche:
+  - { titel: 'Schrumpfende Atome', auftrag: 'Verfolge den Radius in der dritten Periode von Natrium bis Chlor.', werte: { groesse: radius, ausschnitt: p3, z: 11 }, beobachtung: 'Er sinkt von 166 auf 102 pm, obwohl die Atome immer mehr Elektronen haben.' }
+  - { titel: 'Eine Gruppe hinunter', auftrag: 'Wie ändert sich der Radius bei den Alkalimetallen?', werte: { groesse: radius, ausschnitt: g1, z: 55 }, beobachtung: 'Er wächst bis Caesium auf 244 pm. In jeder Zeile kommt eine Schale dazu.' }
+  - { titel: 'Zwei Knicke', auftrag: 'Such in der zweiten Periode die zwei Stellen, an denen die Ionisierungsenergie sinkt.', werte: { groesse: ie, ausschnitt: p2, z: 5 }, beobachtung: 'Bei Bor und bei Sauerstoff. Bor gibt ein p-Elektron ab, bei Sauerstoff stoßen sich zwei Elektronen im selben Orbital ab.' }
+  - { titel: 'Wer zieht am stärksten?', auftrag: 'Vergleiche die Elektronegativität der Halogene.', werte: { groesse: en, ausschnitt: g17, z: 9 }, beobachtung: 'Fluor liegt mit 3,98 vorn. Nach unten sinkt der Wert, weil die Außenschale weiter vom Kern entfernt ist.' }
+quiz:
+  - frage: Welches Atom ist am größten?
+    grad: 1
+    antworten: [{ t: 'Kalium', richtig: true, weil: 'Vier Schalen und nur ein locker gebundenes Außenelektron.' }, { t: 'Natrium', weil: 'Es steht in derselben Gruppe, hat aber eine Schale weniger.' }, { t: 'Brom', weil: 'Es hat auch vier Schalen, aber 16 Protonen mehr als Kalium. Sie ziehen die Schale zusammen.' }]
+  - frage: Wie groß ist die effektive Kernladung für ein Außenelektron von Lithium? Zwei innere Elektronen schirmen mit je 0,85 ab.
+    grad: 2
+    ergebnis: 1.3
+    einheit: Elementarladungen
+    weil: '$3 - 2 \cdot 0{,}85 = 1{,}3$.'
+  - frage: Warum sinkt die Ionisierungsenergie innerhalb einer Gruppe nach unten?
+    grad: 2
+    antworten: [{ t: 'Das Außenelektron ist weiter vom Kern entfernt und besser abgeschirmt', richtig: true, weil: 'Mit dem Abstand nimmt die Anziehung ab.' }, { t: 'Die Kernladung nimmt ab', weil: 'Sie nimmt nach unten zu. Der Abstand und die Abschirmung wiegen aber schwerer.' }, { t: 'Es gibt mehr Außenelektronen', weil: 'In einer Hauptgruppe ist ihre Zahl gleich.' }]
+  - frage: Warum hat Sauerstoff eine kleinere Ionisierungsenergie als Stickstoff?
+    grad: 3
+    antworten: [{ t: 'In einem p-Orbital sitzen zwei Elektronen, die sich abstoßen', richtig: true, weil: 'Eines davon lässt sich leichter entfernen. Bei Stickstoff sitzt jedes p-Elektron allein.' }, { t: 'Sauerstoff hat weniger Protonen', weil: 'Es hat eines mehr. Danach müsste der Wert höher sein.' }, { t: 'Sauerstoff hat eine Schale mehr', weil: 'Beide stehen in der zweiten Periode.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 6: Electronic Structure and Periodic Properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Cordero u. a.: Covalent radii revisited, Dalton Transactions 2008', url: 'https://doi.org/10.1039/B801115J', hinweis: 'Quelle der Radien in der Simulation.' }
+  - { titel: 'PubChem Periodic Table', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/', hinweis: 'Elektronegativität und Ionisierungsenergie.' }
+verbindungen: [{ zu: periodensystem, warum: 'Der Aufbau der Tabelle.' }, { zu: polare-bindung, warum: 'Verschiedene Elektronegativität macht Bindungen polar.' }, { zu: ionen, warum: 'Wer Elektronen leicht abgibt, wird zum Kation.' }, { zu: metalle-nichtmetalle, warum: 'Links unten Metalle, rechts oben Nichtmetalle.' }]

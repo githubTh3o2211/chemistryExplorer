@@ -1,0 +1,86 @@
+id: hybridisierung
+titel: Hybridisierung
+bereich: molekuele
+grad: 3
+teaser: Aus einer Kugel und drei Hanteln werden vier gleiche Keulen. Misch die Orbitale selbst.
+stichworte: [Hybridisierung, Hybridorbital, sp3, sp2, sp, Sigmabindung, Pi-Bindung, Kohlenstoff, Doppelbindung, Dreifachbindung, Coulson, Orbital]
+fragen: ['Was ist Hybridisierung?', 'Was bedeutet sp³?', 'Warum kann man eine Doppelbindung nicht drehen?', 'Warum hat Kohlenstoff vier gleiche Bindungen?']
+personen: [{ name: 'Linus Pauling', rolle: 'Führte 1931 die Hybridorbitale ein.' }, { name: 'Charles Coulson', rolle: 'Fand den Zusammenhang zwischen Winkel und Mischung.' }]
+simulationen: [{ id: hybridisierung, titel: 'Orbitale mischen' }, { id: molekuel, titel: 'Moleküle mit sp³, sp² und sp' }]
+was: |
+  Kohlenstoff hat außen ein rundes s-Orbital und drei hantelförmige p-Orbitale im rechten Winkel. Trotzdem sind in Methan alle vier Bindungen gleich und stehen im Winkel von 109,5°. Der Trick heißt Hybridisierung: Man mischt die Orbitale in der Rechnung neu. Zieh den Regler und sieh zu, wie gleiche Keulen entstehen.
+warum: |
+  Orbitale sind Wellen, und Wellen darf man addieren. Mischt man ein s- und drei p-Orbitale, kommen wieder vier Orbitale heraus. Sie heißen **sp³** und zeigen in die Ecken eines Tetraeders. Jedes ragt weit in eine Richtung und überlappt dort gut mit einem Nachbarn. Das gibt starke Bindungen.
+  Bei einer Doppelbindung mischt man nur zwei p-Orbitale mit dem s-Orbital. Es entstehen drei **sp²**-Orbitale in einer Ebene. Das übrige p-Orbital steht senkrecht dazu und bildet die zweite Bindung. Bei der Dreifachbindung bleiben zwei p-Orbitale übrig, das heißt **sp**.
+vorstellung: |
+  Nimm einen Becher roten und drei Becher gelben Saft. Schütte alles zusammen und verteile es wieder auf vier Becher. Du hast immer noch vier Becher, aber nun sind alle gleich orange.
+  Wichtig ist die Grenze des Bildes: Beim Atom gießt niemand etwas um. Hybridisierung ist eine Art zu rechnen, die gut zu den Formen der Moleküle passt.
+alltag: |
+  - Diamant und Graphit bestehen beide aus Kohlenstoff. In Diamant ist er sp³-hybridisiert und bildet ein hartes Netz, in Graphit sp² und bildet Schichten zum Abreiben.
+  - Die starre Doppelbindung im Sehfarbstoff deines Auges klappt bei Licht um. So beginnt das Sehen.
+  - Carbonfasern sind leicht und fest, weil ihre sp²-Schichten in der Ebene sehr stark gebunden sind.
+wissenschaft: |
+  Ein sp³-Orbital hat ein Viertel s-Anteil, sp² ein Drittel, sp die Hälfte. Je größer der s-Anteil, desto näher sind die Elektronen am Kern. Deshalb werden C–H-Bindungen von Ethan über Ethen zu Ethin kürzer, und Ethin gibt sein Proton leichter ab.
+  Kopf an Kopf überlappende Orbitale bilden eine **σ-Bindung**, seitlich überlappende p-Orbitale eine **π-Bindung**. Beim Drehen um eine Doppelbindung würde die seitliche Überlappung verloren gehen. Das kostet rund 270 kJ/mol. Darum sind [cis- und trans-Buten](thema:isomerie) verschiedene Stoffe.
+  Hybridisierung ist kein Vorgang und keine Messgröße. Das Fotoelektronenspektrum von Methan zeigt zwei verschiedene Energien für die Außenelektronen und nicht eine. Molekülorbitale beschreiben das besser. Für Formen und Winkel bleibt das Hybridmodell sehr praktisch.
+formeln:
+  - id: coulson-winkel
+    name: Winkel und s-Anteil
+    latex: '\cos\theta = \frac{s}{s-1}'
+    aussage: Je mehr s-Anteil in den Orbitalen steckt, desto größer ist der Winkel dazwischen.
+    variablen: [{ s: '\theta', name: 'Winkel zwischen zwei gleichen Hybridorbitalen', einheit: '°' }, { s: 's', name: 's-Anteil: 0,25 für sp³, 0,333 für sp², 0,5 für sp', key: s, wert: 0.25 }]
+    rechner: { ausdruck: 'deg(acos(s/(s-1)))', s: '\theta', einheit: '°' }
+    gueltig: 'Für zwei gleiche Hybridorbitale aus s und p. Der s-Anteil darf höchstens 0,5 sein. Bei ungleichen Bindungen sind auch Zwischenwerte möglich.'
+    beispiel: 'sp³: $\cos\theta = 0{,}25/(-0{,}75) = -1/3$, also 109,5°.'
+  - id: hybridorbitale-anzahl
+    name: Anzahl der Hybridorbitale
+    latex: 'N_\mathrm{hyb} = N_\sigma + N_\mathrm{frei}'
+    aussage: 'Jede σ-Bindung und jedes freie Elektronenpaar braucht ein Hybridorbital. Vier bedeuten sp³, drei sp², zwei sp.'
+    variablen: [{ s: 'N_\mathrm{hyb}', name: 'Anzahl der Hybridorbitale' }, { s: 'N_\sigma', name: 'Anzahl der Bindungspartner', key: a, wert: 3 }, { s: 'N_\mathrm{frei}', name: 'Anzahl der freien Elektronenpaare', key: b, wert: 0 }]
+    rechner: { ausdruck: 'a+b', s: 'N_\mathrm{hyb}', einheit: 'Orbitale' }
+    gueltig: 'Gut für Kohlenstoff, Stickstoff und Sauerstoff. Freie Paare neben einer Doppelbindung oder einem aromatischen Ring können davon abweichen. Ab der dritten Periode ist das Modell oft nicht sinnvoll.'
+    beispiel: 'Kohlenstoff in Ethen hat drei Bindungspartner und kein freies Paar: drei Hybridorbitale, also sp².'
+herleitung:
+  titel: Vom s-Anteil zum Winkel
+  annahmen: ['Zwei gleiche Hybridorbitale entstehen aus s und p.', 'Zwei verschiedene Orbitale desselben Atoms müssen orthogonal sein: Ihre Überlappung ist genau null.']
+  schritte:
+    - { text: 'Schreib die beiden Orbitale als Mischung. $\lambda^2$ ist das Verhältnis von p-Anteil zu s-Anteil.', latex: 'h_1 \propto s + \lambda\,p_1, \qquad h_2 \propto s + \lambda\,p_2' }
+    - { text: 'Bilde das Überlappungsintegral. s mit s gibt 1, s mit p gibt 0. Zwei p-Orbitale im Winkel $\theta$ geben $\cos\theta$.', latex: '1 + \lambda^2\cos\theta = 0' }
+    - { text: 'Setz den s-Anteil ein.', latex: 's = \frac{1}{1+\lambda^2} \;\Rightarrow\; \cos\theta = -\frac{1}{\lambda^2} = \frac{s}{s-1}' }
+  ergebnis: 'Mit einem Viertel, einem Drittel und der Hälfte s-Anteil kommen 109,5°, 120° und 180° heraus. Aus dem Winkel 104,5° im Wasser folgt umgekehrt ein s-Anteil von rund 20 % in den Bindungen.'
+fehler:
+  - { falsch: 'Das Atom hybridisiert erst und bindet dann.', richtig: 'Es gibt keinen zeitlichen Ablauf. Hybridorbitale sind eine passende Beschreibung für das fertige Molekül.' }
+  - { falsch: 'Beim Mischen entstehen neue, zusätzliche Orbitale.', richtig: 'Die Zahl bleibt gleich. Aus vier Orbitalen werden wieder vier.' }
+  - { falsch: 'Eine Doppelbindung besteht aus zwei gleichen Bindungen.', richtig: 'Sie besteht aus einer σ- und einer π-Bindung. Die π-Bindung ist schwächer, sie reagiert zuerst.' }
+versuche:
+  - { titel: 'Vorher', auftrag: 'Stell das Mischen auf 0. Welche Orbitale siehst du?', werte: { art: sp3, mix: 0 }, beobachtung: 'Eine Kugel und drei Hanteln im rechten Winkel. Damit ließen sich vier gleiche Bindungen nicht direkt erklären.' }
+  - { titel: 'Methan', auftrag: 'Misch auf 100 %. Wie stehen die vier Keulen?', werte: { art: sp3, mix: 100 }, beobachtung: 'Sie zeigen in die Ecken eines Tetraeders, der Winkel beträgt 109,5°.' }
+  - { titel: 'Ethen', auftrag: 'Schau sp² von der Seite an. Was macht das übrige p-Orbital?', werte: { art: sp2, mix: 100, rest: true }, beobachtung: 'Es steht senkrecht auf der Ebene. Mit dem p-Orbital des Nachbaratoms bildet es die π-Bindung.' }
+  - { titel: 'Gestreckt', sim: molekuel, auftrag: 'Miss den Winkel in Ethin. Welche Hybridisierung passt?', werte: { molekuel: ethin, winkel: true }, beobachtung: '180°. Das passt zu sp mit zwei Hybridorbitalen und zwei übrigen p-Orbitalen.' }
+quiz:
+  - frage: Wie viele Hybridorbitale entstehen aus einem s- und zwei p-Orbitalen?
+    grad: 1
+    ergebnis: 3
+    einheit: Orbitale
+    toleranz: 0.001
+    weil: 'Die Anzahl bleibt erhalten: $1 + 2 = 3$. Sie heißen sp².'
+  - frage: Welche Hybridisierung hat der Kohlenstoff in CO₂?
+    grad: 2
+    antworten: [{ t: 'sp', richtig: true, weil: 'Zwei Bindungspartner und kein freies Paar, das Molekül ist gestreckt.' }, { t: 'sp²', weil: 'Dafür bräuchte er drei Bindungspartner wie in Ethen.' }, { t: 'sp³', weil: 'Dafür bräuchte er vier Partner. Doppelbindungen zählen nur einmal.' }]
+  - frage: Warum lässt sich eine Doppelbindung nicht frei drehen?
+    grad: 2
+    antworten: [{ t: 'Beim Drehen würde die seitliche Überlappung der p-Orbitale verloren gehen', richtig: true, weil: 'Die π-Bindung müsste brechen, das kostet viel Energie.' }, { t: 'Doppelbindungen sind länger', weil: 'Sie sind kürzer als Einfachbindungen.' }, { t: 'Die Wasserstoffatome stoßen zusammen', weil: 'Das spielt nur eine kleine Rolle. Auch ohne sperrige Gruppen ist die Drehung gehemmt.' }]
+  - frage: Welcher Winkel gehört zu Hybridorbitalen mit einem s-Anteil von einem Drittel?
+    grad: 3
+    ergebnis: 120
+    einheit: '°'
+    toleranz: 0.005
+    weil: '$\cos\theta = \frac{1/3}{1/3 - 1} = -\frac12$, also 120°.'
+  - frage: Warum ist die C–H-Bindung in Ethin kürzer als in Ethan?
+    grad: 3
+    antworten: [{ t: 'Das sp-Orbital hat mehr s-Anteil und liegt näher am Kern', richtig: true, weil: 'Die Hälfte statt ein Viertel. Der Wasserstoff rückt näher heran.' }, { t: 'Zwischen C und H ist dort eine Dreifachbindung', weil: 'Die Dreifachbindung liegt zwischen den Kohlenstoffatomen. Wasserstoff kann nur eine Bindung.' }, { t: 'Ethin hat weniger Atome', weil: 'Die Zahl der Atome bestimmt die Bindungslänge nicht.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 8: Advanced Theories of Covalent Bonding', url: 'https://openstax.org/books/chemistry-2e/pages/8-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition von hybridization, englisch.' }
+  - { titel: 'Chemistry LibreTexts', url: 'https://chem.libretexts.org/', hinweis: 'Freie Lehrbücher, englisch.' }
+verbindungen: [{ zu: orbitale, warum: 'Die Zutaten der Mischung.' }, { zu: molekuelgeometrie, warum: 'Dieselben Formen, einfacher erklärt.' }, { zu: kohlenwasserstoffe, warum: 'Alkane, Alkene und Alkine sind sp³, sp² und sp.' }, { zu: aromaten, warum: 'Im Benzol verschmelzen sechs p-Orbitale.' }]

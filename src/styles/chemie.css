@@ -1,0 +1,137 @@
+/* Ergänzungen für die Chemie. Grundlage ist app.css mit denselben Farben, Abständen und Schriften wie im Physics Explorer. */
+.knopf[aria-current='page'] { border-color: var(--natrium); background: var(--gewaehlt); }
+.hinweis { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 0.9rem; padding: 0.8rem 1.1rem; border: 1px solid var(--rot); border-radius: 8px; background: color-mix(in oklab, var(--rot) 9%, transparent); }
+.hinweis strong { color: var(--rot); font-weight: 640; }
+.irrtuemer { list-style: none; padding: 0; display: grid; gap: 1.5rem; font: 400 1.12rem/1.55 var(--lesen); }
+.irrtuemer li { display: grid; gap: 0.35rem; }
+.irrtuemer li p:first-child strong { color: var(--rot); }
+.irrtuemer li p:last-child strong { color: var(--gruen); }
+.stand { display: grid; gap: 1.1rem; background: var(--flaeche); border-radius: 12px; padding: clamp(1.1rem, 3vw, 1.8rem); max-width: 62rem; }
+.stand label { display: block; margin-bottom: 0.4rem; }
+.filter input, .filter select { max-width: 100%; min-width: 0; }
+.stand .filter { margin: 0; }
+.stand .filter select { background: var(--nacht); }
+.stand .antwort:hover:not(:disabled) { background: var(--flaeche-2); }
+.filter label { display: grid; gap: 0.3rem; color: var(--leise); flex: 1 1 12rem; margin: 0; }
+.filter label select, .filter label input { color: var(--text); width: 100%; }
+.zweispaltig { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 2.4rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.6rem; }
+.zweispaltig > section { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+.zweispaltig h3 { margin-top: 0.6rem; }
+.zweispaltig + p { margin-top: 2.4rem; }
+/* Der Text der Startseite steht auf ruhigem Grund, das Eis bleibt rechts davon klar */
+.halle::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(7 22 28 / 0.82), rgb(7 22 28 / 0.62) 38%, transparent 66%); }
+
+/* Bühne */
+.schritt-text { position: absolute; inset: 0.8rem 0.8rem auto 0.8rem; z-index: 3; max-width: 44rem; display: grid; gap: 0.15rem; padding: 0.7rem 0.95rem; border-radius: 8px; background: rgb(7 22 28 / 0.86); border: 1px solid var(--linie); pointer-events: none; font-size: 0.98rem; line-height: 1.42; }
+.schritt-text strong { font-weight: 640; color: var(--natrium); }
+.einblendung { position: absolute; right: 0.8rem; bottom: 0.8rem; z-index: 2; width: clamp(9rem, 27%, 15rem); height: auto; background: rgb(7 22 28 / 0.86); border: 1px solid var(--linie); border-radius: 8px; pointer-events: none; }
+.einblendung text { fill: var(--leise); font: 500 11px var(--schrift); }
+.werkzeuge { max-width: calc(100% - 1.6rem); }
+@media (min-width: 621px) { .werkzeuge { max-width: 66%; } }
+@media (max-width: 620px) {
+  .einblendung { bottom: auto; top: 0.8rem; width: 8.4rem; }
+  .schritt-text ~ .werkzeuge { gap: 0.3rem; }
+  .bild-inhalt:has(+ .schritt-text) .einblendung { display: none; }
+  .bild-inhalt:has(+ .schritt-text) { top: 7rem; }
+  .schritt-text { font-size: 0.92rem; padding: 0.55rem 0.75rem; }
+}
+
+/* Periodensystem */
+.pse-pult { margin-top: 1.6rem; display: grid; gap: 0.9rem; }
+.pse-pult .filter { margin: 0; align-items: end; }
+.pse-pult .temperatur { flex: 2 1 18rem; font-variant-numeric: tabular-nums; }
+.pse-pult .temperatur input { accent-color: var(--natrium); min-height: 1.8rem; padding: 0; }
+.pse-rahmen { overflow-x: auto; margin: 1.2rem calc(var(--rand) * -1) 0; padding: 0.4rem var(--rand) 0.8rem; }
+.pse { display: grid; grid-template-columns: 1.3rem repeat(18, minmax(2.75rem, 1fr)); grid-template-rows: auto repeat(7, auto) 0.9rem repeat(2, auto); gap: 3px; min-width: 52rem; position: relative; }
+.pse-gruppe, .pse-periode, .pse-verweis { color: var(--leise); font-size: 0.82rem; display: grid; place-items: center; }
+.pse-verweis { border: 1px dashed var(--linie); border-radius: 5px; font-size: 0.72rem; }
+.zelle { appearance: none; border: 0; border-radius: 5px; padding: 0.22rem 0.1rem 0.28rem; min-height: 3.7rem; display: grid; justify-items: center; align-content: center; line-height: 1.1; cursor: pointer; background: var(--zelle); color: var(--zt); transition: opacity 0.18s; min-width: 0; }
+.zelle small { font-size: 0.68rem; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.zelle strong { font-size: 1.12rem; font-weight: 680; }
+.zelle span { font-size: 0.56rem; max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.zelle.leer { background: transparent; color: var(--leise); box-shadow: inset 0 0 0 1px var(--linie); }
+.zelle.aus { opacity: 0.17; }
+.zelle[aria-pressed='true'] { outline: 3px solid var(--text); outline-offset: 1px; opacity: 1; }
+.zelle:focus-visible { outline: 3px solid var(--natrium); outline-offset: 2px; }
+.pse-karte { grid-column: 5 / 14; grid-row: 1 / 5; margin: 0.2rem 0.6rem 0.4rem; align-self: end; display: grid; gap: 0.5rem; justify-items: start; padding: 0.2rem 0.4rem; }
+.pse-karte h2 { font-size: 1.55rem; }
+.pse-karte p { font: 400 1.02rem/1.4 var(--lesen); max-width: 46ch; }
+.legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: center; margin-top: 0.4rem; font-size: 0.95rem; }
+.legende span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legende i { width: 0.95rem; height: 0.95rem; border-radius: 3px; display: inline-block; }
+.legende i.verlauf { width: 11rem; }
+
+/* Elementseite */
+.element-kopf { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-bottom: 1.8rem; }
+.element-kopf > div:last-child { display: grid; gap: 0.9rem; }
+.element-karte { width: clamp(6.5rem, 17vw, 12rem); aspect-ratio: 5 / 6; border-radius: 10px; color: #07161c; display: grid; align-content: center; justify-items: center; line-height: 1.12; }
+.element-karte strong { font-size: clamp(2.8rem, 7.5vw, 5.4rem); font-weight: 680; }
+.element-karte small, .element-karte span { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .element-kopf { grid-template-columns: 1fr; } .element-karte { aspect-ratio: auto; padding: 0.6rem 1.2rem; } }
+
+/* Moleküle */
+.molekuelliste { list-style: none; padding: 0.2rem 0.2rem 0.7rem; margin: 0 0 1rem; display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: max-content; gap: 0.35rem; overflow-x: auto; }
+.molekuelliste a { min-width: 11.5rem; display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.8rem; border: 1px solid var(--linie); border-radius: 6px; text-decoration: none; }
+.molekuelliste a:hover { background: var(--flaeche); }
+.molekuelliste a[aria-current] { border-color: var(--natrium); background: var(--gewaehlt); }
+.molekuelliste strong { font-weight: 560; }
+.molekuelliste span { color: var(--leise); }
+.struktur { width: 100%; height: auto; max-height: 26rem; background: var(--flaeche); border-radius: 10px; }
+.struktur line { stroke: var(--text); stroke-width: 1.9; stroke-linecap: round; }
+.struktur polygon { fill: var(--text); }
+.struktur .an line { stroke: var(--akzent); stroke-width: 3.4; }
+.struktur .an polygon { fill: var(--akzent); }
+.struktur text { font: 640 16px var(--schrift); fill: var(--atom); }
+:root[data-darstellung='hell'] .struktur text { fill: color-mix(in oklab, var(--atom) 62%, #0d2831); }
+.struktur .atom.an text { fill: var(--akzent); }
+
+/* Rechner */
+.rechner { display: grid; grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr); gap: 1.6rem clamp(1.6rem, 4vw, 3.6rem); margin-top: 1.4rem; align-items: start; }
+.rechner-eingabe { background: var(--flaeche); border-radius: 12px; padding: 1.3rem 1.4rem 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; position: sticky; top: 5.2rem; }
+.rechner-eingabe h2 { font-size: 1.5rem; hyphens: auto; overflow-wrap: anywhere; }
+.eingabe { display: grid; gap: 0.3rem; }
+.eingabe small { color: var(--leise); }
+.eingabe input, .eingabe select { width: 100%; min-width: 0; min-height: 2.7rem; padding: 0.35rem 0.8rem; background: var(--nacht); border: 1px solid var(--leise); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.eingabe input[aria-invalid='true'] { border-color: var(--rot); }
+.eingabe .feld { display: flex; gap: 0.7rem; align-items: center; }
+.eingabe .feld > span { min-width: 3.2rem; color: var(--leise); }
+.weg { list-style: none; counter-reset: w; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.weg > li { counter-increment: w; display: grid; grid-template-columns: 2.2rem 8.5rem minmax(0, 1fr); gap: 0.3rem 0.8rem; padding: 1rem 0; border-top: 1px solid var(--linie); align-items: baseline; }
+.weg > li::before { content: counter(w); color: var(--ton); font-weight: 650; font-size: 1.2rem; }
+.weg h3 { font-size: 1.02rem; }
+.weg ul, .weg ol { padding-left: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+.weg ul { list-style: none; padding: 0; gap: 0.25rem; }
+.weg .katex-display { margin: 0.4rem 0; text-align: left; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.weg .katex-display > .katex { text-align: left; }
+.resultat strong { font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--akzent); font-weight: 650; }
+@media (max-width: 960px) { .rechner { grid-template-columns: 1fr; } .rechner-eingabe { position: static; } }
+@media (max-width: 620px) { .weg > li { grid-template-columns: 1.7rem minmax(0, 1fr); } .weg > li > div { grid-column: 1 / -1; } .hinweis { grid-template-columns: 1fr; } }
+
+/* Lernen und Wissen */
+.pfade { display: grid; gap: 2.4rem; }
+.pfade > section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.2rem clamp(1.6rem, 5vw, 4rem); border-top: 1px solid var(--linie); padding-top: 1.4rem; }
+.pfade > section > div { display: grid; gap: 0.6rem; align-content: start; }
+.pfade ol { list-style: none; padding: 0; counter-reset: p; }
+.pfade li { counter-increment: p; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: baseline; padding: 0.45rem 0; }
+.pfade li::before { content: counter(p); color: var(--leise); font-variant-numeric: tabular-nums; }
+.pfade li.fertig::before { content: '✓'; color: var(--gruen); font-weight: 700; }
+.pfade li a { text-decoration: none; font-weight: 560; }
+.pfade li a:hover { text-decoration: underline; text-decoration-color: var(--natrium); }
+.pfade small { color: var(--leise); }
+@media (max-width: 800px) { .pfade > section { grid-template-columns: 1fr; } }
+.lernstand { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.1rem 3rem; }
+.lernstand label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.3rem; }
+.lernstand a { text-decoration: none; }
+.lernstand progress { accent-color: var(--ton); }
+
+/* Helle Darstellung: Datenflächen bleiben lesbar */
+:root[data-darstellung='hell'] .zelle[aria-pressed='true'] { outline-color: #0d2831; }
+:root[data-darstellung='hell'] .eingabe input, :root[data-darstellung='hell'] .eingabe select { background: #fff; }
+@media print { .kopf, .fuss, .werkzeuge, .pult { display: none; } }
+
+/* Schmale Bildschirme: Der Name steht zweizeilig, damit Darstellung, Suche und Menü daneben passen */
+@media (max-width: 480px) {
+  .marke { white-space: normal; line-height: 1.05; width: min-content; }
+  .kopf .knopf.klein { padding: 0.25rem 0.55rem; }
+  .halle::after { background: rgb(7 22 28 / 0.58); }
+}

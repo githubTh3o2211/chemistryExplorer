@@ -1,0 +1,76 @@
+id: polymere
+titel: Polymere und Kunststoffe
+bereich: organik
+grad: 2
+teaser: Hänge Tausende kleine Moleküle zu einer Kette zusammen und erhalte einen Kunststoff.
+stichworte: [Polymer, Monomer, Kunststoff, Plastik, Polyethylen, Polypropylen, PVC, Polystyrol, PTFE, Polymerisation, Polykondensation, Makromolekül, Kette, Recycling, Mikroplastik, Polymerisationsgrad]
+fragen: ['Woraus besteht Plastik?', 'Warum schmilzt mancher Kunststoff und anderer nicht?', 'Warum verrottet Plastik so langsam?', 'Was ist ein Monomer?']
+personen: [{ name: 'Hermann Staudinger', rolle: 'Zeigte ab 1920, dass Kunststoffe aus riesigen Kettenmolekülen bestehen, und bekam dafür 1953 den Nobelpreis.' }]
+simulationen: [{ id: polymer, titel: 'Eine Kette wächst' }]
+was: |
+  Kunststoffe bestehen aus sehr langen Molekülen. Sie entstehen, wenn sich viele kleine Bausteine aneinanderhängen. Sieh zu, wie an einem Ende der Kette ein Baustein nach dem anderen andockt.
+warum: |
+  Die kleinen Bausteine heißen **Monomere**, die fertige Kette heißt **Polymer**. Viele Monomere haben eine Doppelbindung. Ein Startteilchen öffnet sie. Dabei bleibt an einem C-Atom ein einzelnes Elektron übrig, und das sucht sofort einen Partner. Es greift das nächste Monomer an, öffnet dessen Doppelbindung und gibt das einzelne Elektron weiter. So läuft es immer weiter, bis sich zwei Kettenenden treffen.
+  Aus jeder Doppelbindung werden Einfachbindungen, und dabei wird Energie frei.
+vorstellung: |
+  Stell dir Kinder auf einem Schulhof vor, die sich zuerst selbst an beiden Händen halten. Eines lässt los und greift die Hand des nächsten. Das lässt dadurch seine eigene Hand los und greift weiter. Am Ende steht eine lange Kette.
+  Echte Polymerketten sind nicht gerade. Sie liegen durcheinander wie gekochte Spaghetti. Deshalb kann man warmen Kunststoff verformen: Die Ketten rutschen aneinander vorbei.
+alltag: |
+  - Polyethylen (PE) steckt in Tüten und Flaschen, Polypropylen (PP) in Bechern und Verpackungen.
+  - PVC findest du in Fensterrahmen und Bodenbelägen, Polystyrol (PS) in Styropor.
+  - PTFE, bekannt als Teflon, beschichtet Pfannen.
+  - Auch die Natur baut Polymere: Stärke, Zellulose, Eiweiße und DNA.
+  - Kunststoffe zerfallen in der Umwelt sehr langsam zu Mikroplastik. Sortieren, Wiederverwenden und weniger Verbrauch helfen.
+wissenschaft: |
+  Die Simulation zeigt eine **radikalische Kettenpolymerisation** mit den Abschnitten Start, Wachstum und Abbruch. Bei der **Polykondensation** reagieren dagegen zwei funktionelle Gruppen miteinander, und kleine Moleküle wie Wasser werden abgespalten. So entstehen Polyester wie PET und Polyamide wie Nylon.
+  Ein Kunststoff enthält Ketten verschiedener Länge. Man gibt deshalb eine **mittlere** molare Masse an. Die Kräfte zwischen den Ketten bestimmen die Eigenschaften:
+  - **Thermoplaste** haben unverbundene Ketten und werden beim Erwärmen weich.
+  - **Duroplaste** sind eng vernetzt. Sie bleiben fest und zersetzen sich bei großer Hitze.
+  - **Elastomere** sind weit vernetzt und dehnbar, zum Beispiel Gummi.
+  Gerade Ketten packen sich dicht und bilden kristalline Bereiche, das macht Polyethylen hoher Dichte (HDPE) steifer als das verzweigte LDPE.
+formeln:
+  - id: polymerisationsgrad
+    name: Polymerisationsgrad
+    latex: 'n = \frac{M_\mathrm{Polymer}}{M_\mathrm{Monomer}}'
+    aussage: 'So viele Bausteine stecken in einer Kette.'
+    variablen: [{ s: 'n', name: 'Polymerisationsgrad' }, { s: 'M_\mathrm{Polymer}', name: 'Molare Masse der Kette', einheit: 'g/mol', key: Mp, wert: 280000 }, { s: 'M_\mathrm{Monomer}', name: 'Molare Masse eines Bausteins, hier Ethen', einheit: 'g/mol', key: Mm, wert: 28.054 }]
+    rechner: { ausdruck: 'Mp/Mm', s: 'n', einheit: 'Bausteine' }
+    gueltig: 'Für Kettenpolymerisation ohne Endgruppen. Bei echten Kunststoffen ist es ein Mittelwert. Bei der Polykondensation zählt der Baustein ohne die abgespaltenen Moleküle.'
+    beispiel: 'Eine PE-Kette mit 280 000 g/mol besteht aus rund 9980 Ethen-Bausteinen.'
+  - id: polymerisation-ethen
+    name: Polymerisation von Ethen
+    latex: 'n\ \mathrm{CH_2{=}CH_2} \longrightarrow [\,\mathrm{CH_2{-}CH_2}\,]_n'
+    aussage: 'Aus vielen Ethenmolekülen wird eine Kette. Es geht kein Atom verloren.'
+    variablen: [{ s: 'n', name: 'Anzahl der Bausteine' }]
+    gueltig: 'Die Startgruppe und das Kettenende sind weggelassen. Bei Tausenden Bausteinen fallen sie kaum ins Gewicht.'
+    beispiel: 'Genauso wird aus Styrol Polystyrol. An jedem zweiten C-Atom sitzt dann ein Benzolring.'
+fehler:
+  - { falsch: 'Im Polyethylen gibt es noch Doppelbindungen, weil es aus Ethen entsteht.', richtig: 'Die Doppelbindungen sind beim Verknüpfen verbraucht. Die Kette hat Einfachbindungen wie ein sehr langes Alkan.' }
+  - { falsch: 'Alle Ketten in einem Kunststoff sind gleich lang.', richtig: 'Die Längen streuen. Angegeben wird immer ein Mittelwert.' }
+  - { falsch: 'Polymere sind immer künstlich.', richtig: 'Holz, Baumwolle, Eiweiß und DNA bestehen auch aus Polymeren.' }
+gefahr: 'Fertige Kunststoffe sind meist ungefährlich, einige Monomere nicht: Vinylchlorid ist krebserzeugend, Styrol gesundheitsschädlich. Kunststoff darf man nicht selbst verbrennen, dabei können giftige Gase entstehen, aus PVC zum Beispiel Chlorwasserstoff.'
+versuche:
+  - { titel: 'Kette aus Ethen', auftrag: 'Warte, bis die Kette fertig ist. Welche molare Masse hat sie mit 40 Bausteinen?', werte: { mono: 'ethen', ziel: 40 }, beobachtung: 'Rund 1120 g/mol, also 40-mal so viel wie Ethen. Das wäre noch eine sehr kurze Kette, eher Wachs als Kunststoff.' }
+  - { titel: 'Auf Kunststofflänge', auftrag: 'Lass eine Kette aus 5000 Bausteinen wachsen. Wie lang wäre sie gestreckt?', werte: { mono: 'ethen', ziel: 5000, tempo: 1000 }, beobachtung: 'Etwa 1270 nm, also gut ein Tausendstel Millimeter. Für ein einzelnes Molekül ist das riesig.' }
+  - { titel: 'Eine sperrige Seitengruppe', auftrag: 'Was unterscheidet die Kette aus Styrol von der aus Ethen?', werte: { mono: 'styrol', ziel: 30 }, beobachtung: 'An jedem zweiten C-Atom sitzt eine große Gruppe. Die Ketten können schlecht gleiten, deshalb ist Polystyrol hart und spröde.' }
+  - { titel: 'Rundum Fluor', auftrag: 'Sieh dir PTFE an. Welche Atome umgeben die Kette?', werte: { mono: 'tfe', ziel: 30 }, beobachtung: 'Nur Fluoratome. Sie schützen die Kette, und kaum etwas haftet daran.' }
+quiz:
+  - frage: Wie heißen die kleinen Bausteine eines Polymers?
+    grad: 1
+    antworten: [{ t: 'Monomere', richtig: true, weil: 'Mono heißt eins, poly heißt viele.' }, { t: 'Isomere', weil: 'Das sind Stoffe mit gleicher Summenformel und anderem Bau.' }, { t: 'Isotope', weil: 'Das sind Atome desselben Elements mit verschieden vielen Neutronen.' }]
+  - frage: Eine Polystyrolkette hat 208 300 g/mol, Styrol hat 104,15 g/mol. Wie viele Bausteine sind es?
+    grad: 2
+    ergebnis: 2000
+    einheit: Bausteine
+    weil: '$208\,300 / 104{,}15 = 2000$.'
+  - frage: Warum wird ein Thermoplast beim Erwärmen weich?
+    grad: 2
+    antworten: [{ t: 'Die Ketten sind nicht miteinander verbunden und können aneinander vorbeigleiten.', richtig: true, weil: 'Zwischen ihnen wirken nur schwache Kräfte, die Wärme überwinden kann.' }, { t: 'Die Atombindungen in den Ketten brechen.', weil: 'Das passiert erst bei viel höherer Temperatur. Dann zersetzt sich der Kunststoff.' }, { t: 'Die Ketten sind eng vernetzt.', weil: 'Das gilt für Duroplaste. Gerade die werden nicht weich.' }]
+  - frage: Was ist bei einer Polykondensation anders als bei der Kettenpolymerisation von Ethen?
+    grad: 3
+    antworten: [{ t: 'Bei jeder Verknüpfung wird ein kleines Molekül abgespalten.', richtig: true, weil: 'Oft ist es Wasser, zum Beispiel bei Polyestern.' }, { t: 'Es entstehen keine Ketten.', weil: 'Auch hier entstehen lange Ketten, etwa PET und Nylon.' }, { t: 'Die Doppelbindungen bleiben erhalten.', weil: 'Es reagieren funktionelle Gruppen, Doppelbindungen zwischen C-Atomen sind gar nicht nötig.' }]
+quellen:
+  - { titel: 'OpenStax Organic Chemistry, Kapitel 31: Synthetic Polymers', url: 'https://openstax.org/books/organic-chemistry/pages/31-why-this-chapter', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 20.1: Hydrocarbons', url: 'https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons', hinweis: 'Mit einem Abschnitt über Kunststoffe und Recycling.' }
+  - { titel: 'PubChem: Ethylene', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/6325', hinweis: 'Eigenschaften des Monomers.' }
+verbindungen: [{ zu: kohlenwasserstoffe, warum: 'Ethen und Propen sind die wichtigsten Monomere.' }, { zu: funktionelle-gruppen, warum: 'Säure und Alkohol verknüpfen sich zu Polyestern.' }, { zu: zwischenmolekulare-kraefte, warum: 'Sie halten die Ketten zusammen.' }]

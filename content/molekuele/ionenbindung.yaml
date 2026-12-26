@@ -1,0 +1,86 @@
+id: ionenbindung
+titel: Die Ionenbindung
+bereich: molekuele
+grad: 1
+teaser: Ein Salzkorn ist ein riesiges, streng geordnetes Gitter. Schau hinein.
+stichworte: [Ionenbindung, Ionengitter, Salz, Kochsalz, NaCl, Kristall, Koordinationszahl, Gitterenergie, Coulomb, Verhältnisformel, Elementarzelle]
+fragen: ['Wie ist Kochsalz aufgebaut?', 'Warum sind Salzkristalle würfelförmig?', 'Warum schmilzt Salz erst bei 800 Grad?', 'Gibt es ein NaCl-Molekül?']
+personen: [{ name: 'Walther Kossel', rolle: 'Beschrieb 1916 die Bindung durch Elektronenübergang.' }, { name: 'William Henry Bragg und William Lawrence Bragg', rolle: 'Klärten 1913 mit Röntgenstrahlen den Aufbau von Kochsalz.' }]
+simulationen: [{ id: kristallgitter, titel: 'Kristallgitter' }]
+was: |
+  Entgegengesetzte Ladungen ziehen sich an. Treffen viele positive und negative Ionen zusammen, ordnen sie sich abwechselnd an, wie ein Schachbrett in drei Dimensionen. So entsteht ein Kristall. Dreh das Gitter und heb die nächsten Nachbarn eines Ions hervor.
+warum: |
+  Metalle geben Elektronen ab, Nichtmetalle nehmen sie auf. Danach sind beide geladen und ziehen sich an. Diese Anziehung wirkt in **alle Richtungen** gleich stark. Deshalb bleibt es nicht bei Paaren: Jedes Ion umgibt sich mit so vielen Gegenionen wie möglich.
+  Im Kochsalz hat jedes Natrium-Ion sechs Chlorid-Ionen als Nachbarn und umgekehrt. Es gibt keine einzelnen NaCl-Moleküle. Die Formel NaCl sagt nur, dass auf jedes Natrium-Ion ein Chlorid-Ion kommt. Sie ist eine **Verhältnisformel**.
+vorstellung: |
+  Denk an ein Schachbrett: Um jedes schwarze Feld liegen weiße, um jedes weiße schwarze. Setz viele solcher Bretter versetzt aufeinander, und du hast das Gitter von Kochsalz.
+  Verschiebst du ein Brett um ein Feld, liegt Schwarz auf Schwarz. Gleiche Ladungen stoßen sich ab, der Kristall zerspringt. Deshalb sind Salze spröde.
+alltag: |
+  - Salzkörner sind unter der Lupe kleine Würfel, weil das Gitter würfelförmig ist.
+  - Festes Salz leitet keinen Strom, gelöst oder geschmolzen schon. Dann können die Ionen wandern.
+  - Fluorid in Zahnpasta tauscht im Zahnschmelz Hydroxid-Ionen aus und macht ihn widerstandsfähiger gegen Säure.
+wissenschaft: |
+  Die Anziehung folgt dem Coulomb-Gesetz: Sie steigt mit den Ladungen und sinkt mit dem Abstand. Im Kristall zählen alle Ionen mit, auch die weit entfernten. Das fasst die **Madelung-Konstante** zusammen, für das Kochsalzgitter beträgt sie 1,7476. Die Abstoßung der Elektronenhüllen macht die Gitterenergie wieder etwas kleiner.
+  Die Gitterenergie von NaCl liegt bei etwa 787 kJ/mol. Bei Magnesiumoxid mit zweifach geladenen und kleineren Ionen ist sie rund fünfmal so groß. Darum schmilzt es erst bei etwa 2850 °C, Kochsalz schon bei 801 °C.
+  Welches Gitter entsteht, hängt vor allem vom Größenverhältnis der Ionen ab. Große Kationen wie Caesium haben Platz für acht Nachbarn, kleine wie Zink oft nur für vier. Ganz rein ist die Ionenbindung nie, ein Anteil [Atombindung](thema:atombindung) ist immer dabei.
+formeln:
+  - id: coulomb-ionenpaar
+    name: Energie eines Ionenpaars
+    latex: 'E = -\frac{1}{4\pi\varepsilon_0}\,\frac{z_+\, z_-\, e^2}{d} \cdot N_A'
+    aussage: Größere Ladungen und kleinere Abstände binden stärker.
+    variablen: [{ s: 'E', name: 'Energie je Mol Ionenpaare', einheit: 'kJ/mol' }, { s: 'z_+', name: 'Ladungszahl des Kations', key: a, wert: 1 }, { s: 'z_-', name: 'Ladungszahl des Anions, ohne Vorzeichen', key: b, wert: 1 }, { s: 'd', name: 'Abstand der Ionen', einheit: 'pm', key: d, wert: 282 }]
+    rechner: { ausdruck: '-138935*a*b/d', s: 'E', einheit: 'kJ/mol' }
+    gueltig: 'Für zwei einzelne, punktförmige Ionen. Im Kristall kommt die Madelung-Konstante als Faktor dazu, und die Abstoßung der Hüllen wird abgezogen.'
+    beispiel: 'NaCl mit 282 pm: $-493\ \mathrm{kJ/mol}$ für das Paar. Mit dem Faktor 1,7476 sind es $-861$, der gemessene Betrag liegt bei etwa 787.'
+  - id: ladungsausgleich
+    name: Verhältnisformel eines Salzes
+    latex: 'n_+ \cdot z_+ = n_- \cdot z_-'
+    aussage: Ein Salz ist nach außen neutral. Alle positiven und negativen Ladungen gleichen sich aus.
+    variablen: [{ s: 'n_+', name: 'Anzahl der Kationen' }, { s: 'z_+', name: 'Ladungszahl der Kationen', key: a, wert: 3 }, { s: 'n_-', name: 'Anzahl der Anionen', key: n, wert: 3 }, { s: 'z_-', name: 'Ladungszahl der Anionen, ohne Vorzeichen', key: b, wert: 2 }]
+    rechner: { ausdruck: 'n*b/a', s: 'n_+', einheit: 'Kationen' }
+    gueltig: 'Für jeden Kristall aus Ionen. Man gibt immer das kleinste ganzzahlige Verhältnis an.'
+    beispiel: 'Aluminium ist dreifach positiv, Oxid zweifach negativ. Auf drei Oxid-Ionen kommen zwei Aluminium-Ionen: $\mathrm{Al_2O_3}$.'
+herleitung:
+  titel: Warum hält der Kristall besser als ein Paar?
+  annahmen: ['Zur Vereinfachung betrachten wir nur eine lange Kette aus abwechselnd positiven und negativen Ionen.', 'Alle Abstände sind gleich $d$. Die Energie eines einzelnen Paars nennen wir $-E_0$.']
+  schritte:
+    - { text: 'Ein Ion in der Mitte hat zwei nächste Nachbarn mit entgegengesetzter Ladung. Sie ziehen an.', latex: '-2E_0' }
+    - { text: 'Die übernächsten beiden haben dieselbe Ladung und stoßen ab, sind aber doppelt so weit weg.', latex: '+2\cdot\frac{E_0}{2}' }
+    - { text: 'So geht es abwechselnd weiter. Alle Beiträge zusammen ergeben eine bekannte Reihe.', latex: 'E = -2E_0\left(1 - \tfrac12 + \tfrac13 - \tfrac14 + \dots\right) = -2\ln 2\; E_0 \approx -1{,}39\,E_0' }
+  ergebnis: 'Schon in der Kette ist jedes Ion fast 40 % fester gebunden als im einzelnen Paar. Im echten Kochsalzgitter mit drei Dimensionen wird aus der Zahl 1,39 die Madelung-Konstante 1,75.'
+fehler:
+  - { falsch: 'Kochsalz besteht aus NaCl-Molekülen.', richtig: 'Im Kristall gehört kein Natrium-Ion zu einem bestimmten Chlorid-Ion. Jedes hat sechs gleichwertige Nachbarn.' }
+  - { falsch: 'Die Linien im Modell sind Bindungen wie in einem Molekül.', richtig: 'Sie sind nur eine Sehhilfe. Die Anziehung wirkt nach allen Seiten.' }
+  - { falsch: 'Salze leiten Strom, weil sie aus Ionen bestehen.', richtig: 'Im festen Kristall sitzen die Ionen fest. Erst in Wasser oder in der Schmelze können sie wandern.' }
+versuche:
+  - { titel: 'Sechs Nachbarn', auftrag: 'Heb im Kochsalz die nächsten Nachbarn hervor und zähle sie.', werte: { stoff: nacl, n: 2, nachbarn: true }, beobachtung: 'Sechs: oben, unten, links, rechts, vorn und hinten. Sie bilden einen Oktaeder.' }
+  - { titel: 'Dicht gepackt', auftrag: 'Schalte auf raumfüllend um. Welches Ion ist größer?', werte: { stoff: nacl, n: 1, voll: true }, beobachtung: 'Das Chlorid-Ion (grün). Die kleinen Natrium-Ionen sitzen in den Lücken dazwischen.' }
+  - { titel: 'Platz für acht', auftrag: 'Hier siehst du ein Chlorid-Ion mit seinen Caesium-Ionen. Wie viele sind es?', werte: { stoff: cscl, n: 2, nachbarn: true }, beobachtung: 'Acht, an den Ecken eines Würfels. Umgekehrt hat auch jedes Caesium-Ion acht Nachbarn. Es ist viel größer als ein Natrium-Ion, deshalb passen mehr Gegenionen darum.' }
+  - { titel: 'Zwei zu eins', auftrag: 'Lies bei Fluorit ab, wie viele Teilchen zu einer Elementarzelle gehören. Warum siehst du mehr Calcium-Ionen im Bild?', werte: { stoff: caf2, n: 1 }, beobachtung: 'Vier Calcium-Ionen und acht Fluorid-Ionen, also doppelt so viele. Nur so gleichen sich die Ladungen aus. Die Calcium-Ionen am Rand gehören zugleich zu Nachbarzellen und zählen deshalb nur zum Teil.' }
+quiz:
+  - frage: Was sagt die Formel NaCl bei Kochsalz aus?
+    grad: 1
+    antworten: [{ t: 'Das Zahlenverhältnis der Ionen ist 1 zu 1', richtig: true, weil: 'Es ist eine Verhältnisformel.' }, { t: 'Es gibt Moleküle aus einem Na und einem Cl', weil: 'Im Kristall gibt es keine abgegrenzten Paare.' }, { t: 'Natrium und Chlor sind gleich schwer', weil: 'Über Massen sagt die Formel nichts direkt aus. Chlor ist schwerer.' }]
+  - frage: Welche Formel hat das Salz aus $\mathrm{Ca^{2+}}$ und $\mathrm{Cl^-}$?
+    grad: 1
+    antworten: [{ t: '$\mathrm{CaCl_2}$', richtig: true, weil: 'Zwei einfach negative Ionen gleichen ein zweifach positives aus.' }, { t: '$\mathrm{CaCl}$', weil: 'Dann bliebe eine positive Ladung übrig.' }, { t: '$\mathrm{Ca_2Cl}$', weil: 'Hier wären es vier positive gegen eine negative Ladung.' }]
+  - frage: Wie viele Chlorid-Ionen umgeben im Kochsalz jedes Natrium-Ion?
+    grad: 1
+    ergebnis: 6
+    einheit: Ionen
+    toleranz: 0.001
+    weil: 'Die Koordinationszahl ist sechs, die Nachbarn bilden einen Oktaeder.'
+  - frage: Um welchen Faktor wächst die Anziehung eines Ionenpaars, wenn beide Ladungen verdoppelt werden und der Abstand gleich bleibt?
+    grad: 2
+    ergebnis: 4
+    einheit: 'mal'
+    toleranz: 0.001
+    weil: 'Die Ladungen werden multipliziert: $2 \cdot 2 = 4$. Das erklärt den hohen Schmelzpunkt von MgO.'
+  - frage: Warum ist die Gitterenergie größer als die Energie eines einzelnen Ionenpaars?
+    grad: 3
+    antworten: [{ t: 'Jedes Ion wird von vielen Gegenionen zugleich angezogen', richtig: true, weil: 'Die Anziehung überwiegt die Abstoßung der gleich geladenen, weiter entfernten Ionen.' }, { t: 'Im Gitter sind die Ladungen größer', weil: 'Die Ladungen sind dieselben.' }, { t: 'Im Gitter gibt es keine Abstoßung', weil: 'Doch, gleich geladene Ionen stoßen sich ab. Sie sind nur weiter weg.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 7: Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 10: Liquids and Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction', hinweis: 'Kristallgitter, englisch.' }
+  - { titel: 'PubChem: Sodium Chloride', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5234', hinweis: 'Daten zu Kochsalz.' }
+verbindungen: [{ zu: ionen, warum: 'Wie die geladenen Teilchen entstehen.' }, { zu: salze, warum: 'Eigenschaften und Löslichkeit.' }, { zu: metallbindung, warum: 'Auch ein Gitter, aber mit beweglichen Elektronen.' }, { zu: mineralien-kristalle, warum: 'Kristalle in der Natur.' }]

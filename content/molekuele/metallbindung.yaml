@@ -1,0 +1,73 @@
+id: metallbindung
+titel: Die Metallbindung
+bereich: molekuele
+grad: 1
+teaser: Verbieg ein Metall und danach einen Salzkristall. Nur einer hält das aus.
+stichworte: [Metallbindung, Elektronengas, Leitfähigkeit, elektrischer Strom, verformbar, Metallgitter, Kupfer, Eisen, Legierung, Driftgeschwindigkeit, Dichte]
+fragen: ['Warum leiten Metalle Strom?', 'Warum kann man Metall biegen, Salz aber nicht?', 'Warum glänzen Metalle?', 'Was ist ein Elektronengas?']
+personen: [{ name: 'Paul Drude', rolle: 'Erklärte 1900 die Leitung in Metallen mit frei beweglichen Elektronen.' }]
+simulationen: [{ id: metallbindung, titel: 'Elektronen im Metall' }, { id: kristallgitter, titel: 'Metallgitter' }]
+was: |
+  In einem Metall gehören die Außenelektronen niemandem allein. Sie wandern zwischen den Atomrümpfen umher und halten alles zusammen. Deshalb leiten Metalle Strom und lassen sich biegen, ohne zu zerbrechen. Leg eine Spannung an und verschieb dann die obere Hälfte.
+warum: |
+  Metallatome haben wenige Außenelektronen und halten sie nur locker fest. Im festen Metall geben sie sie an alle ab. Zurück bleiben positive **Atomrümpfe** in einem regelmäßigen Gitter. Zwischen ihnen bewegen sich die Elektronen frei, man spricht vom **Elektronengas**.
+  Dieses Gas wirkt wie ein Kleber in alle Richtungen. Verschiebst du eine Schicht, klebt es weiter. Beim Salz stehen sich nach dem Verschieben gleiche Ladungen gegenüber, und der Kristall bricht.
+  Legst du eine Spannung an, driften die Elektronen zum Pluspol. Das ist elektrischer Strom.
+vorstellung: |
+  Stell dir einen Klassenraum vor, in dem alle ihre Stifte in eine gemeinsame Kiste legen, und jeder darf jeden Stift benutzen. Die Klasse hält gerade deshalb zusammen. Rückt eine Reihe Tische einen Platz weiter, ändert sich daran nichts.
+  Das Bild vom Gas ist vereinfacht. Die Elektronen verhalten sich in Wirklichkeit wie Wellen, die sich über das ganze Metall erstrecken.
+alltag: |
+  - Stromkabel sind aus Kupfer oder Aluminium, weil beide sehr gut leiten.
+  - Ein Metalllöffel fühlt sich kälter an als ein Holzlöffel. Die beweglichen Elektronen führen die Wärme deiner Hand schnell ab.
+  - Stahl ist härter als reines Eisen. Eingelagerte Kohlenstoffatome bremsen das Gleiten der Schichten.
+wissenschaft: |
+  Genauer beschreibt das **Bändermodell** die Metalle. Aus den Orbitalen sehr vieler Atome entstehen so dicht liegende Energiestufen, dass sie ein Band bilden. Ist ein Band nur teilweise gefüllt, können Elektronen mit winziger Energie in freie Zustände wechseln, und der Stoff leitet. Der metallische Glanz kommt daher, dass die beweglichen Elektronen Licht fast aller Farben zurückwerfen. Gold und Kupfer nehmen blaues Licht auf und sehen deshalb gelb und rötlich aus.
+  Die meisten Metalle bilden eine von drei Anordnungen: kubisch flächenzentriert wie Kupfer, kubisch raumzentriert wie Eisen oder hexagonal dichtest gepackt wie Magnesium. In der flächenzentrierten Packung gleiten Schichten besonders leicht.
+  Mit steigender Temperatur leiten Metalle schlechter, weil die schwingenden Atomrümpfe die Elektronen öfter ablenken. Bei Halbleitern ist es umgekehrt.
+formeln:
+  - id: driftgeschwindigkeit
+    name: Tempo der Elektronen im Kabel
+    latex: 'v = \frac{I}{n \cdot A \cdot e}'
+    aussage: Weil es unvorstellbar viele Elektronen sind, muss jedes nur sehr langsam wandern.
+    variablen: [{ s: 'v', name: 'Mittlere Driftgeschwindigkeit', einheit: 'mm/s' }, { s: 'I', name: 'Stromstärke', einheit: 'A', key: I, wert: 1 }, { s: 'n', name: 'Freie Elektronen je Kubikmeter, Startwert für Kupfer', einheit: '$\mathrm{m^{-3}}$', key: n, wert: 8.5e28 }, { s: 'A', name: 'Querschnitt des Kabels', einheit: '$\mathrm{mm^2}$', key: A, wert: 1.5 }, { s: 'e', name: 'Elementarladung', einheit: 'C' }]
+    rechner: { ausdruck: 'I/(n*A*1e-6*e)*1000', s: 'v', einheit: 'mm/s' }
+    gueltig: 'Für den Mittelwert bei Gleichstrom. Die ungeordnete Bewegung der einzelnen Elektronen ist viel schneller, hebt sich aber im Mittel auf.'
+    beispiel: 'Bei 1 A in einem Kabel mit $1{,}5\ \mathrm{mm^2}$ sind es nur 0,05 mm pro Sekunde. Das Licht geht trotzdem sofort an, weil sich alle Elektronen gleichzeitig in Bewegung setzen.'
+  - id: dichte-aus-gitter
+    name: Dichte aus dem Kristallgitter
+    latex: '\rho = \frac{N \cdot M}{N_A \cdot a^3}'
+    aussage: Wer die Elementarzelle kennt, kann die Dichte des Metalls berechnen.
+    variablen: [{ s: '\rho', name: 'Dichte', einheit: 'g/cm³' }, { s: 'N', name: 'Atome je Zelle: 4 bei Kupfer, 2 bei Eisen', key: N, wert: 4 }, { s: 'M', name: 'Molare Masse', einheit: 'g/mol', key: M, wert: 63.546 }, { s: 'N_A', name: 'Avogadro-Konstante', einheit: '$\mathrm{mol^{-1}}$' }, { s: 'a', name: 'Kantenlänge der Zelle', einheit: 'pm', key: a, wert: 361 }]
+    rechner: { ausdruck: 'N*M/(NA*(a*1e-10)^3)', s: '\rho', einheit: 'g/cm³' }
+    gueltig: 'Für einen fehlerfreien Kristall mit würfelförmiger Zelle.'
+    beispiel: 'Kupfer: 8,97 g/cm³. Gemessen sind 8,93 g/cm³.'
+fehler:
+  - { falsch: 'Elektronen rasen mit Lichtgeschwindigkeit durch das Kabel.', richtig: 'Sie driften langsamer als eine Schnecke. Schnell ist nur das elektrische Feld, das alle Elektronen anschiebt.' }
+  - { falsch: 'Im Metall sitzen negative Ionen zwischen den positiven.', richtig: 'Es gibt nur positive Atomrümpfe. Die negative Ladung tragen die freien Elektronen.' }
+  - { falsch: 'Alle Metalle sind hart und fest.', richtig: 'Natrium lässt sich mit dem Messer schneiden, und Quecksilber ist bei Raumtemperatur flüssig.' }
+versuche:
+  - { titel: 'Strom fließt', auftrag: 'Leg eine Spannung an. In welche Richtung wandern die Elektronen?', werte: { stoff: metall, U: 2, T: 300 }, beobachtung: 'Zum Pluspol, denn sie sind negativ. Dabei zappeln sie weiter kreuz und quer.' }
+  - { titel: 'Metall biegen', auftrag: 'Verschieb die obere Hälfte um einen Platz. Hält das Metall?', werte: { stoff: metall, schub: 1 }, beobachtung: 'Ja. Nach dem Verschieben sieht das Gitter aus wie vorher, und die Elektronen halten es weiter zusammen.' }
+  - { titel: 'Salz verschieben', auftrag: 'Mach dasselbe mit dem Salzkristall.', werte: { stoff: salz, schub: 1 }, beobachtung: 'Plus steht über Plus, Minus über Minus. Sie stoßen sich ab, der Kristall spaltet sich.' }
+  - { titel: 'Zwei Packungen', sim: kristallgitter, auftrag: 'Wie viele nächste Nachbarn hat ein Eisenatom? Vergleiche mit Kupfer.', werte: { stoff: fe, n: 2, nachbarn: true }, beobachtung: 'Eisen hat acht, Kupfer zwölf. Kupfer ist dichter gepackt, seine Schichten gleiten leichter.' }
+quiz:
+  - frage: Warum leiten Metalle elektrischen Strom?
+    grad: 1
+    antworten: [{ t: 'Weil sich Elektronen frei durch das Gitter bewegen können', richtig: true, weil: 'Eine Spannung schiebt sie in eine Richtung.' }, { t: 'Weil die Atomrümpfe wandern', weil: 'Sie bleiben an ihrem Platz und schwingen nur.' }, { t: 'Weil Metalle glänzen', weil: 'Der Glanz hat dieselbe Ursache, ist aber nicht der Grund.' }]
+  - frage: Was passiert mit der Leitfähigkeit eines Metalls beim Erwärmen?
+    grad: 2
+    antworten: [{ t: 'Sie sinkt', richtig: true, weil: 'Die Atomrümpfe schwingen stärker und lenken die Elektronen öfter ab.' }, { t: 'Sie steigt', weil: 'So ist es bei Halbleitern, dort werden erst durch Wärme Elektronen frei.' }, { t: 'Sie ändert sich nie', weil: 'Man nutzt die Änderung sogar in elektrischen Thermometern.' }]
+  - frage: 'Eisen hat zwei Atome je Zelle, die Kante misst 287 pm, die molare Masse ist 55,845 g/mol. Welche Dichte ergibt sich in g/cm³?'
+    grad: 3
+    ergebnis: 7.85
+    einheit: g/cm³
+    toleranz: 0.02
+    weil: '$\dfrac{2 \cdot 55{,}845}{6{,}022\cdot10^{23} \cdot (2{,}87\cdot10^{-8})^3} = 7{,}85$. Gemessen sind 7,87.'
+  - frage: Warum ist eine Legierung oft härter als das reine Metall?
+    grad: 2
+    antworten: [{ t: 'Anders große Atome stören das Gleiten der Schichten', richtig: true, weil: 'Die Schichten verhaken sich.' }, { t: 'Legierungen enthalten Ionenbindungen', weil: 'Auch dort halten freie Elektronen das Gitter zusammen.' }, { t: 'Legierungen haben keine freien Elektronen', weil: 'Doch, sie leiten ja auch Strom, meist etwas schlechter.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 10: Liquids and Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Fachbegriffe, englisch.' }
+  - { titel: 'PubChem: Copper', url: 'https://pubchem.ncbi.nlm.nih.gov/element/Copper', hinweis: 'Messwerte zu Kupfer.' }
+verbindungen: [{ zu: ionenbindung, warum: 'Der Vergleich: Gitter ohne freie Elektronen.' }, { zu: metalle-nichtmetalle, warum: 'Eigenschaften der Metalle.' }, { zu: galvanische-zelle, warum: 'Elektronen aus Metallen liefern Strom.' }, { zu: korrosion, warum: 'Was mit Metallen an feuchter Luft geschieht.' }]

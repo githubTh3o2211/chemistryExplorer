@@ -1,0 +1,83 @@
+id: kohlenwasserstoffe
+titel: Kohlenwasserstoffe
+bereich: organik
+grad: 1
+teaser: Verlängere eine Kette aus Kohlenstoff und sieh zu, wie aus Gas eine Flüssigkeit wird.
+stichworte: [Kohlenwasserstoff, Alkan, Alken, Alkin, homologe Reihe, Methan, Ethen, Ethin, Einfachbindung, Doppelbindung, Dreifachbindung, gesättigt, ungesättigt, Benzin, Erdgas, Erdöl, Siedepunkt]
+fragen: ['Woraus besteht Benzin?', 'Warum ist Erdgas ein Gas und Kerzenwachs fest?', 'Was ist der Unterschied zwischen Alkan, Alken und Alkin?', 'Was bedeutet ungesättigt?']
+personen: [{ name: 'Friedrich Wöhler', rolle: 'Stellte 1828 Harnstoff ohne Lebewesen her und bahnte so den Weg für die organische Chemie.' }, { name: 'August Kekulé', rolle: 'Erkannte 1858, dass Kohlenstoff vier Bindungen eingeht und Ketten bildet.' }]
+simulationen: [{ id: homologe-reihe, titel: 'Homologe Reihe' }, { id: molekuel, titel: 'Moleküle in 3D' }]
+was: |
+  Kohlenwasserstoffe bestehen nur aus Kohlenstoff und Wasserstoff. Trotzdem gibt es Tausende davon, denn Kohlenstoff kann lange Ketten bilden. Verlängere die Kette Schritt für Schritt und beobachte den Siedepunkt.
+warum: |
+  Ein Kohlenstoffatom geht vier Bindungen ein. Es kann sich mit anderen Kohlenstoffatomen verbinden und hat immer noch Plätze für Wasserstoff frei. So entstehen Ketten, Zweige und Ringe.
+  - **Alkane** haben nur Einfachbindungen, zum Beispiel [Ethan](molekuel:ethan).
+  - **Alkene** haben eine Doppelbindung, zum Beispiel [Ethen](molekuel:ethen).
+  - **Alkine** haben eine Dreifachbindung, zum Beispiel [Ethin](molekuel:ethin).
+  Kohlenwasserstoffe sind fast unpolar. Zwischen den Molekülen wirken nur schwache Van-der-Waals-Kräfte. Je länger die Kette, desto mehr Fläche berührt sich und desto stärker halten die Moleküle zusammen. Deshalb steigt der Siedepunkt.
+vorstellung: |
+  Denk an Spaghetti in einer Schüssel. Kurze Stücke rutschen leicht aneinander vorbei. Lange Nudeln haften überall ein bisschen und lassen sich schwer trennen. So ist es auch mit den Molekülen: Methan ist ein Gas, Benzin flüssig und Kerzenwachs fest.
+  Das Bild hat eine Grenze: Moleküle kleben nicht. Sie ziehen sich an, weil sich ihre Elektronen ständig bewegen und kurz ungleich verteilt sind.
+alltag: |
+  - Erdgas ist vor allem [Methan](molekuel:ch4). Im Feuerzeug und in der Campingkartusche stecken Propan und Butan, unter Druck verflüssigt.
+  - Benzin ist ein Gemisch aus Ketten und Ringen mit etwa 5 bis 12 Kohlenstoffatomen.
+  - [Ethen](molekuel:ethen) lässt Früchte reifen. Deshalb wird eine Banane neben Äpfeln schneller braun.
+  - Beim Schweißen verbrennt Ethin (Acetylen) mit reinem Sauerstoff in einer sehr heißen Flamme.
+wissenschaft: |
+  Alkane sind **gesättigt**, sie enthalten so viel Wasserstoff wie möglich. Alkene und Alkine sind **ungesättigt**. In der Doppelbindung liegt neben der $\sigma$-Bindung eine $\pi$-Bindung, in der Dreifachbindung zwei. Mehr Bindungen ziehen die Atome näher zusammen: Der Abstand sinkt von etwa 154 pm (C–C) über 134 pm (C=C) auf 120 pm (C≡C). Um die Doppelbindung kann sich das Molekül nicht frei drehen, dadurch entstehen [cis- und trans-Isomere](thema:isomerie).
+  Die Form folgt aus der [Hybridisierung](thema:hybridisierung): tetraedrisch bei $sp^3$, eben bei $sp^2$, linear bei $sp$.
+  Alkane reagieren träge. Typisch ist die Substitution durch Radikale. Alkene sind reaktiver, weil die $\pi$-Elektronen leicht zugänglich sind. Typisch ist die **Addition**: Aus der Doppelbindung werden zwei neue Einfachbindungen. Vollständig verbrennen alle Kohlenwasserstoffe zu Kohlenstoffdioxid und Wasser.
+formeln:
+  - id: alkan-formel
+    name: Allgemeine Formel der Alkane
+    latex: '\mathrm{C}_n\mathrm{H}_{2n+2}'
+    aussage: 'Jedes C-Atom trägt zwei H-Atome, dazu kommt je eines an beiden Enden.'
+    variablen: [{ s: 'n', name: 'Anzahl der Kohlenstoffatome', key: n, wert: 8 }, { s: 'N_\mathrm{H}', name: 'Anzahl der Wasserstoffatome' }]
+    rechner: { ausdruck: '2*n+2', s: 'N_\mathrm{H}', einheit: 'H-Atome' }
+    gueltig: 'Für offene Ketten mit und ohne Zweige. Ein Ring kostet zwei H-Atome, Cyclohexan ist daher $\mathrm{C_6H_{12}}$.'
+    beispiel: 'Octan hat 8 C-Atome und $2 \cdot 8 + 2 = 18$ H-Atome, also $\mathrm{C_8H_{18}}$.'
+  - id: alken-alkin-formel
+    name: Formeln der Alkene und Alkine
+    latex: '\text{Alkene: } \mathrm{C}_n\mathrm{H}_{2n} \qquad \text{Alkine: } \mathrm{C}_n\mathrm{H}_{2n-2}'
+    aussage: 'Jede zusätzliche Bindung zwischen zwei C-Atomen kostet zwei H-Atome.'
+    variablen: [{ s: 'n', name: 'Anzahl der Kohlenstoffatome, mindestens 2' }]
+    gueltig: 'Für offene Ketten mit genau einer Doppel- oder Dreifachbindung.'
+    beispiel: 'Propen ist $\mathrm{C_3H_6}$, Propin ist $\mathrm{C_3H_4}$.'
+  - id: alkan-verbrennung
+    name: Sauerstoffbedarf beim Verbrennen
+    latex: '\mathrm{C}_n\mathrm{H}_{2n+2} + \tfrac{3n+1}{2}\,\mathrm{O_2} \longrightarrow n\,\mathrm{CO_2} + (n+1)\,\mathrm{H_2O}'
+    aussage: 'So viele Sauerstoffmoleküle braucht ein Alkanmolekül, um ganz zu verbrennen.'
+    variablen: [{ s: 'n', name: 'Anzahl der Kohlenstoffatome', key: n, wert: 3 }, { s: 'N(\mathrm{O_2})', name: 'Sauerstoffmoleküle je Alkanmolekül' }]
+    rechner: { ausdruck: '(3*n+1)/2', s: 'N(\mathrm{O_2})', einheit: 'Moleküle' }
+    gueltig: 'Bei vollständiger Verbrennung. Fehlt Sauerstoff, entstehen auch giftiges Kohlenstoffmonoxid und Ruß.'
+    beispiel: 'Ein Propanmolekül braucht $(3 \cdot 3 + 1)/2 = 5$ Sauerstoffmoleküle.'
+fehler:
+  - { falsch: 'Beim Sieden von Benzin brechen die Bindungen in den Molekülen.', richtig: 'Beim Sieden trennen sich nur die Moleküle voneinander. Die starken Bindungen im Molekül bleiben heil.' }
+  - { falsch: 'Eine Doppelbindung ist doppelt so stark wie eine Einfachbindung.', richtig: 'Sie ist stärker, aber nicht doppelt so stark. Die zweite Bindung ($\pi$) ist schwächer als die erste ($\sigma$).' }
+  - { falsch: 'Eine Alkankette ist gerade wie ein Stab.', richtig: 'Die Winkel an jedem C-Atom betragen etwa 110°, die Kette läuft im Zickzack. Außerdem dreht sie sich um jede Einfachbindung.' }
+gefahr: 'Kohlenwasserstoffe sind leicht entzündlich. Ihre Dämpfe bilden mit Luft explosive Gemische. Benzin enthält außerdem giftige Bestandteile und gehört nicht auf die Haut.'
+versuche:
+  - { titel: 'Vom Gas zur Flüssigkeit', auftrag: 'Verlängere die Alkankette von 4 auf 5 C-Atome. Was ändert sich bei 25 °C?', werte: { art: 'alkan', n: 4 }, beobachtung: 'Butan siedet bei −0,5 °C und ist ein Gas. Pentan siedet erst bei 36,1 °C und ist flüssig.' }
+  - { titel: 'Weniger Wasserstoff', auftrag: 'Vergleiche Propan, Propen und Propin. Was passiert mit der Summenformel?', werte: { art: 'alken', n: 3 }, beobachtung: 'Aus $\mathrm{C_3H_8}$ wird $\mathrm{C_3H_6}$ und dann $\mathrm{C_3H_4}$. Jeder Schritt kostet zwei H-Atome.' }
+  - { titel: 'Eine OH-Gruppe macht viel aus', auftrag: 'Stell zwei C-Atome ein und vergleiche Alkan und Alkohol.', werte: { art: 'alkohol', n: 2 }, beobachtung: 'Ethan siedet bei −88,6 °C, Ethanol bei 78,2 °C. Die OH-Gruppe bildet Wasserstoffbrücken, und die halten viel stärker.' }
+  - { titel: 'Ganz gerade', sim: molekuel, auftrag: 'Welche Form hat Ethin?', werte: { molekuel: 'ethin' }, beobachtung: 'Alle vier Atome liegen auf einer Linie, die Winkel betragen 180°. In Ethen sind es etwa 120°.' }
+quiz:
+  - frage: Welche Formel hat das Alkan mit sechs Kohlenstoffatomen?
+    grad: 1
+    antworten: [{ t: '$\mathrm{C_6H_{14}}$', richtig: true, weil: '$2 \cdot 6 + 2 = 14$. Das ist Hexan.' }, { t: '$\mathrm{C_6H_{12}}$', weil: 'So viele H-Atome hat ein Alken oder ein Ring mit sechs C-Atomen.' }, { t: '$\mathrm{C_6H_6}$', weil: 'Das ist Benzol, ein Aromat.' }]
+  - frage: Warum siedet Octan höher als Butan?
+    grad: 1
+    antworten: [{ t: 'Zwischen langen Molekülen wirken stärkere Anziehungskräfte.', richtig: true, weil: 'Größere Moleküle haben mehr Elektronen und mehr Berührungsfläche.' }, { t: 'Die Bindungen zwischen den C-Atomen sind in Octan stärker.', weil: 'Die Bindungen sind gleich stark. Beim Sieden brechen sie nicht.' }, { t: 'Octan bildet Wasserstoffbrücken.', weil: 'Dafür fehlen ihm Sauerstoff, Stickstoff oder Fluor.' }]
+  - frage: Wie viele Sauerstoffmoleküle braucht ein Molekül Pentan ($n = 5$) zum vollständigen Verbrennen?
+    grad: 2
+    ergebnis: 8
+    einheit: Moleküle
+    weil: '$(3 \cdot 5 + 1)/2 = 8$. Es entstehen 5 $\mathrm{CO_2}$ und 6 $\mathrm{H_2O}$.'
+  - frage: Welche Reaktion ist typisch für Alkene?
+    grad: 2
+    antworten: [{ t: 'Addition', richtig: true, weil: 'Die Doppelbindung öffnet sich, zwei neue Partner kommen dazu.' }, { t: 'Neutralisation', weil: 'Dazu braucht es eine Säure und eine Base. Alkene sind weder das eine noch das andere im üblichen Sinn.' }, { t: 'Gar keine, sie sind reaktionsträge', weil: 'Das passt eher zu Alkanen. Die Elektronen der Doppelbindung sind leicht angreifbar.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 20.1: Hydrocarbons', url: 'https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Organic Chemistry, Kapitel 3', url: 'https://openstax.org/books/organic-chemistry/pages/3-why-this-chapter', hinweis: 'Alkane und ihre Formen, Englisch.' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Gemessene Siedepunkte und Verbrennungsenthalpien.' }
+verbindungen: [{ zu: funktionelle-gruppen, warum: 'Was passiert, wenn Sauerstoff an die Kette kommt.' }, { zu: isomerie, warum: 'Gleiche Formel, andere Verkettung.' }, { zu: zwischenmolekulare-kraefte, warum: 'Sie bestimmen den Siedepunkt.' }, { zu: hybridisierung, warum: 'Erklärt die Form von Ethan, Ethen und Ethin.' }]

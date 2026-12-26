@@ -1,0 +1,81 @@
+id: komplexe
+titel: Komplexe und ihre Farben
+bereich: anorganik
+grad: 3
+teaser: Tausche die Begleiter eines Metallions und sieh, wie die Lösung ihre Farbe wechselt.
+stichworte: [Komplex, Ligand, Zentralion, Koordinationszahl, Farbe, Ligandenfeld, Kristallfeld, d-Orbital, Oktaeder, Tetraeder, Kupfersulfat, Hämoglobin, Häm, Koordination, Edelstein]
+fragen: ['Warum ist Kupfersulfat blau?', 'Warum ist Blut rot?', 'Wie entsteht die Farbe von Edelsteinen?', 'Was ist ein Ligand?']
+personen: [{ name: 'Alfred Werner', rolle: 'Erklärte ab 1893 den räumlichen Bau der Komplexe und erhielt 1913 den Nobelpreis.' }, { name: 'Hans Bethe', rolle: 'Legte 1929 die Grundlage der Kristallfeldtheorie.' }]
+simulationen: [{ id: komplex, titel: 'Komplexe in 3D' }]
+was: |
+  Ein Metallion ist in einer Lösung selten allein. Andere Teilchen lagern sich in fester Anordnung darum an. Zusammen heißt das Komplex. Wechsle den Komplex und beobachte Form, Elektronen und Farbe.
+warum: |
+  In der Mitte sitzt das **Zentralion**, meist ein Übergangsmetall. Darum herum sitzen die **Liganden**, zum Beispiel Wasser, Ammoniak oder Chlorid. Jeder Ligand bringt ein freies Elektronenpaar mit und schiebt es in ein leeres Orbital des Metallions. Beide Elektronen kommen also vom selben Partner.
+  Die Farbe entsteht durch Licht. Die Liganden verschieben die Energien der d-Elektronen im Metallion. Zwischen den Stufen liegt gerade so viel Energie, wie sichtbares Licht mitbringt. Der Komplex schluckt den passenden Teil des Lichts. Du siehst, was übrig bleibt.
+vorstellung: |
+  Stell dir das Metallion als Tisch vor, an den sich Gäste setzen. Jeder bringt sein Essen selbst mit. Wie viele Gäste Platz finden, hängt vom Tisch und von ihrer Größe ab. Meist sind es sechs oder vier.
+  Bei der Farbe hilft ein Sieb: Aus weißem Licht bleibt ein Teil hängen. Hält das Sieb Rot zurück, sieht der Rest blaugrün aus. Komplexe leuchten also nicht selbst.
+alltag: |
+  - Im Blut bindet ein Eisenkomplex den Sauerstoff. Darum ist Blut rot.
+  - Chlorophyll in Blättern ist ein Magnesiumkomplex. Dort kommt die Farbe allerdings vom großen Ringmolekül und nicht vom Metall.
+  - Feuchtigkeitsanzeiger mit Cobaltsalz sind trocken blau und feucht rosa.
+  - Wasserenthärter und viele Reiniger enthalten Stoffe, die Calciumionen als Komplex festhalten. So entsteht kein Kalk.
+wissenschaft: |
+  Komplexe sind Lewis-Säure-Base-Addukte: Der Ligand ist der Donor, das Metallion der Akzeptor. Die Zahl der Bindungsstellen heißt **Koordinationszahl**. Sechs führt meist zum Oktaeder, vier zum Tetraeder oder Quadrat, zwei zur Linie.
+  In der **Kristallfeldtheorie** behandelt man Liganden als negative Punktladungen. Im Oktaeder zeigen zwei der fünf d-Orbitale ($e_g$) genau auf die Liganden und liegen höher. Die drei anderen ($t_{2g}$) zeigen dazwischen und liegen tiefer. Der Abstand heißt $\Delta_O$. Im Tetraeder ist die Reihenfolge umgekehrt und die Aufspaltung kleiner, $\Delta_T \approx \tfrac49 \Delta_O$.
+  Wie stark ein Ligand aufspaltet, zeigt die **spektrochemische Reihe**: $\mathrm{Cl^- < H_2O < NH_3 < CN^-}$. Ist $\Delta$ groß, paaren sich die Elektronen unten (Low-Spin). Ist $\Delta$ klein, besetzen sie erst alle Orbitale einzeln (High-Spin). Davon hängt der Magnetismus ab.
+  Die Kristallfeldtheorie ist ein Modell. Genauer ist die Ligandenfeldtheorie, die auch die Überlappung der Orbitale berücksichtigt.
+formeln:
+  - id: komplex-aufspaltung
+    name: Aufspaltung und Farbe des geschluckten Lichts
+    latex: '\Delta = \frac{N_A \cdot h \cdot c}{\lambda}'
+    aussage: 'Je größer die Aufspaltung, desto kurzwelliger ist das Licht, das der Komplex schluckt.'
+    variablen: [{ s: '\Delta', name: 'Aufspaltung der d-Orbitale', einheit: 'kJ/mol' }, { s: '\lambda', name: 'Wellenlänge des geschluckten Lichts', einheit: 'nm', key: L, wert: 500 }, { s: 'N_A', name: 'Avogadro-Konstante', einheit: '1/mol' }, { s: 'h', name: 'Planck-Konstante', einheit: 'J s' }, { s: 'c', name: 'Lichtgeschwindigkeit', einheit: 'm/s' }]
+    rechner: { ausdruck: 'NA*h*c/(L*1e-9)/1000', s: '\Delta', einheit: 'kJ/mol' }
+    gueltig: 'Direkt nur bei einem einzelnen d-Elektron wie in $[\mathrm{Ti(H_2O)_6}]^{3+}$. Bei mehreren d-Elektronen stoßen sie sich gegenseitig ab, dann gibt es mehrere Absorptionen.'
+    beispiel: '$[\mathrm{Ti(H_2O)_6}]^{3+}$ schluckt am stärksten bei etwa 500 nm. Daraus folgen rund 239 kJ/mol.'
+  - id: komplex-ladung
+    name: Ladung eines Komplexes
+    latex: 'q = z_M + n \cdot z_L'
+    aussage: 'Die Ladung des Komplexes ist die Summe aus Metallion und Liganden.'
+    variablen: [{ s: 'q', name: 'Gesamtladung' }, { s: 'z_M', name: 'Ladung des Zentralions', key: zM, wert: 2 }, { s: 'n', name: 'Anzahl der Liganden', key: n, wert: 6 }, { s: 'z_L', name: 'Ladung eines Liganden', key: zL, wert: -1 }]
+    rechner: { ausdruck: 'zM+n*zL', s: 'q', einheit: 'Elementarladungen' }
+    gueltig: 'Wenn alle Liganden gleich sind. Neutrale Liganden wie Wasser und Ammoniak zählen null.'
+    beispiel: '$[\mathrm{Fe(CN)_6}]^{4-}$: Eisen trägt 2+, sechs Cyanidionen je 1−. Das ergibt $2 - 6 = -4$.'
+  - id: spin-only
+    name: Magnetisches Moment
+    latex: '\mu = \sqrt{n\,(n+2)}\ \mu_B'
+    aussage: 'Ungepaarte Elektronen machen einen Komplex magnetisch. Je mehr es sind, desto stärker.'
+    variablen: [{ s: '\mu', name: 'Magnetisches Moment', einheit: '$\mu_B$, Bohrsche Magnetonen' }, { s: 'n', name: 'Anzahl der ungepaarten Elektronen', key: n, wert: 3 }]
+    rechner: { ausdruck: 'sqrt(n*(n+2))', s: '\mu', einheit: '$\mu_B$' }
+    gueltig: 'Näherung, die nur den Spin der Elektronen zählt. Sie passt gut für viele Metalle der ersten Übergangsreihe, bei Cobalt(II) liegt der gemessene Wert höher.'
+    beispiel: 'Drei ungepaarte Elektronen ergeben $\sqrt{15} = 3{,}87\ \mu_B$.'
+fehler:
+  - { falsch: 'Ein blauer Komplex schluckt blaues Licht.', richtig: 'Er schluckt vor allem Orange und Rot. Du siehst den Rest, und der wirkt blau.' }
+  - { falsch: 'Die Farbe hängt nur vom Metall ab.', richtig: 'Dasselbe Ion kann verschiedene Farben haben. Cobalt(II) ist mit Wasser rosa und mit Chlorid blau.' }
+  - { falsch: 'Liganden geben dem Metall je ein Elektron.', richtig: 'Der Ligand stellt beide Elektronen der Bindung. Sie gehören danach beiden.' }
+gefahr: 'Viele Metallsalze sind gesundheitsschädlich. Cobaltsalze können Krebs erzeugen, Kupfersalze schaden Gewässern. Cyanide sind sehr giftig, im gelben Blutlaugensalz sind sie aber fest an das Eisen gebunden.'
+versuche:
+  - { titel: 'Kupfer in Wasser', auftrag: 'Wie viele Liganden umgeben das Kupferion? Welche Form entsteht?', werte: { komplex: 'cuaq' }, beobachtung: 'Sechs Wassermoleküle bilden einen Oktaeder. Die Lösung ist hellblau. In Wirklichkeit sind zwei der sechs Bindungen länger.' }
+  - { titel: 'Ammoniak statt Wasser', auftrag: 'Vier Wassermoleküle werden gegen Ammoniak getauscht. Was ändert sich?', werte: { komplex: 'cunh3' }, beobachtung: 'Die Lösung wird tiefblau. Ammoniak spaltet die d-Orbitale stärker auf, der Komplex schluckt kurzwelligeres Licht.' }
+  - { titel: 'Trocken oder feucht?', auftrag: 'Vergleiche den blauen Cobaltkomplex mit dem rosafarbenen.', werte: { komplex: 'cocl' }, beobachtung: 'Der blaue hat vier Chloridionen im Tetraeder, der rosafarbene sechs Wassermoleküle im Oktaeder. Kommt Feuchtigkeit dazu, wechselt die Farbe.' }
+  - { titel: 'Alle gepaart', auftrag: 'Schau dir die d-Orbitale von Eisen im gelben Blutlaugensalz an.', werte: { komplex: 'fecn' }, beobachtung: 'Alle sechs d-Elektronen sitzen gepaart in den drei unteren Orbitalen. Es gibt kein ungepaartes Elektron, der Komplex ist nicht paramagnetisch.' }
+quiz:
+  - frage: Was bringt ein Ligand für die Bindung zum Metallion mit?
+    grad: 1
+    antworten: [{ t: 'Ein freies Elektronenpaar', richtig: true, weil: 'Er stellt beide Elektronen und ist damit eine Lewis-Base.' }, { t: 'Ein einzelnes Elektron', weil: 'So wäre es bei einer gewöhnlichen Atombindung.' }, { t: 'Ein leeres Orbital', weil: 'Das leere Orbital stellt das Metallion.' }]
+  - frage: Welche Ladung hat $[\mathrm{CoCl_4}]$ mit Cobalt(II)?
+    grad: 2
+    antworten: [{ t: '2−', richtig: true, weil: '$+2 + 4 \cdot (-1) = -2$.' }, { t: '2+', weil: 'Das ist nur die Ladung des Cobaltions. Die vier Chloridionen zählen mit.' }, { t: '4−', weil: 'Vier Chloridionen tragen zusammen 4−, Cobalt gleicht davon zwei aus.' }]
+  - frage: 'Ein Komplex mit einem d-Elektron schluckt Licht bei 600 nm. Wie groß ist $\Delta$?'
+    grad: 3
+    ergebnis: 199.4
+    einheit: kJ/mol
+    weil: '$\Delta = N_A h c / \lambda = 0{,}11963\ \mathrm{J\,m/mol} / (600 \cdot 10^{-9}\ \mathrm{m}) = 199\ \mathrm{kJ/mol}$.'
+  - frage: Warum sind Lösungen mit $\mathrm{Zn^{2+}}$ farblos?
+    grad: 3
+    antworten: [{ t: 'Alle d-Orbitale sind voll besetzt, kein d-Elektron kann springen.', richtig: true, weil: '$\mathrm{Zn^{2+}}$ hat zehn d-Elektronen. Dasselbe gilt für $\mathrm{Ag^+}$.' }, { t: 'Zink bildet keine Komplexe.', weil: 'Auch Zinkionen sind von Wasser umgeben und bilden zum Beispiel mit Ammoniak Komplexe.' }, { t: 'Zink hat keine d-Elektronen.', weil: 'Es hat zehn, sie sitzen nur alle fest gepaart.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 19.2: Coordination Chemistry of Transition Metals', url: 'https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 19.3: Spectroscopic and Magnetic Properties', url: 'https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds', hinweis: 'Kristallfeldtheorie, Farbe und Magnetismus.' }
+verbindungen: [{ zu: orbitale, warum: 'Die d-Orbitale bestimmen Farbe und Magnetismus.' }, { zu: saeuren-und-basen, warum: 'Liganden sind Lewis-Basen, Metallionen Lewis-Säuren.' }, { zu: molekuelgeometrie, warum: 'Oktaeder und Tetraeder kehren hier wieder.' }, { zu: mineralien-kristalle, warum: 'Auch Edelsteine bekommen ihre Farbe oft von Metallionen.' }]

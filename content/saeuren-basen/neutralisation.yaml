@@ -1,0 +1,68 @@
+id: neutralisation
+titel: Neutralisation und Titration
+bereich: saeuren-basen
+grad: 2
+teaser: Gib Lauge zur Säure, bis der Indikator umschlägt, und miss so die Konzentration.
+stichworte: [Neutralisation, Titration, Äquivalenzpunkt, Indikator, Salz, Bürette, Maßlösung, Natronlauge, Salzsäure, Phenolphthalein, Neutralisationswärme]
+fragen: ['Was passiert, wenn man Säure und Lauge mischt?', 'Wie findet man heraus, wie viel Säure in Essig ist?', 'Was hilft gegen Sodbrennen?', 'Warum wird es bei der Neutralisation warm?']
+simulationen: [{ id: titration, titel: 'Titration' }, { id: reaktion, titel: 'Neutralisation im Teilchenbild' }]
+was: |
+  Säure und Base heben sich gegenseitig auf. Aus beiden werden Wasser und ein gelöstes Salz. Das nutzt man zum Messen: Man gibt so lange Lauge zu einer Säure, bis genau alles reagiert hat. Zieh im Diagramm nach rechts und beobachte, wie plötzlich der pH-Wert springt.
+warum: |
+  Oxoniumionen und Hydroxidionen reagieren sofort miteinander: $\mathrm{H_3O^+ + OH^- \rightarrow 2\,H_2O}$. Ein Proton wechselt den Besitzer, und Wasser entsteht. Dabei wird Wärme frei.
+  Die übrigen Ionen, zum Beispiel $\mathrm{Na^+}$ und $\mathrm{Cl^-}$, sehen nur zu. Verdampft man das Wasser, bleiben sie als Salz zurück. Am **Äquivalenzpunkt** ist genau so viel Base zugegeben, wie Säure da war.
+vorstellung: |
+  Säure und Base sind wie rote und blaue Karten, die sich nur paarweise ablegen lassen. Solange rote übrig sind, ist die Lösung sauer. Bei der letzten roten Karte reicht ein einziger Tropfen mehr, und plötzlich sind blaue übrig. Darum springt der pH-Wert dort so steil.
+alltag: |
+  - Mittel gegen Sodbrennen enthalten schwache Basen, die Magensäure neutralisieren.
+  - Bauern streuen Kalk auf saure Böden.
+  - Kläranlagen neutralisieren Abwasser, bevor es in den Fluss fließt.
+  - Lebensmittellabore messen durch Titration, wie viel Säure in Wein oder Saft steckt.
+wissenschaft: |
+  Bei starker Säure und starker Base liegt der Äquivalenzpunkt bei pH 7. Bei **schwacher Säure** bleibt ihre konjugierte Base übrig. Sie nimmt Wasser Protonen ab, deshalb liegt der Punkt über 7. Für Essigsäure mit je 0,1 mol/L sind es 8,7. Bei Ammoniak mit Salzsäure liegt er bei 5,3.
+  Auf halbem Weg zum Äquivalenzpunkt sind schwache Säure und konjugierte Base gleich konzentriert. Dort gilt $\mathrm{pH} \approx \mathrm{p}K_S$. So bestimmt man Säurekonstanten, und dort wirkt der [Puffer](thema:puffer) am besten.
+  Ein Indikator ist selbst eine schwache Säure, deren beide Formen verschiedene Farben haben. Er passt, wenn sein Umschlagsbereich im steilen Teil der Kurve liegt. Die Reaktion von $\mathrm{H_3O^+}$ mit $\mathrm{OH^-}$ hat in verdünnter Lösung $\Delta H = -55{,}8$ kJ/mol, gleich welche starke Säure und Base man nimmt.
+formeln:
+  - id: titration-auswertung
+    name: Auswertung einer Titration
+    latex: 'c_S = \frac{c_B \cdot V_B}{V_S}'
+    aussage: Am Äquivalenzpunkt sind gleich viele Mol Säure und Base zusammengekommen.
+    variablen:
+      - { s: 'c_S', name: 'Gesuchte Konzentration der Säure', einheit: 'mol/L' }
+      - { s: 'c_B', name: 'Konzentration der Maßlösung', einheit: 'mol/L', key: cB, wert: 0.1 }
+      - { s: 'V_B', name: 'Verbrauch bis zum Äquivalenzpunkt', einheit: 'mL', key: VB, wert: 37.5 }
+      - { s: 'V_S', name: 'Volumen der Säureprobe', einheit: 'mL', key: VS, wert: 25 }
+    rechner: { ausdruck: 'cB*VB/VS', s: 'c_S', einheit: 'mol/L' }
+    gueltig: 'Wenn Säure und Base im Verhältnis 1 zu 1 reagieren. Bei mehrprotonigen Säuren teilt man noch durch die Zahl der umgesetzten Protonen. Beide Volumen nur in derselben Einheit einsetzen.'
+    beispiel: '25 mL Säure verbrauchen 37,5 mL Lauge mit 0,1 mol/L. Dann hatte die Säure 0,15 mol/L.'
+fehler:
+  - { falsch: 'Nach der Neutralisation ist der pH-Wert immer 7.', richtig: 'Das gilt nur für starke Säure mit starker Base. Bei Essigsäure und Natronlauge ist das Ergebnis leicht basisch.' }
+  - { falsch: 'Man darf Säureunfälle mit Lauge auf der Haut neutralisieren.', richtig: 'Auf keinen Fall. Es entsteht Wärme, und die Lauge verätzt zusätzlich. Mit viel Wasser spülen.' }
+  - { falsch: 'Säure und Base verschwinden einfach.', richtig: 'Es entstehen Wasser und gelöste Ionen. Kein Atom geht verloren.' }
+gefahr: Beim Mischen starker Säuren und Laugen wird viel Wärme frei, die Lösung kann spritzen und verätzen. Solche Versuche nur im Unterricht mit Schutzbrille und Aufsicht.
+versuche:
+  - { titel: 'Stark mit stark', auftrag: 'Schieb das Volumen langsam von 24 auf 26 mL. Was macht der pH-Wert?', werte: { probe: hcl, v: 25, c: 0.1, ind: phenolphthalein }, beobachtung: 'Er springt von etwa 3 auf 11. Genau bei 25 mL liegt er bei 7.' }
+  - { titel: 'Halber Weg bei Essigsäure', auftrag: 'Hier ist genau die Hälfte umgesetzt. Kommt dir der pH-Wert bekannt vor?', werte: { probe: essig, v: 12.5, c: 0.1, ind: phenolphthalein }, beobachtung: 'Er beträgt 4,76 und ist damit gleich dem $\mathrm{p}K_S$-Wert der Essigsäure. Die Kurve ist hier flach.' }
+  - { titel: 'Falscher Indikator', auftrag: 'Essigsäure mit Methylorange. Schlägt er am Äquivalenzpunkt um?', werte: { probe: essig, v: 5, c: 0.1, ind: methylorange }, beobachtung: 'Nein. Er ist schon ab etwa 8 mL ganz gelb, lange vor 25 mL. Phenolphthalein passt besser.' }
+  - { titel: 'Unter der Lupe', sim: reaktion, auftrag: 'Welche Ionen verändern sich, welche sehen nur zu?', werte: { reaktion: neutralisation, schritt: 3 }, beobachtung: 'Aus $\mathrm{H_3O^+}$ und $\mathrm{OH^-}$ sind zwei Wassermoleküle geworden. $\mathrm{Na^+}$ und $\mathrm{Cl^-}$ sind unverändert.' }
+quiz:
+  - frage: 'Was entsteht aus Salzsäure und Natronlauge?'
+    grad: 1
+    antworten: [{ t: 'Kochsalzlösung', richtig: true, weil: 'Übrig bleiben Wasser und gelöste $\mathrm{Na^+}$ und $\mathrm{Cl^-}$.' }, { t: 'Chlorgas', weil: 'Dafür müssten Elektronen übertragen werden. Hier wandern nur Protonen.' }, { t: 'Wasserstoff', weil: 'Der entsteht aus Säure und unedlem Metall.' }]
+  - frage: '20 mL Salzsäure brauchen 30 mL Natronlauge mit 0,1 mol/L. Wie konzentriert war die Säure?'
+    grad: 2
+    ergebnis: 0.15
+    einheit: mol/L
+    weil: '$0{,}1 \cdot 30 / 20 = 0{,}15$.'
+  - frage: 'Welcher Indikator passt zur Titration von Essigsäure mit Natronlauge?'
+    grad: 2
+    antworten: [{ t: 'Phenolphthalein, Umschlag 8,2 bis 10,0', richtig: true, weil: 'Der Äquivalenzpunkt liegt bei etwa 8,7.' }, { t: 'Methylorange, Umschlag 3,1 bis 4,4', weil: 'Er schlägt um, bevor die Hälfte der Säure reagiert hat.' }, { t: 'Es ist egal', weil: 'Der falsche Indikator zeigt das Ende viel zu früh oder zu spät an.' }]
+  - frage: '25 mL Schwefelsäure (zwei Protonen) verbrauchen 40 mL Natronlauge mit 0,1 mol/L. Wie groß ist ihre Konzentration?'
+    grad: 3
+    ergebnis: 0.08
+    einheit: mol/L
+    weil: '$0{,}1 \cdot 40 / 25 = 0{,}16$ mol/L Protonen. Geteilt durch zwei ergibt 0,08 mol/L Säure.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 14: Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction', hinweis: 'Englisch, mit Titrationskurven.' }
+  - { titel: 'Chemistry LibreTexts', url: 'https://chem.libretexts.org/', hinweis: 'Freie Lehrbücher zum Nachschlagen, englisch.' }
+verbindungen: [{ zu: ph-wert, warum: 'Die Größe auf der senkrechten Achse.' }, { zu: puffer, warum: 'Der flache Teil der Kurve.' }, { zu: salze, warum: 'Was nach dem Verdampfen übrig bleibt.' }, { zu: energie-waerme, warum: 'Die Wärme der Neutralisation messen.' }]

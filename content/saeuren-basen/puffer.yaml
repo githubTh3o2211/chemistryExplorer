@@ -1,0 +1,81 @@
+id: puffer
+titel: Puffer
+bereich: saeuren-basen
+grad: 3
+teaser: Kipp Säure in Wasser und in einen Puffer und vergleiche, was der pH-Wert macht.
+stichworte: [Puffer, Pufferlösung, Henderson-Hasselbalch, Blut, Kohlensäure, Acetat, Phosphat, Pufferkapazität, pKs, konjugierte Base]
+fragen: ['Warum bleibt der pH-Wert im Blut gleich?', 'Wie funktioniert ein Puffer?', 'Was ist die Henderson-Hasselbalch-Gleichung?', 'Wann ist ein Puffer erschöpft?']
+personen: [{ name: 'Lawrence Henderson', rolle: 'Untersuchte 1908 den Kohlensäurepuffer im Blut.' }, { name: 'Karl Hasselbalch', rolle: 'Schrieb die Gleichung 1916 in die logarithmische Form um.' }]
+simulationen: [{ id: puffer, titel: 'Puffer gegen Wasser' }, { id: titration, titel: 'Pufferbereich in der Titration' }]
+was: |
+  Schon ein paar Tropfen Säure lassen den pH-Wert von reinem Wasser abstürzen. Ein Puffer steckt dieselbe Menge weg, ohne dass sich viel ändert. Er enthält einen Stoff, der Protonen fängt, und einen, der welche liefern kann. Zieh im Diagramm nach links und rechts und finde heraus, wann er aufgibt.
+warum: |
+  Ein Puffer besteht aus einer schwachen Säure und ihrer konjugierten Base, zum Beispiel Essigsäure und Acetat.
+  - Kommt **Säure** dazu, fängt Acetat die Protonen ab. Es wird zu Essigsäure.
+  - Kommt **Base** dazu, gibt Essigsäure Protonen ab. Sie wird zu Acetat.
+  In beiden Fällen ändert sich nur das Verhältnis der zwei Formen ein wenig. Ist eine Form aufgebraucht, ist der Puffer **erschöpft**. Dann springt der pH-Wert wie in Wasser.
+vorstellung: |
+  Ein Puffer ist wie ein Schwamm mit Wasserreserve. Regnet es, saugt er sich voll. Wird es trocken, gibt er Wasser ab. Der Boden bleibt gleichmäßig feucht. Ist der Schwamm voll oder leer, hilft er nicht mehr.
+alltag: |
+  - Dein Blut hält seinen pH-Wert bei etwa 7,4. Daran arbeiten Kohlensäure und Hydrogencarbonat, dazu Eiweiße. Die Lunge atmet überschüssiges $\mathrm{CO_2}$ aus.
+  - Speichel puffert Säuren und schützt so die Zähne.
+  - Im Meer puffern Hydrogencarbonat und Carbonat. Trotzdem sinkt der pH-Wert, weil so viel Kohlenstoffdioxid dazukommt.
+  - Shampoo und Augentropfen sind auf einen verträglichen pH-Wert gepuffert.
+wissenschaft: |
+  Der pH-Wert hängt nur vom $\mathrm{p}K_S$ und vom **Verhältnis** der beiden Formen ab. Bei gleichen Mengen ist $\mathrm{pH} = \mathrm{p}K_S$. Brauchbar ist ein Puffer etwa im Bereich $\mathrm{p}K_S \pm 1$. An den Rändern ist das Verhältnis 10 zu 1.
+  Wie viel Säure oder Base er verträgt, heißt **Pufferkapazität**. Sie wächst mit der Gesamtkonzentration und ist beim Verhältnis 1 zu 1 am größten. Verdünnt man den Puffer mäßig, bleibt der pH-Wert fast gleich, die Kapazität sinkt aber.
+  Im Blut beträgt das Verhältnis von Hydrogencarbonat zu gelöstem $\mathrm{CO_2}$ etwa 20 zu 1. Trotz des ungünstigen Verhältnisses funktioniert es, weil Lunge und Nieren beide Bestandteile laufend nachregeln. Das ist ein offenes System.
+formeln:
+  - id: henderson-hasselbalch
+    name: Henderson-Hasselbalch-Gleichung
+    latex: '\mathrm{pH} = \mathrm{p}K_S + \lg \frac{c(\mathrm{A^-})}{c(\mathrm{HA})}'
+    aussage: Der pH-Wert folgt aus dem Verhältnis von Base zu Säure im Puffer.
+    variablen:
+      - { s: '\mathrm{pH}', name: 'pH-Wert des Puffers' }
+      - { s: '\mathrm{p}K_S', name: 'Säurestärke der schwachen Säure', key: pk, wert: 4.76 }
+      - { s: 'c(\mathrm{A^-})', name: 'Konzentration der konjugierten Base', einheit: 'mol/L', key: a, wert: 0.11 }
+      - { s: 'c(\mathrm{HA})', name: 'Konzentration der Säure', einheit: 'mol/L', key: h, wert: 0.09 }
+    rechner: { ausdruck: 'pk+lg(a/h)', s: '\mathrm{pH}', einheit: 'ohne Einheit' }
+    gueltig: 'Wenn beide Formen viel konzentrierter sind als $\mathrm{H_3O^+}$ und $\mathrm{OH^-}$. Man setzt dann die eingewogenen Mengen ein. Exakt müssten Aktivitäten dort stehen. Die Simulation rechnet deshalb mit der vollständigen Ladungsbilanz.'
+    beispiel: 'Ein Acetatpuffer mit je 0,1 mol/L nimmt 0,01 mol/L Base auf: $4{,}76 + \lg(0{,}11/0{,}09) = 4{,}85$.'
+herleitung:
+  titel: Von der Säurekonstante zur Puffergleichung
+  annahmen: ['Die schwache Säure und ihre Base sind im Gleichgewicht.', 'Aktivitäten werden durch Konzentrationen ersetzt.']
+  schritte:
+    - { text: 'Ausgangspunkt ist die Säurekonstante.', latex: 'K_S = \frac{c(\mathrm{H_3O^+}) \cdot c(\mathrm{A^-})}{c(\mathrm{HA})}' }
+    - { text: 'Stell nach den Oxoniumionen um.', latex: 'c(\mathrm{H_3O^+}) = K_S \cdot \frac{c(\mathrm{HA})}{c(\mathrm{A^-})}' }
+    - { text: 'Bilde auf beiden Seiten den negativen Zehnerlogarithmus. Aus dem Produkt wird eine Summe.', latex: '-\lg c(\mathrm{H_3O^+}) = -\lg K_S - \lg \frac{c(\mathrm{HA})}{c(\mathrm{A^-})}' }
+    - { text: 'Links steht der pH-Wert, rechts der $\mathrm{p}K_S$. Das Minus vor dem Logarithmus dreht den Bruch um.', latex: '\mathrm{pH} = \mathrm{p}K_S + \lg \frac{c(\mathrm{A^-})}{c(\mathrm{HA})}' }
+  ergebnis: Weil das Verhältnis im Logarithmus steht, wirkt sich eine kleine Verschiebung kaum aus. Genau das macht den Puffer stabil.
+fehler:
+  - { falsch: 'Ein Puffer hält den pH-Wert immer bei 7.', richtig: 'Er hält ihn in der Nähe seines $\mathrm{p}K_S$. Ein Acetatpuffer bleibt bei etwa 4,8, ein Ammoniumpuffer bei 9,3.' }
+  - { falsch: 'Der pH-Wert ändert sich im Puffer gar nicht.', richtig: 'Er ändert sich ein wenig, nur viel weniger als in Wasser.' }
+  - { falsch: 'Eine starke Säure und ihr Salz bilden auch einen Puffer.', richtig: 'Das Chlorid-Ion der Salzsäure fängt keine Protonen. Es braucht eine schwache Säure mit ihrer Base.' }
+versuche:
+  - { titel: 'Ein wenig Säure', auftrag: 'Beide Gläser bekommen 10 mmol/L Säure. Vergleiche die pH-Werte.', werte: { art: acetat, z: -10, c: 0.2, anteil: 0.5 }, beobachtung: 'Wasser fällt von 7 auf 2. Der Puffer geht nur von 4,76 auf 4,67.' }
+  - { titel: 'Erschöpft', auftrag: 'Jetzt ist der Puffer zehnmal schwächer konzentriert und bekommt 20 mmol/L Säure. Hält er?', werte: { art: acetat, z: -20, c: 0.02, anteil: 0.5 }, beobachtung: 'Nein. Es waren nur 10 mmol/L Acetat da. Der pH-Wert stürzt auf etwa 2.' }
+  - { titel: 'Ungleiche Mischung', auftrag: '90 Prozent liegen als Base vor. In welche Richtung puffert er schlecht?', werte: { art: acetat, z: 0, c: 0.2, anteil: 0.9 }, beobachtung: 'Der pH-Wert beträgt 5,71. Gegen Säure ist er gut gerüstet, gegen Base kaum, denn es ist wenig Essigsäure übrig.' }
+  - { titel: 'Der flache Teil der Kurve', sim: titration, auftrag: 'Schieb das Volumen zwischen 8 und 17 mL hin und her. Wie stark ändert sich der pH-Wert?', werte: { probe: essig, v: 12.5, c: 0.1, ind: universal }, beobachtung: 'Nur um etwa 0,65. In diesem Bereich liegen Essigsäure und Acetat nebeneinander vor, die Lösung ist ein Puffer.' }
+quiz:
+  - frage: 'Woraus besteht ein Puffer?'
+    grad: 1
+    antworten: [{ t: 'Aus einer schwachen Säure und ihrer konjugierten Base', richtig: true, weil: 'Die eine liefert Protonen, die andere fängt sie.' }, { t: 'Aus einer starken Säure und einer starken Base', weil: 'Sie würden sich nur neutralisieren.' }, { t: 'Aus reinem Wasser', weil: 'Wasser hat fast keine Reserve, der pH-Wert springt sofort.' }]
+  - frage: 'Ein Puffer enthält gleich viel Essigsäure und Acetat ($\mathrm{p}K_S = 4{,}76$). Wie groß ist sein pH-Wert?'
+    grad: 2
+    ergebnis: 4.76
+    einheit: 'ohne Einheit'
+    toleranz: 0.01
+    weil: 'Der Logarithmus von 1 ist null, also ist $\mathrm{pH} = \mathrm{p}K_S$.'
+  - frage: 'Ein Phosphatpuffer ($\mathrm{p}K_S = 7{,}21$) enthält doppelt so viel Base wie Säure. Welchen pH-Wert hat er?'
+    grad: 3
+    ergebnis: 7.51
+    einheit: 'ohne Einheit'
+    toleranz: 0.01
+    weil: '$7{,}21 + \lg 2 = 7{,}21 + 0{,}30 = 7{,}51$.'
+  - frage: 'Was erhöht die Pufferkapazität?'
+    grad: 2
+    antworten: [{ t: 'Mehr Säure und Base im gleichen Volumen', richtig: true, weil: 'Dann ist von beiden mehr Vorrat da.' }, { t: 'Verdünnen mit Wasser', weil: 'Der pH-Wert bleibt fast gleich, aber der Vorrat pro Liter sinkt.' }, { t: 'Nur noch eine der beiden Formen verwenden', weil: 'Dann fehlt der Schutz in eine Richtung.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 14: Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction', hinweis: 'Englisch, mit Abschnitt über Puffer.' }
+  - { titel: 'Chemistry LibreTexts', url: 'https://chem.libretexts.org/', hinweis: 'Freie Lehrbücher zum Nachschlagen, englisch.' }
+verbindungen: [{ zu: ph-wert, warum: 'Die Größe, die ein Puffer festhält.' }, { zu: neutralisation, warum: 'Der Pufferbereich in der Titrationskurve.' }, { zu: gleichgewicht, warum: 'Le Chatelier erklärt, warum es funktioniert.' }, { zu: saeuren-und-basen, warum: 'Konjugierte Paare und der pKs-Wert.' }]

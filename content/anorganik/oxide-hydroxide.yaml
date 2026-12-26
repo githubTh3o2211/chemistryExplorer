@@ -1,0 +1,80 @@
+id: oxide-hydroxide
+titel: Oxide, Hydroxide und Säuren
+bereich: anorganik
+grad: 2
+teaser: Gib sieben Oxide ins Wasser und beobachte, wie die Farbe von Blau nach Rot kippt.
+stichworte: [Oxid, Hydroxid, Metalloxid, Nichtmetalloxid, amphoter, Natronlauge, Schwefelsäure, Phosphorsäure, Salpetersäure, saurer Regen, Kalk, anorganische Säure, Base]
+fragen: ['Warum gibt es sauren Regen?', 'Was passiert mit gebranntem Kalk in Wasser?', 'Was ist ein Oxid?', 'Woher kommen Säuren?']
+personen: [{ name: 'Antoine Lavoisier', rolle: 'Erkannte um 1777, dass Stoffe sich beim Verbrennen mit Sauerstoff verbinden, und gab ihm seinen Namen.' }]
+simulationen: [{ id: oxide, titel: 'Oxide in Wasser' }]
+was: |
+  Fast jedes Element verbindet sich mit Sauerstoff. Das Ergebnis heißt Oxid. Manche Oxide machen Wasser zu einer Lauge, andere zu einer Säure. Geh die dritte Periode von links nach rechts durch und achte auf die Farbe.
+warum: |
+  Es kommt darauf an, wie fest das Element an seinen Elektronen hängt.
+  - **Metalle** geben Elektronen ab. Ihre Oxide enthalten Oxidionen $\mathrm{O^{2-}}$. Diese nehmen dem Wasser sofort ein Proton weg, es entstehen Hydroxidionen. Die Lösung wird **basisch**.
+  - **Nichtmetalle** teilen Elektronen. Ihre Oxide sind meist Moleküle, die Wasser anlagern. Die neue Verbindung gibt leicht Protonen ab. Die Lösung wird **sauer**.
+  - Dazwischen liegt zum Beispiel Aluminiumoxid. Es reagiert mit starken Säuren und mit starken Basen. Das nennt man **amphoter**.
+vorstellung: |
+  Denk an ein Tauziehen um Elektronen zwischen dem Element und dem Sauerstoff. Links im Periodensystem gewinnt der Sauerstoff klar, er bekommt die Elektronen ganz. Rechts zieht der Gegner kräftig mit, beide teilen sich das Seil. Wer gewinnt, entscheidet, ob am Ende $\mathrm{OH^-}$ oder $\mathrm{H^+}$ frei wird.
+alltag: |
+  - Maurer nutzen gelöschten Kalk, also Calciumhydroxid. Er entsteht aus gebranntem Kalk und Wasser.
+  - Verbrennt schwefelhaltige Kohle, entsteht [Schwefeldioxid](molekuel:so2). Mit Wasser und Luft wird daraus saurer Regen. Moderne Kraftwerke filtern das Gas heraus.
+  - Kohlensäure im Sprudel entsteht aus [Kohlenstoffdioxid](molekuel:co2) und Wasser.
+  - Sand besteht großenteils aus Siliciumdioxid, Rubin ist Aluminiumoxid mit einer Spur Chrom.
+wissenschaft: |
+  Der Charakter der Oxide folgt der Differenz der [Elektronegativität](thema:periodentrends). Ist sie groß, liegen Ionen vor. Wird sie kleiner, nimmt der Atombindungsanteil zu. Für ein Element mit mehreren Oxiden gilt: Je höher die Oxidationszahl, desto saurer. Chrom(II)-oxid ist basisch, Chrom(III)-oxid amphoter, Chrom(VI)-oxid sauer.
+  Wichtige **anorganische Säuren** sind Salzsäure (HCl), Schwefelsäure ($\mathrm{H_2SO_4}$), Salpetersäure ($\mathrm{HNO_3}$) und Phosphorsäure ($\mathrm{H_3PO_4}$). Salzsäure enthält keinen Sauerstoff. Bei den Sauerstoffsäuren sitzt das saure Proton immer an einem O-Atom.
+  Wichtige **anorganische Basen** sind Natronlauge (NaOH), Kalilauge (KOH), Kalkwasser ($\mathrm{Ca(OH)_2}$) und [Ammoniak](molekuel:nh3). Ammoniak ist eine Base ohne OH-Gruppe: Es nimmt selbst ein Proton auf.
+  Amphotere Oxide lösen sich in beide Richtungen. In starker Lauge bildet Aluminiumoxid den [Komplex](thema:komplexe) $[\mathrm{Al(OH)_4}]^-$. Damit gewinnt man reines Aluminiumoxid aus dem Erz Bauxit.
+formeln:
+  - id: metalloxid-wasser
+    name: Metalloxid und Wasser
+    latex: '\mathrm{Na_2O + H_2O \longrightarrow 2\,NaOH}'
+    aussage: 'Aus einem Metalloxid und Wasser entsteht ein Hydroxid.'
+    variablen: [{ s: 'm(\mathrm{Na_2O})', name: 'Masse des Natriumoxids', einheit: 'g', key: m, wert: 10 }, { s: 'm(\mathrm{NaOH})', name: 'Masse des Natriumhydroxids', einheit: 'g' }]
+    rechner: { ausdruck: 'm/61.979*2*39.997', s: 'm(\mathrm{NaOH})', einheit: 'g' }
+    gueltig: 'Für Oxide der Alkalimetalle und der schwereren Erdalkalimetalle. Viele andere Metalloxide wie Eisenoxid reagieren mit Wasser nicht merklich.'
+    beispiel: 'Aus 10 g Natriumoxid entstehen 12,9 g Natriumhydroxid. Die zusätzliche Masse stammt vom Wasser.'
+  - id: nichtmetalloxid-wasser
+    name: Nichtmetalloxid und Wasser
+    latex: '\mathrm{SO_3 + H_2O \longrightarrow H_2SO_4}'
+    aussage: 'Aus einem Nichtmetalloxid und Wasser entsteht eine Säure.'
+    variablen: [{ s: '\mathrm{SO_3}', name: 'Schwefeltrioxid' }, { s: '\mathrm{H_2SO_4}', name: 'Schwefelsäure' }]
+    gueltig: 'Für viele Oxide der Nichtmetalle. Ausnahmen sind zum Beispiel Kohlenstoffmonoxid und Stickstoffmonoxid, sie bilden mit Wasser keine Säure.'
+    beispiel: 'Genauso entsteht aus $\mathrm{P_4O_{10}}$ und 6 $\mathrm{H_2O}$ Phosphorsäure: 4 $\mathrm{H_3PO_4}$.'
+  - id: amphoter-aluminium
+    name: Amphoteres Aluminiumoxid
+    latex: '\begin{aligned}\mathrm{Al_2O_3 + 6\,H_3O^+} &\longrightarrow \mathrm{2\,Al^{3+} + 9\,H_2O}\\ \mathrm{Al_2O_3 + 2\,OH^- + 3\,H_2O} &\longrightarrow \mathrm{2\,[Al(OH)_4]^-}\end{aligned}'
+    aussage: 'Dasselbe Oxid reagiert mit einer Säure als Base und mit einer Base als Säure.'
+    variablen: [{ s: '\mathrm{Al^{3+}}', name: 'Aluminiumion, in Wasser von sechs Wassermolekülen umgeben' }, { s: '[\mathrm{Al(OH)_4}]^-', name: 'Tetrahydroxidoaluminat' }]
+    gueltig: 'Mit starken Säuren und starken Basen. In reinem Wasser löst sich Aluminiumoxid praktisch nicht. Geglühtes Oxid reagiert nur sehr langsam.'
+    beispiel: 'In der ersten Gleichung nimmt das Oxid Protonen auf, in der zweiten bindet es Hydroxidionen.'
+fehler:
+  - { falsch: 'Jedes Metalloxid gibt mit Wasser eine Lauge.', richtig: 'Das gilt nur für wenige Metalle, vor allem in Gruppe 1 und 2. Rost oder Kupferoxid lösen sich in Wasser praktisch nicht.' }
+  - { falsch: 'Alle Säuren enthalten Sauerstoff.', richtig: 'Das glaubte Lavoisier. Salzsäure zeigt das Gegenteil. Entscheidend ist ein Proton, das leicht abgegeben wird.' }
+  - { falsch: 'Eine Verbindung mit OH ist immer eine Base.', richtig: 'In Schwefelsäure sitzen auch OH-Gruppen, dort geht aber das Proton ab und nicht das OH.' }
+gefahr: 'Natriumoxid, Schwefeltrioxid und Phosphor(V)-oxid reagieren mit Wasser sehr heftig, dabei wird viel Wärme frei. Konzentrierte Säuren und Laugen verätzen Haut und Augen schwer. Diese Vorgänge gehören in die Simulation und nicht in deine Küche.'
+versuche:
+  - { titel: 'Ganz links', auftrag: 'Was entsteht aus Natriumoxid und Wasser?', werte: { i: 0 }, beobachtung: 'Natronlauge. Der Indikator wird blauviolett, Hydroxidionen erscheinen.' }
+  - { titel: 'In der Mitte', auftrag: 'Löst sich Aluminiumoxid in Wasser?', werte: { i: 2 }, beobachtung: 'Nein. Die Farbe bleibt bei neutral. Erst mit starken Säuren oder starken Basen reagiert es, es ist amphoter.' }
+  - { titel: 'Rechts wird es sauer', auftrag: 'Vergleiche Schwefeltrioxid mit Natriumoxid. Welche Bindung liegt vor?', werte: { i: 5 }, beobachtung: 'Schwefeltrioxid besteht aus Molekülen mit Atombindungen. Mit Wasser wird es zu Schwefelsäure, der Indikator wird rot.' }
+quiz:
+  - frage: Was entsteht aus einem löslichen Metalloxid und Wasser?
+    grad: 1
+    antworten: [{ t: 'Ein Hydroxid, die Lösung ist basisch', richtig: true, weil: 'Das Oxidion nimmt dem Wasser ein Proton weg.' }, { t: 'Eine Säure', weil: 'Säuren entstehen aus vielen Nichtmetalloxiden.' }, { t: 'Metall und Sauerstoff', weil: 'Dafür müsste man viel Energie zuführen. Wasser allein kann das Oxid nicht zerlegen.' }]
+  - frage: Was bedeutet amphoter?
+    grad: 2
+    antworten: [{ t: 'Der Stoff kann mit Säuren und mit Basen reagieren.', richtig: true, weil: 'Aluminiumoxid und Zinkoxid sind bekannte Beispiele.' }, { t: 'Der Stoff ist immer neutral.', weil: 'Neutral beschreibt eine Lösung. Ein amphoterer Stoff reagiert durchaus, je nach Partner.' }, { t: 'Der Stoff besteht aus Metall und Nichtmetall.', weil: 'Das gilt für viele Oxide, auch für rein basische.' }]
+  - frage: Wie viel Natriumhydroxid (40,0 g/mol) entsteht aus 31,0 g Natriumoxid (62,0 g/mol)?
+    grad: 3
+    ergebnis: 40
+    einheit: g
+    weil: '31,0 g sind 0,5 mol. Daraus entstehen $2 \cdot 0{,}5 = 1$ mol NaOH, also 40,0 g.'
+  - frage: Welche dieser Säuren enthält keinen Sauerstoff?
+    grad: 1
+    antworten: [{ t: 'Salzsäure', richtig: true, weil: 'Sie ist eine Lösung von Chlorwasserstoff, HCl, in Wasser.' }, { t: 'Schwefelsäure', weil: 'Ihre Formel ist $\mathrm{H_2SO_4}$, mit vier O-Atomen.' }, { t: 'Phosphorsäure', weil: 'Ihre Formel ist $\mathrm{H_3PO_4}$.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 18: Representative Metals, Metalloids, and Nonmetals', url: 'https://openstax.org/books/chemistry-2e/pages/18-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 14.3: Relative Strengths of Acids and Bases', url: 'https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases', hinweis: 'Warum Hydroxide je nach Element sauer oder basisch sind.' }
+  - { titel: 'PubChem: Sulfuric Acid', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/1118', hinweis: 'Eigenschaften und Gefahren.' }
+verbindungen: [{ zu: saeuren-und-basen, warum: 'Was eine Säure und eine Base ausmacht.' }, { zu: periodentrends, warum: 'Der Charakter der Oxide folgt der Elektronegativität.' }, { zu: metalle-nichtmetalle, warum: 'Die beiden großen Gruppen der Elemente.' }, { zu: salze, warum: 'Säure und Hydroxid ergeben ein Salz.' }]

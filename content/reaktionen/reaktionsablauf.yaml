@@ -1,0 +1,66 @@
+id: reaktionsablauf
+titel: Wie eine Reaktion abläuft
+bereich: reaktionen
+grad: 1
+teaser: Sieh Atom für Atom zu, wie Bindungen brechen und neue Stoffe entstehen.
+stichworte: [chemische Reaktion, Stoffumwandlung, Bindung, Stoß, Edukt, Produkt, Energie, Bindungsenergie, Knallgas, Verbrennung, exotherm, endotherm]
+fragen: ['Was passiert bei einer chemischen Reaktion?', 'Woran erkenne ich eine chemische Reaktion?', 'Ist Schmelzen eine chemische Reaktion?', 'Woher kommt die Energie beim Verbrennen?']
+simulationen: [{ id: reaktion, titel: 'Reaktion Schritt für Schritt' }, { id: kollision, titel: 'Teilchen stoßen zusammen' }]
+was: |
+  Bei einer chemischen Reaktion entstehen neue Stoffe mit neuen Eigenschaften. Aus zwei Gasen wird flüssiges Wasser, aus glänzendem Eisen brauner Rost. Dahinter steckt immer dasselbe: Bindungen zwischen Atomen brechen, und neue entstehen. Geh die Schritte einzeln durch.
+warum: |
+  Teilchen sind ständig in Bewegung und stoßen zusammen. Die meisten Stöße bleiben folgenlos. Ist ein Stoß heftig genug und treffen sich die richtigen Stellen, lockern sich alte Bindungen und neue können entstehen.
+  **Bindungen zu brechen kostet Energie. Neue Bindungen zu knüpfen setzt Energie frei.** Wird mehr frei, als nötig war, gibt die Reaktion Wärme ab. Sie ist **exotherm**. Im umgekehrten Fall ist sie **endotherm** und nimmt Energie auf.
+vorstellung: |
+  Stell dir Tanzpaare vor. Damit neue Paare entstehen, müssen die alten erst loslassen. Das kostet Überwindung. Passen die neuen Paare besser zusammen, ist die Stimmung am Ende besser als vorher.
+  Das Bild hat eine Grenze: Bei vielen Reaktionen brechen alte Bindungen nicht komplett, bevor neue entstehen. Beides geschieht oft gleichzeitig.
+alltag: |
+  - Beim Backen macht Backpulver Gasblasen aus Kohlenstoffdioxid. Der Teig geht auf.
+  - Ein angeschnittener Apfel wird braun, weil Inhaltsstoffe mit Sauerstoff reagieren.
+  - Schmilzt Eis, ist das keine chemische Reaktion. Es bleibt Wasser, nur die Anordnung der Moleküle ändert sich.
+wissenschaft: |
+  Eine Reaktion verläuft meist über mehrere **Elementarschritte**. Die Folge dieser Schritte heißt **Mechanismus**. Am Gipfel jedes Schritts steht ein **Übergangszustand**, in dem Bindungen teilweise gelöst und teilweise geknüpft sind. Zwischen zwei Gipfeln kann ein kurzlebiges **Zwischenprodukt** liegen.
+  Bei der Reaktion von Wasserstoff mit Sauerstoff laufen Kettenreaktionen mit Radikalen wie $\mathrm{H}$, $\mathrm{O}$ und $\mathrm{OH}$ ab. Die Bühne zeigt vereinfacht alle Bindungen auf einmal getrennt.
+  Die Reaktionsenthalpie lässt sich aus mittleren Bindungsenthalpien abschätzen. Genauer geht es mit Bildungsenthalpien, siehe [Energie und Wärme](thema:energie-waerme).
+formeln:
+  - id: bindungsbilanz
+    name: Energiebilanz der Bindungen
+    latex: '\Delta H \approx \sum E_\mathrm{gebrochen} - \sum E_\mathrm{neu}'
+    aussage: Kosten für das Brechen alter Bindungen minus Gewinn aus den neuen.
+    variablen:
+      - { s: '\sum E_\mathrm{gebrochen}', name: 'Energie zum Brechen aller alten Bindungen', einheit: 'kJ', key: Eb, wert: 1370 }
+      - { s: '\sum E_\mathrm{neu}', name: 'Energie, die beim Knüpfen frei wird', einheit: 'kJ', key: En, wert: 1852 }
+      - { s: '\Delta H', name: 'Reaktionsenthalpie', einheit: 'kJ' }
+    rechner: { ausdruck: 'Eb-En', s: '\Delta H', einheit: 'kJ' }
+    gueltig: 'Als Abschätzung für Gase. Bindungsenthalpien sind Mittelwerte über viele Moleküle. Genaue Werte berechnet man aus gemessenen Standardbildungsenthalpien.'
+    beispiel: '$\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$ als Dampf: Brechen kostet $2 \cdot 436 + 498 = 1370$ kJ, vier O-H-Bindungen bringen $4 \cdot 463 = 1852$ kJ. Übrig bleiben etwa $-482$ kJ.'
+fehler:
+  - { falsch: 'Beim Brechen von Bindungen wird Energie frei.', richtig: 'Brechen kostet immer Energie. Frei wird sie erst, wenn neue Bindungen entstehen.' }
+  - { falsch: 'Jeder Zusammenstoß führt zur Reaktion.', richtig: 'Nur Stöße mit genug Energie und passender Ausrichtung wirken. Oft ist das ein winziger Bruchteil.' }
+  - { falsch: 'Ein Stoff verwandelt sich, weil sich seine Atome verwandeln.', richtig: 'Die Atome bleiben dieselben. Neu ist nur, wer mit wem verbunden ist.' }
+gefahr: Gemische aus Wasserstoff und Luft oder Sauerstoff explodieren schon durch einen kleinen Funken. Die Reaktion ist hier nur als Modell gezeigt und nichts zum Nachmachen.
+versuche:
+  - { titel: 'Wasser entsteht', auftrag: 'In welchem Schritt ist das System energetisch ganz oben?', werte: { reaktion: wasser, schritt: 2 }, beobachtung: 'Wenn die alten Bindungen getrennt sind. Danach geht es bergab, denn die neuen O-H-Bindungen setzen viel Energie frei.' }
+  - { titel: 'Ein Proton wandert', auftrag: 'Vergleiche: Wie viel ändert sich bei der Neutralisation?', werte: { reaktion: neutralisation, schritt: 2 }, beobachtung: 'Nur ein Proton wechselt den Besitzer. Der Energieberg ist sehr klein, deshalb geht es blitzschnell.' }
+  - { titel: 'Bergauf mit Licht', auftrag: 'Wo liegen die Produkte der Fotosynthese im Energiediagramm?', werte: { reaktion: fotosynthese, schritt: 4 }, beobachtung: 'Höher als die Ausgangsstoffe. Das Sonnenlicht liefert die Energie dafür, sie steckt danach in Zucker und Sauerstoff.' }
+  - { titel: 'Stöße zählen', sim: kollision, auftrag: 'Wie viele Stöße zwischen A und B führen zum Produkt?', werte: { T: 300, Ea: 3 }, beobachtung: 'Nur wenige. Nach Arrhenius sind es etwa 5 von 100, mit etwas Zufall mal mehr und mal weniger.' }
+quiz:
+  - frage: 'Was ist eine chemische Reaktion?'
+    grad: 1
+    antworten: [{ t: 'Eine Kerze brennt', richtig: true, weil: 'Aus Wachs und Sauerstoff werden Kohlenstoffdioxid und Wasser.' }, { t: 'Wasser siedet', weil: 'Es bleibt Wasser, nur als Gas.' }, { t: 'Zucker wird zu Puderzucker gemahlen', weil: 'Die Körner werden kleiner, der Stoff bleibt derselbe.' }]
+  - frage: 'Wann wird bei einer Reaktion Energie frei?'
+    grad: 1
+    antworten: [{ t: 'Wenn neue Bindungen entstehen', richtig: true, weil: 'Die verbundenen Atome sind energieärmer als die getrennten.' }, { t: 'Wenn alte Bindungen brechen', weil: 'Das kostet immer Energie.' }, { t: 'Wenn Atome vernichtet werden', weil: 'Bei chemischen Reaktionen verschwinden keine Atome.' }]
+  - frage: 'Brechen kostet 678 kJ, neue Bindungen bringen 862 kJ. Wie groß ist die Reaktionsenthalpie?'
+    grad: 2
+    ergebnis: -184
+    einheit: kJ
+    weil: '$678 - 862 = -184$. Das Minus heißt exotherm. Es sind die ungefähren Werte für $\mathrm{H_2 + Cl_2 \rightarrow 2\,HCl}$.'
+  - frage: 'Was ist ein Übergangszustand?'
+    grad: 3
+    antworten: [{ t: 'Die energiereichste Anordnung auf dem Weg eines Schritts', richtig: true, weil: 'Alte Bindungen sind dort halb gelöst, neue halb geknüpft.' }, { t: 'Ein Zwischenprodukt, das man abfüllen kann', weil: 'Ein Zwischenprodukt liegt in einer Mulde. Der Übergangszustand liegt auf dem Gipfel und zerfällt sofort.' }, { t: 'Der Wechsel von flüssig zu gasförmig', weil: 'Das ist ein Phasenübergang und keine Reaktion.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 12: Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction', hinweis: 'Stoßtheorie und Mechanismen, englisch.' }
+  - { titel: 'IUPAC Gold Book: chemical reaction', url: 'https://goldbook.iupac.org/terms/view/C01033' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Gemessene Bildungsenthalpien.' }
+verbindungen: [{ zu: reaktionsgleichungen, warum: 'Die Kurzschrift für das, was du hier siehst.' }, { zu: aktivierungsenergie, warum: 'Warum viele Reaktionen einen Anstoß brauchen.' }, { zu: energie-waerme, warum: 'Wohin die frei werdende Energie geht.' }, { zu: atombindung, warum: 'Was beim Brechen und Knüpfen eigentlich gelöst wird.' }]

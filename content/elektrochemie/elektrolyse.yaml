@@ -1,0 +1,97 @@
+id: elektrolyse
+titel: Elektrolyse
+bereich: elektrochemie
+grad: 2
+teaser: Dreh die Spannung hoch, bis Wasser in zwei Gase zerfällt, und miss mit, wie viel entsteht.
+stichworte: [Elektrolyse, Faraday, Wasserzerlegung, Wasserstoff, grüner Wasserstoff, Kathode, Anode, Zersetzungsspannung, Überspannung, Galvanisieren, Kupferraffination, Aluminium]
+fragen: ['Kann man Wasser in Wasserstoff und Sauerstoff zerlegen?', 'Wie stellt man Aluminium her?', 'Was ist grüner Wasserstoff?', 'Wie wird etwas vergoldet?']
+personen: [{ name: 'Michael Faraday', rolle: 'Zeigte um 1833, dass die Stoffmenge genau der geflossenen Ladung entspricht.' }]
+simulationen: [{ id: elektrolyse, titel: 'Elektrolysezelle' }, { id: reaktion, titel: 'Wasser Schritt für Schritt' }]
+was: |
+  Strom kann Reaktionen erzwingen, die von selbst nie ablaufen würden. Zwei Elektroden stecken in einer leitenden Flüssigkeit. Ist die Spannung hoch genug, entstehen an ihnen neue Stoffe. Erhöhe die Spannung langsam und achte auf den Moment, in dem die ersten Blasen aufsteigen.
+warum: |
+  Die Stromquelle pumpt Elektronen in die eine Elektrode und zieht sie aus der anderen heraus. Positive Ionen wandern zum **Minuspol** und nehmen dort Elektronen auf. Negative Ionen wandern zum **Pluspol** und geben dort welche ab. Beim Wasser reagieren am Pluspol die Wassermoleküle selbst.
+  Bei Wasser entsteht am Minuspol Wasserstoff, am Pluspol Sauerstoff, und zwar im Verhältnis 2 zu 1. Das passt genau zur Formel H₂O.
+  Die Reaktion braucht eine **Mindestspannung**. Darunter reicht die Energie der Elektronen nicht. Je mehr Strom fließt und je länger, desto mehr Stoff entsteht.
+vorstellung: |
+  Eine Batterie ist wie Wasser, das bergab fließt und ein Rad antreibt. Die Elektrolyse ist die Pumpe, die das Wasser wieder nach oben bringt. Dafür musst du Energie hineinstecken, und zwar mindestens so viel, wie der Höhenunterschied verlangt.
+  In der Wirklichkeit braucht die Pumpe immer mehr als das Minimum. Der Rest wird zu Wärme.
+alltag: |
+  - Aluminium gewinnt man durch Elektrolyse von geschmolzenem Aluminiumoxid mit Zusätzen. Das braucht sehr viel Strom, deshalb lohnt sich Recycling.
+  - Verchromte Wasserhähne und vergoldete Stecker bekommen ihre Schicht durch Elektrolyse.
+  - Grüner Wasserstoff ist Wasserstoff, der mit Strom aus Wind oder Sonne hergestellt wird.
+  - Beim Laden eines Akkus läuft ebenfalls eine erzwungene Reaktion ab.
+wissenschaft: |
+  Die Elektrolyse kehrt eine freiwillige Redoxreaktion um, bei ihr ist $\Delta G > 0$. Die kleinste Spannung folgt aus $U_\mathrm{min} = \Delta G / (zF)$. Für Wasser sind das bei 25 °C $1{,}23\ \mathrm{V}$.
+  Echte Zellen brauchen mehr. Die **Überspannung** entsteht, weil die Vorgänge an den Elektroden langsam sind, besonders die Bildung von Sauerstoff. Dazu kommt der Widerstand der Lösung.
+  Reines Wasser leitet kaum. Man setzt Schwefelsäure, Kalilauge oder besondere Membranen ein. In saurer Lösung gilt am Pluspol $\mathrm{6\,H_2O \rightarrow O_2 + 4\,H_3O^+ + 4\,e^-}$ und am Minuspol $\mathrm{4\,H_3O^+ + 4\,e^- \rightarrow 2\,H_2 + 4\,H_2O}$.
+  Hier ist der **Pluspol die Anode**, denn dort findet die Oxidation statt.
+formeln:
+  - id: faraday-gesetz
+    name: Faradaysches Gesetz
+    latex: 'm = \frac{I \cdot t}{z \cdot F}\cdot M'
+    aussage: Doppelte Stromstärke oder doppelte Zeit ergeben die doppelte Masse.
+    variablen:
+      - { s: 'm', name: 'Abgeschiedene Masse', einheit: 'g' }
+      - { s: 'I', name: 'Stromstärke', einheit: 'A', key: I, wert: 2 }
+      - { s: 't', name: 'Zeit', einheit: 's', key: t, wert: 3600 }
+      - { s: 'z', name: 'Elektronen je Teilchen, bei Kupfer 2', key: z, wert: 2 }
+      - { s: 'M', name: 'Molare Masse, hier Kupfer', einheit: 'g/mol', key: M, wert: 63.546 }
+      - { s: 'F', name: 'Faraday-Konstante, 96 485 C/mol', einheit: 'C/mol' }
+    rechner: { ausdruck: 'I*t*M/(z*Far)', s: 'm', einheit: 'g' }
+    gueltig: Das Gesetz selbst ist exakt. Laufen Nebenreaktionen ab, kommt weniger vom gewünschten Stoff heraus. Dann multipliziert man mit der Stromausbeute, einer Zahl zwischen 0 und 1.
+    beispiel: 'Zwei Ampere scheiden in einer Stunde 2,37 g Kupfer ab.'
+  - id: zersetzungsspannung
+    name: Kleinste Spannung
+    latex: 'U_\mathrm{min} = \frac{\Delta G}{z \cdot F}'
+    aussage: Erst ab dieser Spannung kann die Elektrolyse überhaupt laufen.
+    variablen: [{ s: 'U_\mathrm{min}', name: 'Mindestspannung', einheit: 'V' }, { s: '\Delta G', name: 'Freie Enthalpie, hier für $\mathrm{2\,H_2O \rightarrow 2\,H_2 + O_2}$', einheit: 'kJ/mol', key: dG, wert: 474.3 }, { s: 'z', name: 'Übertragene Elektronen', key: z, wert: 4 }, { s: 'F', name: 'Faraday-Konstante', einheit: 'C/mol' }]
+    rechner: { ausdruck: 'dG*1000/(z*Far)', s: 'U_\mathrm{min}', einheit: 'V' }
+    gueltig: Für einen beliebig langsamen Ablauf ohne Verluste. In der Praxis kommen Überspannung und Widerstand dazu, bei Wasser braucht man etwa 1,6 bis 2 Volt.
+    beispiel: 'Wasser: $474\,300 / (4 \cdot 96\,485) = 1{,}23\ \mathrm{V}$.'
+herleitung:
+  titel: Wie viel Stoff entsteht?
+  annahmen: ['Alle Elektronen gehen in die gewünschte Reaktion.', 'Die Stromstärke bleibt gleich.']
+  schritte:
+    - { text: 'Die geflossene Ladung ist Stromstärke mal Zeit.', latex: 'Q = I \cdot t' }
+    - { text: 'Ein Mol Elektronen trägt immer dieselbe Ladung, die Faraday-Konstante. Sie ist Elementarladung mal Avogadro-Konstante.', latex: 'F = e \cdot N_A = 96\,485\ \mathrm{C/mol}' }
+    - { text: 'So viele Mol Elektronen sind also geflossen.', latex: 'n(\mathrm{e^-}) = \frac{Q}{F}' }
+    - { text: 'Jedes Teilchen braucht $z$ Elektronen.', latex: 'n = \frac{Q}{z\,F}' }
+    - { text: 'Mit der molaren Masse wird daraus Gramm.', latex: 'm = n \cdot M = \frac{I\,t}{z\,F}\,M' }
+  ergebnis: Wer Strom und Zeit misst, zählt damit Atome. Faraday fand das Gesetz, lange bevor man das Elektron kannte.
+fehler:
+  - { falsch: 'Der Strom spaltet das Wasser irgendwo in der Mitte.', richtig: 'Die Reaktionen laufen nur direkt an den Elektroden ab. In der Lösung dazwischen wandern Ionen.' }
+  - { falsch: 'Die Schwefelsäure wird bei der Wasserelektrolyse verbraucht.', richtig: 'Sie macht das Wasser nur leitfähig. Verbraucht wird Wasser.' }
+  - { falsch: 'Wasserstoff ist eine Energiequelle.', richtig: 'Er speichert Energie. Man muss vorher mindestens so viel Energie hineinstecken, wie er später liefert.' }
+gefahr: Wasserstoff und Sauerstoff bilden zusammen explosives Knallgas. Bei Lösungen mit Chlorid entsteht giftiges Chlor. Elektrolyseversuche gehören in den Fachunterricht, niemals mit Netzspannung.
+versuche:
+  - { titel: 'Zu wenig Spannung', auftrag: 'Stell 1 Volt ein. Was passiert?', werte: { zelle: 'wasser', U: 1 }, beobachtung: 'Nichts, es fließt kein Strom. Für Wasser sind rechnerisch mindestens 1,23 Volt nötig.' }
+  - { titel: 'Gas im Verhältnis 2 zu 1', auftrag: 'Vergleiche die beiden Gasvolumen nach einiger Zeit.', werte: { zelle: 'wasser', U: 3, raffer: 300 }, beobachtung: 'An der Kathode entsteht doppelt so viel Wasserstoff wie Sauerstoff an der Anode. In einer Stunde sind es hier etwa 490 mL Wasserstoff.' }
+  - { titel: 'Kupfer reinigen', auftrag: 'Beobachte beide Elektroden. Welche wächst, welche schrumpft?', werte: { zelle: 'kupfer', U: 0.5, raffer: 600 }, beobachtung: 'Die Anode löst sich auf, an der Kathode wächst reines Kupfer. Es genügt eine kleine Spannung, weil am Ende derselbe Stoff entsteht.' }
+  - { titel: 'Jedes Atom verfolgen', sim: reaktion, auftrag: 'Geh Schritt für Schritt durch. Wohin wandern die Protonen?', werte: { reaktion: 'elektrolyse', schritt: 1 }, beobachtung: 'Am Pluspol entstehen Sauerstoff und Protonen. Die Protonen wandern zum Minuspol und werden dort mit Elektronen zu Wasserstoff.' }
+quiz:
+  - frage: Welches Gas entsteht bei der Elektrolyse von Wasser am Minuspol?
+    grad: 1
+    antworten: [{ t: 'Wasserstoff', richtig: true, weil: 'Dort gibt es Elektronen im Überschuss. Positive Oxoniumionen nehmen sie auf, es entsteht Wasserstoff.' }, { t: 'Sauerstoff', weil: 'Sauerstoff entsteht am Pluspol, wo dem Wasser Elektronen entzogen werden.' }, { t: 'Stickstoff', weil: 'Im Wassermolekül kommt kein Stickstoff vor. Atome entstehen nicht neu.' }]
+  - frage: Bei der Elektrolyse entstehen 40 mL Sauerstoff. Wie viel Wasserstoff entsteht gleichzeitig?
+    grad: 1
+    ergebnis: 80
+    einheit: mL
+    weil: 'Auf ein O₂ kommen zwei H₂. Bei gleichem Druck und gleicher Temperatur nimmt die doppelte Stoffmenge das doppelte Volumen ein.'
+  - frage: Durch eine Kupfersalzlösung fließen eine halbe Stunde lang 3 Ampere. Wie viel Gramm Kupfer (M = 63,5 g/mol) scheiden sich ab?
+    grad: 2
+    ergebnis: 1.78
+    einheit: g
+    weil: '$Q = 3 \cdot 1800 = 5400\ \mathrm{C}$. $n = 5400 / (2 \cdot 96\,485) = 0{,}0280\ \mathrm{mol}$. Mal 63,5 g/mol ergibt 1,78 g.'
+  - frage: Warum setzt man dem Wasser vor der Elektrolyse etwas Säure oder Lauge zu?
+    grad: 2
+    antworten: [{ t: 'Damit genug Ionen da sind und Strom fließen kann.', richtig: true, weil: 'Reines Wasser enthält kaum Ionen und leitet schlecht.' }, { t: 'Weil die Säure den Wasserstoff liefert und verbraucht wird.', weil: 'Am Minuspol verschwinden zwar Oxoniumionen, am Pluspol entstehen aber gleich viele neue. Verbraucht wird nur Wasser.' }, { t: 'Damit das Wasser heiß wird.', weil: 'Wärme ist ein Verlust und nicht das Ziel.' }]
+  - frage: Eine reale Zelle zerlegt Wasser bei 1,85 V. Mindestens nötig wären 1,23 V. Wie viel Prozent der elektrischen Energie wären das Minimum?
+    grad: 3
+    ergebnis: 66.5
+    einheit: '%'
+    weil: 'Bei gleicher Ladung verhält sich die Energie wie die Spannung: $1{,}23 / 1{,}85 = 0{,}665$. Der Rest geht als Überspannung und Wärme verloren.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 17: Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction', hinweis: 'Englisch, mit Abschnitt zur Elektrolyse.' }
+  - { titel: 'NIST, Naturkonstanten', url: 'https://physics.nist.gov/cuu/Constants/', hinweis: 'Wert der Faraday-Konstante.' }
+verbindungen: [{ zu: galvanische-zelle, warum: 'Dort liefert die Reaktion Strom, hier treibt Strom die Reaktion an.' }, { zu: gibbs-energie, warum: 'Sie legt die Mindestspannung fest.' }, { zu: stoffmenge, warum: 'Aus Ladung werden Mol und aus Mol Gramm.' }, { zu: batterien-akkus, warum: 'Laden ist eine Elektrolyse im Akku.' }]

@@ -1,0 +1,72 @@
+id: periodensystem
+titel: Das Periodensystem verstehen
+bereich: periodensystem
+grad: 1
+teaser: Warum stehen Natrium und Kalium untereinander? Fülle die Schalen selbst auf.
+stichworte: [Periodensystem, PSE, Gruppe, Periode, Hauptgruppe, Nebengruppe, Block, Metall, Nichtmetall, Halbmetall, Alkalimetall, Halogen, Edelgas, Mendelejew, Ordnungszahl]
+fragen: ['Wie ist das Periodensystem aufgebaut?', 'Warum ähneln sich Elemente in einer Gruppe?', 'Was sind Hauptgruppen?', 'Warum ist die Tabelle so komisch geformt?']
+personen: [{ name: 'Dmitri Mendelejew', rolle: 'Ordnete 1869 die Elemente und sagte fehlende voraus.' }, { name: 'Lothar Meyer', rolle: 'Fand zur gleichen Zeit eine sehr ähnliche Ordnung.' }, { name: 'Henry Moseley', rolle: 'Zeigte 1913 mit Röntgenstrahlen, dass die Ordnungszahl die Kernladung ist.' }]
+simulationen: [{ id: kastenschema, titel: 'Schalen auffüllen' }, { id: trends, titel: 'Eigenschaften vergleichen' }]
+was: |
+  118 Elemente stehen in einer Tabelle, und ihre seltsame Form ist kein Zufall. Von links nach rechts kommt immer ein Proton und ein Elektron dazu. Wer untereinander steht, hat außen gleich viele Elektronen und reagiert deshalb ähnlich. Geh Element für Element weiter und sieh zu, wie sich die Kästchen füllen.
+warum: |
+  Die Elemente sind nach der **Ordnungszahl** sortiert. Mit jedem Schritt kommt ein Elektron dazu. Ist eine Schale voll genug, beginnt eine neue Zeile. Die Zeilen heißen **Perioden**.
+  Die Spalten heißen **Gruppen**. In den Hauptgruppen haben alle Elemente einer Spalte gleich viele Außenelektronen. Darum ähneln sie sich: Alle Alkalimetalle geben leicht ein Elektron ab, alle Edelgase reagieren kaum.
+  Der breite Mittelteil entsteht, weil dort innere Schalen nachgefüllt werden. Diese Elemente heißen **Übergangsmetalle**.
+vorstellung: |
+  Denk an einen Kalender. Die Tage laufen durch, und nach sieben beginnt eine neue Zeile. Deshalb stehen alle Montage untereinander, und Montage haben etwas gemeinsam. Beim Periodensystem ist es genauso, nur werden die Wochen nach unten hin länger: 2, 8, 8, 18, 18, 32, 32.
+alltag: |
+  - In deinem Handy stecken Dutzende Elemente aus allen Teilen der Tabelle.
+  - Lithium, Natrium und Kalium stehen untereinander. Alle drei eignen sich für Akkus.
+  - Silicium und Germanium stehen an der Grenze zwischen Metall und Nichtmetall. Aus ihnen baut man Computerchips.
+wissenschaft: |
+  Die Form der Tabelle folgt der Reihenfolge, in der sich [Orbitale](thema:orbitale) füllen: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p und so weiter. Danach heißen die Blöcke s, p, d und f. Sie sind 2, 6, 10 und 14 Spalten breit, denn so viele Elektronen fassen die Unterschalen.
+  Mendelejew sortierte noch nach der Atommasse. Das geht fast immer gut, aber nicht bei Argon und Kalium oder bei Tellur und Iod. Moseley löste das Rätsel: Entscheidend ist die Kernladung.
+  Die Zuordnung ist nicht in jedem Punkt eindeutig. Wasserstoff steht in Gruppe 1, ist aber kein Metall. Helium hat die Konfiguration 1s² und steht trotzdem bei den Edelgasen. Ob Lanthan oder Lutetium in Gruppe 3 gehört, wird noch diskutiert.
+formeln:
+  - id: aussenelektronen-gruppe
+    name: Außenelektronen aus der Gruppennummer
+    latex: 'V = G - 10'
+    aussage: Für die Gruppen 13 bis 18 kannst du die Außenelektronen direkt ablesen.
+    variablen: [{ s: 'V', name: 'Anzahl der Außenelektronen' }, { s: 'G', name: 'Gruppennummer, 13 bis 18', key: G, wert: 17 }]
+    rechner: { ausdruck: 'G-10', s: 'V', einheit: 'Elektronen' }
+    gueltig: 'Nur für die Gruppen 13 bis 18, Helium ausgenommen: Es hat nur zwei. In den Gruppen 1 und 2 ist $V = G$. Für Übergangsmetalle gilt keine so einfache Regel.'
+    beispiel: 'Chlor steht in Gruppe 17, also $17 - 10 = 7$ Außenelektronen.'
+  - id: moseley-gesetz
+    name: Moseleysches Gesetz
+    latex: 'E_{K\alpha} = 10{,}2\ \mathrm{eV} \cdot (Z-1)^2'
+    aussage: Die Energie der Röntgenstrahlung eines Elements verrät seine Ordnungszahl.
+    variablen: [{ s: 'E_{K\alpha}', name: 'Energie der stärksten Röntgenlinie', einheit: 'keV' }, { s: 'Z', name: 'Ordnungszahl', key: Z, wert: 26 }]
+    rechner: { ausdruck: '10.204*(Z-1)^2/1000', s: 'E_{K\alpha}', einheit: 'keV' }
+    gueltig: 'Eine gute Näherung für leichte und mittlere Elemente. Bei schweren Atomen weicht sie wegen relativistischer Effekte ab.'
+    beispiel: 'Für Eisen ergibt sich 6,38 keV. Gemessen sind 6,40 keV. So erkennen Geräte, welche Metalle in einer Münze stecken.'
+fehler:
+  - { falsch: 'Das Periodensystem ist nach der Masse geordnet.', richtig: 'Es ist nach der Protonenzahl geordnet. Argon ist schwerer als Kalium und steht trotzdem davor.' }
+  - { falsch: 'Elemente in einer Zeile ähneln sich.', richtig: 'In den Hauptgruppen ähneln sich Elemente in einer Spalte. In einer Zeile ändern sich die Eigenschaften stark, vom Metall links bis zum Edelgas rechts.' }
+  - { falsch: 'Die Perioden sind alle acht Elemente lang.', richtig: 'Nur die zweite und dritte. Danach kommen d- und f-Elektronen dazu, die Zeilen werden 18 und 32 lang.' }
+versuche:
+  - { titel: 'Die zweite Zeile', auftrag: 'Geh von Lithium (3) bis Neon (10). Welche Kästchen füllen sich?', werte: { z: 3 }, beobachtung: 'Erst 2s, dann die drei 2p-Kästchen. Nach acht Schritten sind sie voll, und die Zeile ist zu Ende.' }
+  - { titel: 'Untereinander', auftrag: 'Vergleiche Natrium (11) mit Kalium (19). Was ist außen gleich?', werte: { z: 19 }, beobachtung: 'Beide haben genau ein Außenelektron. Bei Kalium sitzt es nur eine Schale weiter außen.' }
+  - { titel: 'Der breite Mittelteil', auftrag: 'Welches Kästchen füllt sich bei Eisen (26), obwohl 4s schon voll ist?', werte: { z: 26 }, beobachtung: 'Die 3d-Kästchen. Sie gehören zu einer inneren Schale. Deshalb ändern sich die Eigenschaften in diesem Block nur langsam.' }
+  - { titel: 'Es wiederholt sich', sim: trends, auftrag: 'Wo liegen die Spitzen der Ionisierungsenergie?', werte: { groesse: ie, ausschnitt: alle, z: 10 }, beobachtung: 'Immer bei den Edelgasen, danach fällt der Wert steil ab. Diese Wiederholung gab dem Periodensystem den Namen.' }
+quiz:
+  - frage: Was haben alle Elemente einer Hauptgruppe gemeinsam?
+    grad: 1
+    antworten: [{ t: 'Die Anzahl der Außenelektronen', richtig: true, weil: 'Sie bestimmt, wie ein Element reagiert.' }, { t: 'Die Anzahl der Schalen', weil: 'Die ist in einer Periode gleich, nicht in einer Gruppe.' }, { t: 'Die Atommasse', weil: 'Sie steigt in der Gruppe von oben nach unten stark an.' }]
+  - frage: Wie viele Außenelektronen hat Schwefel in Gruppe 16?
+    grad: 1
+    ergebnis: 6
+    einheit: Elektronen
+    toleranz: 0.001
+    weil: '$16 - 10 = 6$.'
+  - frage: Ein Element steht in Periode 4 und Gruppe 2. Welches ist es?
+    grad: 2
+    antworten: [{ t: 'Calcium', richtig: true, weil: 'Vier Schalen und zwei Außenelektronen, Ordnungszahl 20.' }, { t: 'Magnesium', weil: 'Es steht in Gruppe 2, aber in Periode 3.' }, { t: 'Titan', weil: 'Es steht in Periode 4, aber in Gruppe 4.' }]
+  - frage: Warum hat der d-Block genau zehn Spalten?
+    grad: 3
+    antworten: [{ t: 'Weil fünf d-Orbitale je zwei Elektronen fassen', richtig: true, weil: 'Jede Spalte steht für ein weiteres d-Elektron.' }, { t: 'Weil es zehn Übergangsmetalle gibt', weil: 'Es gibt viel mehr, nämlich mehrere Reihen untereinander.' }, { t: 'Das wurde aus Platzgründen so festgelegt', weil: 'Die Breite folgt aus dem Bau der Atome. Nur dass der f-Block meist unten steht, hat Platzgründe.' }]
+quellen:
+  - { titel: 'IUPAC: Periodic Table of Elements', url: 'https://iupac.org/what-we-do/periodic-table-of-elements/', hinweis: 'Die offizielle Tabelle, englisch.' }
+  - { titel: 'PubChem Periodic Table', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/', hinweis: 'Daten zu allen Elementen, englisch.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 6: Electronic Structure and Periodic Properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction', hinweis: 'Englisch, frei zugänglich.' }
+verbindungen: [{ zu: periodentrends, warum: 'Wie sich Größe und Reaktionsfreude ändern.' }, { zu: atombau, warum: 'Schalen und Außenelektronen.' }, { zu: orbitale, warum: 'Warum die Blöcke 2, 6, 10 und 14 Spalten breit sind.' }, { zu: metalle-nichtmetalle, warum: 'Die zwei großen Lager der Tabelle.' }]

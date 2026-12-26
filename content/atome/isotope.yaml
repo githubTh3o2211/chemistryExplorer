@@ -1,0 +1,83 @@
+id: isotope
+titel: Isotope
+bereich: atome
+grad: 1
+teaser: Warum wiegt Chlor 35,45 und nicht einfach 35? Zieh eine Probe und zähle nach.
+stichworte: [Isotop, Neutron, Massenzahl, Atommasse, Deuterium, Tritium, C14, Kohlenstoff-14, Radiokarbonmethode, Radioaktivität, Halbwertszeit, Massenspektrometer]
+fragen: ['Was sind Isotope?', 'Warum ist die Atommasse keine ganze Zahl?', 'Wie bestimmt man das Alter von Knochen?', 'Was ist schweres Wasser?']
+personen: [{ name: 'Frederick Soddy', rolle: 'Führte 1913 den Begriff Isotop ein.' }, { name: 'Francis William Aston', rolle: 'Wies ab 1919 mit dem Massenspektrographen viele Isotope nach.' }]
+simulationen: [{ id: isotope, titel: 'Isotopenmischung' }, { id: atommodell, titel: 'Neutronen ändern' }]
+was: |
+  Zwei Chloratome können verschieden schwer sein und sind trotzdem beide Chlor. Sie haben gleich viele Protonen, aber unterschiedlich viele Neutronen. Solche Geschwister heißen Isotope. In der Natur kommen sie gemischt vor. Zieh eine Probe und sieh dir die Mischung an.
+warum: |
+  Zu welchem Element ein Atom gehört, bestimmen nur die Protonen. Neutronen sind ungeladen. Eines mehr oder weniger ändert die Zahl der Elektronen nicht, und auf die Elektronen kommt es in der Chemie an. Deshalb reagieren die **Isotope** eines Elements fast gleich.
+  Die Masse ist aber verschieden. Im Periodensystem steht darum ein **Mittelwert**. Häufige Isotope zählen dabei stärker als seltene.
+  Nicht jede Mischung aus Protonen und Neutronen hält. Passt das Verhältnis nicht, ist der Kern **radioaktiv** und zerfällt irgendwann.
+vorstellung: |
+  Denk an eine Tüte mit gleich aussehenden Bällen. Drei von vier wiegen 35 Gramm, der vierte wiegt 37 Gramm. Ein einzelner Ball mit 35,5 Gramm ist nicht dabei. Trotzdem ist das die mittlere Masse. So ist es auch beim Chlor.
+  Das Bild hat eine Grenze: Echte Isotope unterscheiden sich nicht nur auf der Waage, manche sind auch radioaktiv.
+alltag: |
+  - Mit Kohlenstoff-14 bestimmt man das Alter von Holz, Knochen und Stoffen, bis etwa 50 000 Jahre zurück.
+  - Ärztinnen und Ärzte nutzen kurzlebige Isotope, um Organe sichtbar zu machen, etwa Technetium-99m für die Schilddrüse.
+  - Eis aus der Arktis verrät über seine Sauerstoff-Isotope, wie warm es früher war.
+  - Für viele Kernkraftwerke muss der Anteil von Uran-235 erhöht werden. In der Natur sind es nur 0,72 %.
+gefahr: 'Radioaktive Isotope senden Strahlung aus, die Zellen schädigen kann. Umgang damit ist nur mit Genehmigung und Fachkenntnis erlaubt.'
+wissenschaft: |
+  Ein Isotop schreibt man mit der Massenzahl, zum Beispiel $^{37}\mathrm{Cl}$. Die mittlere Atommasse ist das mit den Häufigkeiten gewichtete Mittel der Isotopenmassen. Sie ist nicht ganzzahlig, weil gemischt wird. Auch einzelne Isotopenmassen sind nicht genau ganzzahlig: Beim Zusammenbau des Kerns wird Bindungsenergie frei, und nach $E = mc^2$ fehlt dem Kern dann etwas Masse.
+  Ganz gleich ist die Chemie der Isotope nicht. Schwere Isotope schwingen in Bindungen langsamer, deshalb reagieren sie oft etwas langsamer. Beim Wasserstoff ist dieser Effekt am größten, weil Deuterium doppelt so schwer ist.
+  Die Häufigkeiten schwanken auf der Erde leicht. Für einige Elemente gibt die IUPAC deshalb einen Bereich statt einer einzelnen Zahl an.
+formeln:
+  - id: mittlere-atommasse
+    name: Mittlere Atommasse bei zwei Isotopen
+    latex: '\bar m = x_1 \cdot m_1 + x_2 \cdot m_2'
+    aussage: Jede Isotopenmasse wird mit ihrem Anteil malgenommen, dann wird addiert.
+    variablen: [{ s: '\bar m', name: 'Mittlere Atommasse', einheit: 'u' }, { s: 'x_1', name: 'Anteil des ersten Isotops, zwischen 0 und 1', key: x1, wert: 0.7576 }, { s: 'm_1', name: 'Masse des ersten Isotops', einheit: 'u', key: m1, wert: 34.96885 }, { s: 'x_2', name: 'Anteil des zweiten Isotops', key: x2, wert: 0.2424 }, { s: 'm_2', name: 'Masse des zweiten Isotops', einheit: 'u', key: m2, wert: 36.9659 }]
+    rechner: { ausdruck: 'x1*m1+x2*m2', s: '\bar m', einheit: 'u' }
+    gueltig: 'Die Anteile müssen zusammen 1 ergeben. In der Schule setzt man oft nur die Massenzahlen 35 und 37 ein und erhält 35,48 u. Mit den genauen Isotopenmassen kommt der richtige Wert 35,45 u heraus.'
+    beispiel: 'Chlor besteht zu 75,76 % aus $^{35}\mathrm{Cl}$ und zu 24,24 % aus $^{37}\mathrm{Cl}$. Das ergibt 35,45 u.'
+  - id: halbwertszeit-anteil
+    name: Radioaktiver Zerfall
+    latex: '\frac{N}{N_0} = \left(\frac12\right)^{t/T_{1/2}}'
+    aussage: Nach jeder Halbwertszeit ist noch die Hälfte der Kerne übrig.
+    variablen: [{ s: 'N/N_0', name: 'Anteil der noch nicht zerfallenen Kerne', einheit: '%' }, { s: 't', name: 'Vergangene Zeit', einheit: 'Jahre', key: t, wert: 11460 }, { s: 'T_{1/2}', name: 'Halbwertszeit, Startwert für Kohlenstoff-14', einheit: 'Jahre', key: T, wert: 5730 }]
+    rechner: { ausdruck: '100*0.5^(t/T)', s: 'N/N_0', einheit: '%' }
+    gueltig: 'Für sehr viele Kerne. Wann ein einzelner Kern zerfällt, ist Zufall. Echte Altersbestimmungen werden zusätzlich mit Jahresringen von Bäumen abgeglichen, weil der Gehalt an Kohlenstoff-14 in der Luft geschwankt hat.'
+    beispiel: 'Nach 11 460 Jahren sind zwei Halbwertszeiten vorbei. Es ist noch ein Viertel des Kohlenstoff-14 da.'
+fehler:
+  - { falsch: 'Isotope sind verschiedene Elemente.', richtig: 'Isotope eines Elements haben gleich viele Protonen. Sie stehen im [Periodensystem](thema:periodensystem) am selben Platz, daher kommt der Name: griechisch für gleicher Ort.' }
+  - { falsch: 'Alle Isotope sind radioaktiv.', richtig: 'Viele sind stabil. Kohlenstoff-12 und Kohlenstoff-13 zerfallen nie, Kohlenstoff-14 schon.' }
+  - { falsch: 'Es gibt Chloratome mit der Masse 35,45 u.', richtig: 'Das ist nur ein Mittelwert. Einzelne Chloratome wiegen in der Natur rund 35 u oder rund 37 u.' }
+versuche:
+  - { titel: 'Chlor auszählen', auftrag: 'Sieh dir die beiden Balken an. Wo liegt der Mittelwert, und warum nicht in der Mitte?', werte: { element: Cl }, beobachtung: 'Der Mittelwert 35,45 liegt näher an 35. Dieses Isotop ist etwa dreimal so häufig wie Chlor-37.' }
+  - { titel: 'Fast nur eine Sorte', auftrag: 'Vergleiche Kohlenstoff mit Chlor. Warum ist die Atommasse von Kohlenstoff fast ganzzahlig?', werte: { element: C }, beobachtung: 'Fast 99 % sind Kohlenstoff-12. Die seltenen schwereren Atome verschieben den Mittelwert nur auf 12,011.' }
+  - { titel: 'Zehn Isotope', auftrag: 'Wie viele stabile oder langlebige Isotope hat Zinn in der Natur?', werte: { element: Sn }, beobachtung: 'Zinn hat zehn, so viele wie kein anderes Element.' }
+  - { titel: 'Kohlenstoff-14 bauen', sim: atommodell, auftrag: 'Kohlenstoff-14 hat zwei Neutronen mehr als Kohlenstoff-12. Was bleibt gleich?', werte: { element: C, modell: schale, dn: 2 }, beobachtung: 'Sechs Protonen und sechs Elektronen bleiben. Nur die Massenzahl steigt auf 14. In der Natur kommt dieses Isotop nur in Spuren vor.' }
+quiz:
+  - frage: Worin unterscheiden sich zwei Isotope desselben Elements?
+    grad: 1
+    antworten: [{ t: 'In der Anzahl der Neutronen', richtig: true, weil: 'Protonen und damit das Element bleiben gleich.' }, { t: 'In der Anzahl der Protonen', weil: 'Dann wäre es ein anderes Element.' }, { t: 'In der Anzahl der Elektronen', weil: 'Das unterscheidet ein Ion von einem neutralen Atom.' }]
+  - frage: Wie viele Neutronen hat ein Atom Uran-235? Uran hat die Ordnungszahl 92.
+    grad: 1
+    ergebnis: 143
+    einheit: Neutronen
+    toleranz: 0.001
+    weil: '$235 - 92 = 143$.'
+  - frage: Bor besteht zu 19,9 % aus Bor-10 (10,013 u) und zu 80,1 % aus Bor-11 (11,009 u). Wie groß ist die mittlere Atommasse?
+    grad: 2
+    ergebnis: 10.81
+    einheit: u
+    toleranz: 0.002
+    weil: '$0{,}199 \cdot 10{,}013 + 0{,}801 \cdot 11{,}009 = 10{,}81$.'
+  - frage: Ein Knochen enthält noch 12,5 % des ursprünglichen Kohlenstoff-14. Wie viele Halbwertszeiten sind vergangen?
+    grad: 2
+    ergebnis: 3
+    einheit: Halbwertszeiten
+    weil: '100 % werden zu 50 %, dann 25 %, dann 12,5 %. Das sind drei Halbwertszeiten, also gut 17 000 Jahre.'
+  - frage: Warum reagiert schweres Wasser D₂O in vielen Reaktionen etwas langsamer als normales Wasser?
+    grad: 3
+    antworten: [{ t: 'Deuterium ist schwerer, die Bindung schwingt langsamer und bricht schwerer auf', richtig: true, weil: 'Das ist der kinetische Isotopeneffekt. Beim Wasserstoff ist er besonders groß.' }, { t: 'Deuterium hat ein Proton mehr', weil: 'Es hat ein Neutron mehr, die Zahl der Protonen ist gleich.' }, { t: 'Deuterium ist radioaktiv', weil: 'Deuterium ist stabil. Radioaktiv ist Tritium mit zwei Neutronen.' }]
+quellen:
+  - { titel: 'NIST: Atomic Weights and Isotopic Compositions', url: 'https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses', hinweis: 'Isotopenmassen und Häufigkeiten, wie sie die Simulation nutzt.' }
+  - { titel: 'IUPAC-Kommission für Isotopenhäufigkeiten und Atommassen', url: 'https://www.ciaaw.org/', hinweis: 'Offizielle Atommassen, englisch.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 21: Nuclear Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/21-introduction', hinweis: 'Englisch, frei zugänglich.' }
+verbindungen: [{ zu: atombau, warum: 'Hier lernst du die Bausteine des Atoms kennen.' }, { zu: periodensystem, warum: 'Dort stehen die mittleren Atommassen.' }, { zu: stoffmenge, warum: 'Mit den Atommassen rechnest du in Mol um.' }]

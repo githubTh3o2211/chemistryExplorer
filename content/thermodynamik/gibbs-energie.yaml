@@ -1,0 +1,102 @@
+id: gibbs-energie
+titel: Freie Enthalpie nach Gibbs
+bereich: thermodynamik
+grad: 3
+teaser: Finde die Temperatur, ab der ein Vorgang von selbst abläuft.
+stichworte: [Gibbs-Energie, freie Enthalpie, Gibbs-Helmholtz, freiwillig, spontan, exergonisch, endergonisch, Umschlagtemperatur, Kalkbrennen, Triebkraft]
+fragen: ['Wann läuft eine Reaktion von selbst ab?', 'Warum schmilzt Eis erst über null Grad?', 'Was ist die Gibbs-Energie?', 'Warum braucht man für Zement so hohe Temperaturen?']
+personen: [{ name: 'Josiah Willard Gibbs', rolle: 'Verband in den 1870er Jahren Energie und Entropie zu einer einzigen Größe.' }]
+simulationen: [{ id: gibbs, titel: 'Freie Enthalpie und Temperatur' }]
+was: |
+  Eis schmilzt bei 5 °C von selbst, bei minus 5 °C nicht. Kalkstein zerfällt erst bei großer Hitze. Ob etwas von allein läuft, entscheidet die freie Enthalpie. Liegt der Punkt im grünen Bereich, läuft der Vorgang freiwillig ab. Verschieb die Temperatur und such den Umschlag.
+warum: |
+  Zwei Dinge treiben Vorgänge an: Stoffe geben gern Energie ab, und die [Entropie](thema:entropie) nimmt insgesamt zu. Manchmal ziehen beide in dieselbe Richtung, manchmal gegeneinander.
+  Bei tiefer Temperatur zählt vor allem die Energie. Je wärmer es wird, desto mehr Gewicht bekommt die Entropie. Die **freie Enthalpie** $\Delta G$ fasst beides zusammen. **Ist sie negativ, läuft der Vorgang freiwillig ab.** Bei null herrscht Gleichgewicht.
+vorstellung: |
+  Stell dir ein Tauziehen vor. Auf der einen Seite zieht die Energie, auf der anderen die Entropie. Die Temperatur bestimmt, wie viele Leute im Entropie-Team stehen. Beim Eis gewinnt unter 0 °C die Energie, darüber die Entropie.
+  Der Sieger sagt nur, wohin es geht. Wie schnell, steht auf einem anderen Blatt.
+alltag: |
+  - Schmelzen und Gefrieren kippen genau dort, wo $\Delta G$ das Vorzeichen wechselt.
+  - Für Zement wird Kalk bei etwa 900 °C gebrannt. Erst dann läuft der Zerfall gut ab.
+  - Die Fotosynthese läuft nie von selbst. Licht liefert die nötige Energie.
+  - Deine Muskeln arbeiten mit der freien Enthalpie aus dem Abbau von Zucker.
+wissenschaft: |
+  $\Delta G$ gibt bei konstantem Druck und konstanter Temperatur die Arbeit an, die ein Vorgang neben der Volumenarbeit höchstens leisten kann. In einer [galvanischen Zelle](thema:galvanische-zelle) ist das elektrische Arbeit: $\Delta G = -z F U$.
+  Es gibt vier Fälle. Exotherm mit wachsender Entropie läuft immer freiwillig. Endotherm mit sinkender Entropie nie. In den beiden gemischten Fällen gibt es eine **Umschlagtemperatur** $T = \Delta H / \Delta S$.
+  Das $\Delta G^\circ$ aus Tabellen gilt für Standardbedingungen, also 1 bar und 1 mol/L. Für andere Mischungen gilt $\Delta G = \Delta G^\circ + RT \ln Q$. Auch bei positivem $\Delta G^\circ$ reagiert ein kleiner Teil, bis das [Gleichgewicht](thema:gleichgewicht) erreicht ist. Dort ist $\Delta G = 0$, und es folgt $\Delta G^\circ = -RT \ln K$.
+formeln:
+  - id: gibbs-helmholtz
+    name: Gibbs-Helmholtz-Gleichung
+    latex: '\Delta G = \Delta H - T \cdot \Delta S'
+    aussage: Energie minus Temperatur mal Entropie. Das Vorzeichen entscheidet.
+    variablen:
+      - { s: '\Delta G', name: 'Freie Enthalpie', einheit: 'kJ/mol' }
+      - { s: '\Delta H', name: 'Enthalpieänderung', einheit: 'kJ/mol', key: dH, wert: 179.2 }
+      - { s: 'T', name: 'Absolute Temperatur', einheit: 'K', key: T, wert: 298 }
+      - { s: '\Delta S', name: 'Entropieänderung', einheit: 'J/(mol·K)', key: dS, wert: 160.2 }
+    rechner: { ausdruck: 'dH-T*dS/1000', s: '\Delta G', einheit: 'kJ/mol' }
+    gueltig: 'Bei konstantem Druck und konstanter Temperatur. In der Schule nimmt man $\Delta H$ und $\Delta S$ als unabhängig von der Temperatur an. Über große Bereiche ist das nur eine Näherung. Achtung: $\Delta S$ steht in Joule, $\Delta H$ in Kilojoule.'
+    beispiel: 'Kalk bei 298 K: $179{,}2 - 298 \cdot 0{,}1602 = +131{,}5$ kJ/mol. Er zerfällt nicht von selbst.'
+  - id: umschlagtemperatur
+    name: Umschlagtemperatur
+    latex: 'T_U = \frac{\Delta H}{\Delta S}'
+    aussage: Bei dieser Temperatur wechselt die freie Enthalpie ihr Vorzeichen.
+    variablen:
+      - { s: 'T_U', name: 'Umschlagtemperatur', einheit: 'K' }
+      - { s: '\Delta H', name: 'Enthalpieänderung', einheit: 'kJ/mol', key: dH, wert: 179.2 }
+      - { s: '\Delta S', name: 'Entropieänderung', einheit: 'J/(mol·K)', key: dS, wert: 160.2 }
+    rechner: { ausdruck: 'dH*1000/dS', s: 'T_U', einheit: 'K' }
+    gueltig: 'Nur wenn $\Delta H$ und $\Delta S$ dasselbe Vorzeichen haben. Sonst gibt es keinen Umschlag.'
+    beispiel: 'Kalk brennen: $179\,200 / 160{,}2 \approx 1119$ K, also etwa 846 °C.'
+  - id: gibbs-gleichgewicht
+    name: Freie Enthalpie und Gleichgewicht
+    latex: 'K = e^{-\Delta G^\circ / (R\,T)}'
+    aussage: Ein stark negatives $\Delta G^\circ$ heißt, dass im Gleichgewicht fast nur Produkte vorliegen.
+    variablen:
+      - { s: 'K', name: 'Gleichgewichtskonstante' }
+      - { s: '\Delta G^\circ', name: 'Freie Standardenthalpie', einheit: 'kJ/mol', key: G, wert: 4.8 }
+      - { s: 'R', name: 'Gaskonstante, 8,314', einheit: 'J/(mol·K)' }
+      - { s: 'T', name: 'Absolute Temperatur', einheit: 'K', key: T, wert: 298 }
+    rechner: { ausdruck: 'exp(-G*1000/(R*T))', s: 'K', einheit: 'ohne Einheit' }
+    gueltig: 'Exakt, wenn $K$ mit Aktivitäten definiert ist. Bei Gasen bezieht man die Drücke auf 1 bar.'
+    beispiel: 'Der Zerfall von $\mathrm{N_2O_4}$ hat bei 298 K $+4{,}8$ kJ/mol. Daraus folgt $K = 0{,}14$.'
+herleitung:
+  titel: Warum entscheidet das Vorzeichen von ΔG?
+  annahmen: ['Der Druck und die Temperatur bleiben gleich.', 'Die Umgebung ist so groß, dass sich ihre Temperatur nicht ändert.']
+  schritte:
+    - { text: 'Der zweite Hauptsatz verlangt, dass die Entropie von Stoffen und Umgebung zusammen wächst.', latex: '\Delta S + \Delta S_\mathrm{Umgebung} > 0' }
+    - { text: 'Die Umgebung bekommt genau die Wärme, die die Stoffe abgeben. Bei konstantem Druck ist das $-\Delta H$.', latex: '\Delta S_\mathrm{Umgebung} = -\frac{\Delta H}{T}' }
+    - { text: 'Setz das ein.', latex: '\Delta S - \frac{\Delta H}{T} > 0' }
+    - { text: 'Nimm mit $-T$ mal. Weil $-T$ negativ ist, dreht sich das Zeichen um.', latex: '\Delta H - T\,\Delta S < 0 \quad\Rightarrow\quad \Delta G < 0' }
+  ergebnis: Eine negative freie Enthalpie bedeutet nichts anderes, als dass die Entropie der ganzen Welt zunimmt. Praktisch ist, dass du dafür nur die Stoffe selbst betrachten musst.
+fehler:
+  - { falsch: 'Freiwillig heißt schnell.', richtig: '$\Delta G$ sagt nur, ob es geht. Diamant wandelt sich bei Raumbedingungen freiwillig in Graphit um, aber unmessbar langsam.' }
+  - { falsch: 'Nur exotherme Vorgänge laufen freiwillig ab.', richtig: 'Auch endotherme, wenn die Entropie genug zunimmt und es warm genug ist. Schmelzendes Eis ist ein Beispiel.' }
+  - { falsch: 'Man kann Joule und Kilojoule einfach zusammen einsetzen.', richtig: 'Teile $\Delta S$ vorher durch 1000. Sonst ist das Ergebnis völlig falsch.' }
+versuche:
+  - { titel: 'Kalk bei Zimmertemperatur', auftrag: 'Zerfällt Kalkstein von selbst? Erhöhe dann die Temperatur, bis sich etwas ändert.', werte: { prozess: kalk, T: 300 }, beobachtung: 'Nein, $\Delta G$ ist etwa $+131$ kJ/mol. Der Umschlag liegt bei rund 1120 K.' }
+  - { titel: 'Ammoniak wird zu heiß', auftrag: 'Hier fällt die Entropie. Was macht Wärme mit $\Delta G$?', werte: { prozess: ammoniak, T: 700 }, beobachtung: 'Sie macht es schlechter. Oberhalb von etwa 463 K ist $\Delta G^\circ$ positiv. Die Industrie heizt trotzdem, weil es sonst zu langsam ginge, und gleicht mit hohem Druck aus.' }
+  - { titel: 'Nie freiwillig', auftrag: 'Findest du für die Fotosynthese eine passende Temperatur?', werte: { prozess: fotosynthese, T: 300 }, beobachtung: 'Nein. Sie ist endotherm, und die Entropie sinkt. Die Gerade bleibt überall im roten Bereich.' }
+  - { titel: 'Eis', auftrag: 'Such den Umschlag beim Schmelzen von Eis. Kennst du die Temperatur?', werte: { prozess: eis, T: 270 }, beobachtung: 'Er liegt bei 273 K, also bei 0 °C. Genau dort sind Eis und Wasser im Gleichgewicht.' }
+quiz:
+  - frage: 'Was bedeutet ein negatives $\Delta G$?'
+    grad: 1
+    antworten: [{ t: 'Der Vorgang kann von selbst ablaufen', richtig: true, weil: 'Die Entropie von Stoffen und Umgebung nimmt zusammen zu.' }, { t: 'Der Vorgang ist sehr schnell', weil: 'Über das Tempo entscheidet die Aktivierungsenergie.' }, { t: 'Es wird Wärme aufgenommen', weil: 'Darüber gibt $\Delta H$ Auskunft.' }]
+  - frage: 'Berechne $\Delta G$ für $\Delta H = 50$ kJ/mol, $\Delta S = 100$ J/(mol·K) und $T = 400$ K.'
+    grad: 2
+    ergebnis: 10
+    einheit: kJ/mol
+    weil: '$50 - 400 \cdot 0{,}1 = 10$. Der Vorgang läuft noch nicht freiwillig ab.'
+  - frage: 'Ab welcher Temperatur läuft derselbe Vorgang ($50$ kJ/mol, $100$ J/(mol·K)) freiwillig ab?'
+    grad: 2
+    ergebnis: 500
+    einheit: K
+    weil: '$50\,000 / 100 = 500$ K.'
+  - frage: 'Eine Reaktion ist exotherm, und die Entropie der Stoffe sinkt. Wann läuft sie freiwillig?'
+    grad: 3
+    antworten: [{ t: 'Nur bei niedriger Temperatur', richtig: true, weil: 'Dann ist $T \cdot \Delta S$ klein und $\Delta H$ überwiegt.' }, { t: 'Nur bei hoher Temperatur', weil: 'Dann überwiegt der ungünstige Entropieterm.' }, { t: 'Immer', weil: 'Das gilt nur, wenn zugleich die Entropie zunimmt.' }, { t: 'Nie', weil: 'Das gilt für endotherme Vorgänge mit sinkender Entropie.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 16: Thermodynamics', url: 'https://openstax.org/books/chemistry-2e/pages/16-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: Gibbs energy', url: 'https://goldbook.iupac.org/terms/view/G02629' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Daten für Enthalpie und Entropie.' }
+verbindungen: [{ zu: entropie, warum: 'Der Teil, der mit der Temperatur wächst.' }, { zu: energie-waerme, warum: 'Der Energieteil der Gleichung.' }, { zu: gleichgewicht, warum: 'Bei ΔG gleich null steht die Bilanz still.' }, { zu: galvanische-zelle, warum: 'Freie Enthalpie als elektrische Spannung.' }]

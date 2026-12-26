@@ -1,0 +1,84 @@
+id: energie-waerme
+titel: Energie, Wärme und Enthalpie
+bereich: thermodynamik
+grad: 1
+teaser: Miss im Kalorimeter, ob eine Reaktion heizt oder kühlt, und berechne, wie viel.
+stichworte: [Energie, Wärme, Temperatur, exotherm, endotherm, Enthalpie, Reaktionsenthalpie, Kalorimeter, Wärmekapazität, Kältekissen, Handwärmer, Hess]
+fragen: ['Was ist der Unterschied zwischen Wärme und Temperatur?', 'Warum wird ein Kältekissen kalt?', 'Was bedeutet exotherm?', 'Wie misst man die Energie einer Reaktion?', 'Was ist Enthalpie?']
+personen: [{ name: 'Germain Henri Hess', rolle: 'Fand 1840, dass die Reaktionswärme nur von Anfang und Ende abhängt und nicht vom Weg.' }]
+simulationen: [{ id: kalorimeter, titel: 'Kalorimeter' }, { id: energiediagramm, titel: 'Energiediagramm' }]
+was: |
+  Manche Vorgänge machen ihre Umgebung warm, andere kühlen sie ab. Mit einem isolierten Gefäß und einem Thermometer kannst du messen, wie viel Energie dabei umgesetzt wird. Wähl einen Vorgang aus und sieh zu, wohin die Temperatur wandert.
+warum: |
+  In den Bindungen zwischen Teilchen steckt Energie. Werden Bindungen gebrochen und neu geknüpft, bleibt meist etwas übrig oder es fehlt etwas.
+  - **Exotherm:** Energie wird frei, die Umgebung wird wärmer. $\Delta H$ ist negativ.
+  - **Endotherm:** Energie wird aufgenommen, die Umgebung wird kälter. $\Delta H$ ist positiv.
+  Energie geht dabei nie verloren. Sie wechselt nur zwischen den Stoffen und ihrer Umgebung.
+vorstellung: |
+  Wärme und Temperatur sind nicht dasselbe. Eine Wunderkerze ist über 1000 °C heiß, aber ein Funke verbrennt dich kaum. Eine volle Badewanne mit 40 °C enthält viel mehr Energie. **Temperatur** sagt, wie heftig sich die Teilchen im Mittel bewegen. **Wärme** ist die Energie, die von heiß nach kalt fließt.
+  Stell dir $\Delta H$ aus Sicht der Stoffe vor: Ein Minus auf ihrem Konto heißt, dass die Umgebung etwas bekommt.
+alltag: |
+  - Handwärmer enthalten Eisenpulver, das langsam oxidiert und Wärme abgibt.
+  - In Sofort-Kältekissen löst sich ein Salz in Wasser. Das ist endotherm und kühlt.
+  - Schweiß kühlt, weil Verdunsten Energie braucht. Sie kommt von deiner Haut.
+  - Die Kilojoule auf Lebensmitteln geben an, wie viel Energie dein Körper daraus gewinnt.
+wissenschaft: |
+  Die **innere Energie** $U$ umfasst alles, was in den Teilchen steckt. Der erste Hauptsatz sagt: Sie ändert sich nur durch Wärme und Arbeit, $\Delta U = q + w$.
+  Chemische Versuche laufen meist bei konstantem Luftdruck. Entsteht Gas, muss es die Luft wegschieben und leistet dabei Arbeit. Die **Enthalpie** $H = U + pV$ rechnet das mit ein. Deshalb ist $\Delta H$ genau die Wärme, die bei konstantem Druck ausgetauscht wird, solange nur Volumenarbeit im Spiel ist.
+  $\Delta H$ hängt nur von Anfang und Ende ab (**Satz von Hess**). Darum kann man Werte aus Standardbildungsenthalpien berechnen, auch für Reaktionen, die sich schlecht messen lassen. Über das Tempo sagt $\Delta H$ nichts, dafür ist die [Aktivierungsenergie](thema:aktivierungsenergie) zuständig.
+formeln:
+  - id: waermemenge
+    name: Wärmemenge
+    latex: 'q = c \cdot m \cdot \Delta T'
+    aussage: Mehr Masse und ein größerer Temperatursprung bedeuten mehr Wärme.
+    variablen:
+      - { s: 'q', name: 'Aufgenommene Wärme', einheit: 'J' }
+      - { s: 'c', name: 'Spezifische Wärmekapazität, Wasser 4,18', einheit: 'J/(g·K)', key: c, wert: 4.18 }
+      - { s: 'm', name: 'Masse', einheit: 'g', key: m, wert: 200 }
+      - { s: '\Delta T', name: 'Temperaturänderung', einheit: 'K', key: dT, wert: 6.67 }
+    rechner: { ausdruck: 'c*m*dT', s: 'q', einheit: 'J' }
+    gueltig: 'Solange nichts schmilzt oder siedet und $c$ sich im Temperaturbereich kaum ändert. Verdünnte Lösungen rechnet man wie Wasser.'
+    beispiel: '200 g Lösung werden 6,67 K wärmer: $4{,}18 \cdot 200 \cdot 6{,}67 \approx 5\,580$ J.'
+  - id: reaktionsenthalpie-kalorimeter
+    name: Reaktionsenthalpie aus der Messung
+    latex: '\Delta H = -\frac{q}{n}'
+    aussage: Was die Lösung an Wärme gewinnt, haben die Stoffe verloren. Daher das Minus.
+    variablen:
+      - { s: '\Delta H', name: 'Molare Reaktionsenthalpie', einheit: 'kJ/mol' }
+      - { s: 'q', name: 'Von der Lösung aufgenommene Wärme', einheit: 'kJ', key: q, wert: 5.58 }
+      - { s: 'n', name: 'Umgesetzte Stoffmenge', einheit: 'mol', key: n, wert: 0.1 }
+    rechner: { ausdruck: '-q/n', s: '\Delta H', einheit: 'kJ/mol' }
+    gueltig: 'Bei konstantem Druck und ohne Wärmeverlust. Echte Kalorimeter nehmen selbst Wärme auf, das muss man vorher durch Eichung bestimmen.'
+    beispiel: '0,1 mol Säure und Base geben 5,58 kJ ab: $\Delta H = -55{,}8$ kJ/mol.'
+fehler:
+  - { falsch: 'Kälte strömt aus dem Kältekissen in die Hand.', richtig: 'Es fließt immer nur Wärme, und zwar von der warmen Hand in das kalte Kissen.' }
+  - { falsch: 'Ein positives ΔH heißt, dass es wärmer wird.', richtig: 'Umgekehrt: Bei positivem $\Delta H$ nehmen die Stoffe Energie auf, die Umgebung kühlt ab.' }
+  - { falsch: 'Endotherme Vorgänge laufen nie von selbst.', richtig: 'Doch. Eis schmilzt im Zimmer von selbst und nimmt dabei Wärme auf. Der Grund steckt in der [Entropie](thema:entropie).' }
+gefahr: Manche Salze werden beim Lösen sehr heiß, zum Beispiel Calciumchlorid. Reaktionen mit großer Wärme können Flüssigkeit verspritzen lassen.
+versuche:
+  - { titel: 'Neutralisation messen', auftrag: 'Um wie viel Grad steigt die Temperatur?', werte: { vorgang: neutral, n: 0.1, m: 200, iso: true }, beobachtung: 'Um rund 6,7 °C. Ohne Wärmeverlust bleibt sie danach oben stehen.' }
+  - { titel: 'Doppelte Menge Lösung', auftrag: 'Gleiche Stoffmenge, aber 400 g Lösung. Was erwartest du?', werte: { vorgang: neutral, n: 0.1, m: 400, iso: true }, beobachtung: 'Nur noch gut 3,3 °C. Die Wärme ist dieselbe, sie verteilt sich auf doppelt so viel Masse.' }
+  - { titel: 'Kältekissen', auftrag: 'Was macht das Thermometer, wenn sich Ammoniumchlorid löst?', werte: { vorgang: nh4cl, n: 0.2, m: 100, iso: true }, beobachtung: 'Es fällt um etwa 7 °C. Die Energie zum Auflösen des Gitters kommt aus dem Wasser.' }
+  - { titel: 'Ohne Dämmung', auftrag: 'Warum ist die Messung ohne Dämmung ungenau?', werte: { vorgang: cacl2, n: 0.1, m: 200, iso: false }, beobachtung: 'Die Lösung kühlt sofort wieder ab. Der höchste Messwert liegt unter dem berechneten, man würde $\Delta H$ zu klein bestimmen.' }
+quiz:
+  - frage: 'Eine Lösung wird beim Auflösen eines Salzes kälter. Der Vorgang ist …'
+    grad: 1
+    antworten: [{ t: 'endotherm', richtig: true, weil: 'Er nimmt Wärme aus der Umgebung auf.' }, { t: 'exotherm', weil: 'Dann würde die Lösung wärmer.' }, { t: 'ohne Energieumsatz', weil: 'Die Temperaturänderung zeigt, dass Energie fließt.' }]
+  - frage: 'Wie viel Wärme braucht man, um 500 g Wasser um 10 °C zu erwärmen? Rechne mit 4,18 J/(g·K).'
+    grad: 1
+    ergebnis: 20900
+    einheit: J
+    weil: '$4{,}18 \cdot 500 \cdot 10 = 20\,900$ J, also 20,9 kJ.'
+  - frage: '0,05 mol eines Stoffs reagieren und geben 2 kJ ab. Wie groß ist $\Delta H$?'
+    grad: 2
+    ergebnis: -40
+    einheit: kJ/mol
+    weil: '$-2 / 0{,}05 = -40$. Das Minus steht für exotherm.'
+  - frage: 'Warum benutzt man in der Chemie meist die Enthalpie statt der inneren Energie?'
+    grad: 3
+    antworten: [{ t: 'Weil ihre Änderung gleich der Wärme bei konstantem Druck ist', richtig: true, weil: 'Offene Gefäße stehen unter konstantem Luftdruck. Die Arbeit gegen die Luft ist schon eingerechnet.' }, { t: 'Weil sie das Tempo angibt', weil: 'Das Tempo hängt von der Aktivierungsenergie ab.' }, { t: 'Weil sie immer größer als null ist', weil: '$\Delta H$ kann positiv und negativ sein.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 5: Thermochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/5-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: enthalpy', url: 'https://goldbook.iupac.org/terms/view/E02141' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Gemessene Enthalpien vieler Stoffe.' }
+verbindungen: [{ zu: reaktionsablauf, warum: 'Woher die Energie kommt: Bindungen brechen und knüpfen.' }, { zu: entropie, warum: 'Der zweite Antrieb neben der Energie.' }, { zu: aktivierungsenergie, warum: 'Die Hürde vor dem Ziel.' }, { zu: neutralisation, warum: 'Eine Reaktion, deren Wärme sich gut messen lässt.' }]

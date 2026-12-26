@@ -1,0 +1,80 @@
+id: zwischenmolekulare-kraefte
+titel: Kräfte zwischen Molekülen
+bereich: molekuele
+grad: 2
+teaser: Ohne Wasserstoffbrücken würde Wasser schon bei etwa minus 80 Grad sieden.
+stichworte: [Wasserstoffbrücke, Van-der-Waals-Kräfte, London-Kräfte, Dipol, Siedepunkt, Wasser, Eis, Anomalie des Wassers, Oberflächenspannung, Zwischenmolekulare Kräfte, Gecko]
+fragen: ['Warum schwimmt Eis auf Wasser?', 'Was ist eine Wasserstoffbrücke?', 'Warum ist Wasser flüssig?', 'Wie hält sich ein Gecko an der Decke?']
+personen: [{ name: 'Johannes Diderik van der Waals', rolle: 'Berücksichtigte 1873 als Erster die Anziehung zwischen Gasteilchen.' }, { name: 'Fritz London', rolle: 'Erklärte 1930 die Anziehung zwischen unpolaren Teilchen.' }]
+simulationen: [{ id: siedepunkte, titel: 'Siedepunkte vergleichen' }, { id: molekuel, titel: 'Moleküle in 3D' }]
+was: |
+  Moleküle ziehen sich auch untereinander an, viel schwächer als die Atome im Inneren. Von dieser Anziehung hängt ab, ob ein Stoff gasförmig, flüssig oder fest ist. Wasser fällt aus der Reihe. Vergleiche seinen Siedepunkt mit dem seiner Verwandten.
+warum: |
+  Es gibt drei wichtige Arten von Anziehung.
+  - **Van-der-Waals-Kräfte im engeren Sinn** (London-Kräfte) wirken zwischen allen Teilchen. Die Elektronen schwanken, dadurch entstehen für einen Moment kleine Ladungen, die sich anziehen. Große Moleküle haben mehr davon.
+  - **Dipolkräfte** wirken zwischen [polaren](thema:polare-bindung) Molekülen. Plus zieht Minus an.
+  - **Wasserstoffbrücken** sind besonders stark. Sie entstehen, wenn Wasserstoff an Sauerstoff, Stickstoff oder Fluor gebunden ist und auf ein freies Elektronenpaar eines Nachbarn trifft.
+  Beim Sieden müssen sich die Moleküle voneinander lösen. Je stärker sie sich anziehen, desto heißer muss es werden.
+vorstellung: |
+  Denk an eine Menschenmenge. London-Kräfte sind wie Leute, die sich im Gedränge ab und zu berühren. Dipolkräfte sind wie Händeschütteln. Bei Wasserstoffbrücken halten sich alle fest an den Händen, lassen aber immer wieder kurz los und greifen neu zu. Diese Menge kommt nur schwer auseinander.
+alltag: |
+  - In Eis halten Wasserstoffbrücken die Moleküle auf Abstand, dabei bleiben Hohlräume frei. Eis ist deshalb leichter als Wasser und schwimmt. So überleben Fische im Winter unter der Eisdecke.
+  - Geckos laufen an Glas entlang, weil Millionen feiner Härchen der Scheibe so nahe kommen, dass Van-der-Waals-Kräfte sie halten.
+  - Die beiden Stränge deiner DNA halten durch Wasserstoffbrücken zusammen. Sie lassen sich öffnen wie ein Reißverschluss.
+  - Schwitzen kühlt, weil das Verdampfen von Wasser viel Energie braucht.
+wissenschaft: |
+  Eine Wasserstoffbrücke im Wasser hat etwa 20 kJ/mol. Die O–H-Bindung im Molekül hat rund 460 kJ/mol. Beim Sieden bleiben die Moleküle also ganz, nur die Brücken gehen auf. Die Bindung ist gerichtet: O–H und das freie Elektronenpaar liegen am liebsten auf einer Linie. In flüssigem Wasser hält eine einzelne Brücke nur etwa eine Billionstel Sekunde.
+  London-Kräfte steigen mit der **Polarisierbarkeit**, also damit, wie leicht sich die Elektronenhülle verschieben lässt. Darum ist Iod fest, Brom flüssig und Chlor ein Gas. Auch die Form zählt: Lange Moleküle berühren sich an mehr Stellen als kugelige.
+  In Gruppe 14 steigt der Siedepunkt von Methan bis Stannan gleichmäßig mit der Größe. In den Gruppen 15 bis 17 liegt die erste Verbindung viel zu hoch. Dieser Ausreißer war ein wichtiger Hinweis auf die Wasserstoffbrücke.
+formeln:
+  - id: london-abstand
+    name: London-Kraft und Abstand
+    latex: 'E = -\frac{C}{r^6}'
+    aussage: Die Anziehung lässt mit dem Abstand extrem schnell nach.
+    variablen: [{ s: 'E', name: 'Verbleibende Anziehungsenergie', einheit: '%' }, { s: 'C', name: 'Konstante der beiden Teilchen' }, { s: 'r', name: 'Abstand als Vielfaches des Ausgangsabstands', key: r, wert: 2 }]
+    rechner: { ausdruck: '100/r^6', s: 'E/E_0', einheit: '% des Ausgangswerts' }
+    gueltig: 'Für zwei kleine Teilchen, die sich nicht berühren. Bei sehr kleinem Abstand überwiegt die Abstoßung der Hüllen. Der Rechner zeigt das Verhältnis zum Ausgangsabstand.'
+    beispiel: 'Beim doppelten Abstand bleiben nur $1/2^6 = 1/64$, also 1,6 %.'
+  - id: trouton-regel
+    name: Troutonsche Regel
+    latex: '\Delta H_V \approx 88\ \mathrm{\tfrac{J}{mol\,K}} \cdot T_S'
+    aussage: Je höher der Siedepunkt, desto mehr Energie braucht das Verdampfen.
+    variablen: [{ s: '\Delta H_V', name: 'Verdampfungsenthalpie', einheit: 'kJ/mol' }, { s: 'T_S', name: 'Siedetemperatur', einheit: 'K', key: T, wert: 212.9 }]
+    rechner: { ausdruck: '0.088*T', s: '\Delta H_V', einheit: 'kJ/mol' }
+    gueltig: 'Eine Faustregel für Flüssigkeiten ohne Wasserstoffbrücken. Für Wasser liefert sie nur 33 statt 40,7 kJ/mol. Der Unterschied zeigt, wie viel Ordnung die Brücken schaffen.'
+    beispiel: 'Schwefelwasserstoff siedet bei 212,9 K. Die Regel ergibt 18,7 kJ/mol, das trifft den Messwert gut.'
+fehler:
+  - { falsch: 'Beim Sieden zerfällt Wasser in Wasserstoff und Sauerstoff.', richtig: 'Die Moleküle bleiben heil. Dampf ist immer noch H₂O. Zerlegt wird Wasser erst bei der [Elektrolyse](thema:elektrolyse).' }
+  - { falsch: 'Die Wasserstoffbrücke ist die Bindung zwischen O und H im Wassermolekül.', richtig: 'Das ist eine Atombindung. Die Brücke liegt zwischen zwei Molekülen und ist mehr als zwanzigmal schwächer.' }
+  - { falsch: 'Unpolare Moleküle ziehen sich überhaupt nicht an.', richtig: 'Doch, durch London-Kräfte. Sonst ließen sich Methan oder Helium nie verflüssigen.' }
+versuche:
+  - { titel: 'Der Ausreißer', auftrag: 'Sieh dir die Reihe von H₂O bis H₂Te an. Wo müsste Wasser ohne Brücken sieden?', werte: { gruppe: g16, T: 25, ohne: true }, beobachtung: 'Bei ungefähr minus 80 °C. In Wirklichkeit sind es 100 °C. Ohne Wasserstoffbrücken gäbe es keine Meere.' }
+  - { titel: 'Alles nach Plan', auftrag: 'Vergleiche mit Gruppe 14. Gibt es dort auch einen Ausreißer?', werte: { gruppe: g14, T: -100 }, beobachtung: 'Nein. Methan hat den niedrigsten Siedepunkt, danach geht es mit der Größe gleichmäßig nach oben. Kohlenstoff bildet hier keine Wasserstoffbrücken.' }
+  - { titel: 'Wasser kochen', auftrag: 'Stell die Temperatur für Wasser auf 105 °C. Was machen die Teilchen?', werte: { gruppe: g16, T: 105 }, beobachtung: 'Sie lösen sich voneinander und fliegen frei umher. Die gestrichelten Anziehungen sind weg, die Moleküle selbst bleiben ganz.' }
+  - { titel: 'Woher die Brücken kommen', sim: molekuel, auftrag: 'Schalte bei Wasser die Polarität ein. Welche Stellen zweier Moleküle ziehen sich an?', werte: { molekuel: h2o, polar: true }, beobachtung: 'Der negative Sauerstoff des einen und ein positiver Wasserstoff des anderen Moleküls.' }
+quiz:
+  - frage: Warum schwimmt Eis auf Wasser?
+    grad: 1
+    antworten: [{ t: 'Im Eis halten Wasserstoffbrücken die Moleküle in einem lockeren Gitter mit Hohlräumen', richtig: true, weil: 'Dadurch ist die Dichte kleiner als in flüssigem Wasser.' }, { t: 'Eis enthält Luftblasen', weil: 'Auch völlig klares Eis ohne Blasen schwimmt.' }, { t: 'Moleküle werden beim Gefrieren leichter', weil: 'Ihre Masse bleibt gleich, nur ihr Abstand ändert sich.' }]
+  - frage: Zwischen welchen Molekülen gibt es Wasserstoffbrücken?
+    grad: 2
+    antworten: [{ t: 'NH₃', richtig: true, weil: 'Wasserstoff ist an Stickstoff gebunden, und es gibt ein freies Paar.' }, { t: 'CH₄', weil: 'Die Bindung von C und H ist kaum polar, und es gibt kein freies Paar.' }, { t: 'H₂', weil: 'Das Molekül ist unpolar.' }]
+  - frage: Auf den wievielten Teil sinkt die London-Energie, wenn sich der Abstand verdreifacht? Gib den Nenner an.
+    grad: 2
+    ergebnis: 729
+    einheit: '(Nenner des Bruchs)'
+    toleranz: 0.001
+    weil: '$3^6 = 729$, es bleibt also 1/729.'
+  - frage: Warum ist Iod bei Raumtemperatur fest, Chlor aber gasförmig?
+    grad: 2
+    antworten: [{ t: 'Iodmoleküle haben mehr Elektronen, die sich leicht verschieben lassen', richtig: true, weil: 'Dadurch sind die London-Kräfte stärker.' }, { t: 'Die Atombindung in I₂ ist stärker', weil: 'Sie ist sogar schwächer als in Cl₂. Für den Aggregatzustand zählen die Kräfte zwischen den Molekülen.' }, { t: 'Iod bildet Wasserstoffbrücken', weil: 'In I₂ gibt es keinen Wasserstoff.' }]
+  - frage: Schätze mit der Troutonschen Regel die Verdampfungsenthalpie einer Flüssigkeit, die bei 350 K siedet.
+    grad: 3
+    ergebnis: 30.8
+    einheit: kJ/mol
+    weil: '$88 \cdot 350 = 30\,800\ \mathrm{J/mol} = 30{,}8\ \mathrm{kJ/mol}$. Bildet die Flüssigkeit Wasserstoffbrücken, ist es mehr.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 10: Liquids and Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition von hydrogen bond, englisch.' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Siedepunkte und Verdampfungsenthalpien.' }
+verbindungen: [{ zu: polare-bindung, warum: 'Teilladungen sind die Ursache der stärkeren Kräfte.' }, { zu: atombindung, warum: 'Die viel stärkere Bindung im Molekül.' }, { zu: funktionelle-gruppen, warum: 'Alkohole bilden auch Wasserstoffbrücken.' }, { zu: entropie, warum: 'Was beim Verdampfen mit der Ordnung passiert.' }]

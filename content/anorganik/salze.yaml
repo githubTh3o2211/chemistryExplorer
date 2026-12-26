@@ -1,0 +1,83 @@
+id: salze
+titel: Salze und Löslichkeit
+bereich: anorganik
+grad: 1
+teaser: Schütte Salz ins Wasser, bis nichts mehr geht, und heize dann ein.
+stichworte: [Salz, Kochsalz, Natriumchlorid, Löslichkeit, gesättigt, Hydrathülle, Ion, Ionengitter, Niederschlag, Fällung, Löslichkeitsprodukt, Kristall, Kalk]
+fragen: ['Warum löst sich Salz in Wasser?', 'Warum löst sich in heißem Wasser mehr?', 'Was ist eine gesättigte Lösung?', 'Wie bilden sich Kristalle?']
+simulationen: [{ id: loeslichkeit, titel: 'Salz lösen' }, { id: kristallgitter, titel: 'Ionengitter' }]
+was: |
+  Salze bestehen aus geladenen Teilchen, den Ionen. Im Wasser zerfällt der Kristall, und die Ionen schwimmen einzeln davon. Aber nicht unbegrenzt: Irgendwann bleibt ein Bodensatz liegen. Finde heraus, wann das passiert und was Wärme daran ändert.
+warum: |
+  Im Kristall ziehen sich positive und negative Ionen stark an. Wasser kann sie trotzdem trennen, weil seine Moleküle polar sind. Sie drehen ihre negative Seite zu den positiven Ionen und ihre positive Seite zu den negativen. So bekommt jedes Ion eine **Hydrathülle** aus Wassermolekülen.
+  Das Lösen hat eine Grenze. Sind viele Ionen im Wasser, treffen sie sich oft und lagern sich wieder an den Kristall an. Lösen und Anlagern werden gleich schnell. Dann ist die Lösung **gesättigt**.
+vorstellung: |
+  Stell dir einen vollen Parkplatz vor. Autos fahren hinaus und andere hinein. Ist die Straße leer, fahren mehr hinaus als hinein. Ist auch die Straße voll, halten sich beide die Waage. Es bewegt sich weiter etwas, nur die Zahlen bleiben gleich.
+  Ionen sind keine Autos, sie haben kein Ziel. Alles geschieht durch zufällige Stöße.
+alltag: |
+  - Kochsalz ist nur eines von vielen Salzen. Auch Kalk, Gips, Backpulver und Dünger enthalten Salze.
+  - Streusalz senkt den Gefrierpunkt von Wasser, deshalb schmilzt Eis auf der Straße.
+  - Im Wasserkocher setzt sich Kalk ab, weil sich Calciumcarbonat aus hartem Wasser beim Erhitzen abscheidet.
+  - Elektrolytgetränke liefern gelöste Ionen, die dein Körper beim Schwitzen verliert.
+wissenschaft: |
+  Beim Lösen konkurrieren zwei Energien: die **Gitterenergie**, die zum Trennen der Ionen nötig ist, und die **Hydratationsenthalpie**, die beim Anlagern von Wasser frei wird. Ihre Differenz bestimmt, ob sich die Lösung erwärmt oder abkühlt. Dazu kommt die [Entropie](thema:entropie), weil sich die Ordnung der Ionen und des Wassers ändert. Deshalb lösen sich auch Salze von selbst, die dabei Wärme aufnehmen.
+  Kaliumnitrat nimmt beim Lösen viel Wärme auf. Seine Löslichkeit steigt stark mit der Temperatur, passend zum Prinzip von Le Chatelier. Bei Kochsalz ist der Effekt winzig. Bei einigen Salzen sinkt die Löslichkeit sogar.
+  Schwerlösliche Salze beschreibt man mit dem **Löslichkeitsprodukt** $K_L$. Übersteigt das Produkt der Ionenkonzentrationen diesen Wert, fällt ein **Niederschlag** aus. So weist man Chlorid mit Silberionen nach: Es entsteht weißes Silberchlorid.
+formeln:
+  - id: loeslichkeitsprodukt
+    name: Löslichkeitsprodukt
+    latex: 'K_L = c(\mathrm{Ag^+}) \cdot c(\mathrm{Cl^-})'
+    aussage: 'In einer gesättigten Lösung hat das Produkt der Ionenkonzentrationen bei fester Temperatur immer denselben Wert.'
+    variablen: [{ s: 'K_L', name: 'Löslichkeitsprodukt von Silberchlorid', einheit: '$\mathrm{mol^2/L^2}$' }, { s: 'c(\mathrm{Ag^+})', name: 'Konzentration der Silberionen', einheit: 'mol/L', key: cAg, wert: 1.33e-5 }, { s: 'c(\mathrm{Cl^-})', name: 'Konzentration der Chloridionen', einheit: 'mol/L', key: cCl, wert: 1.33e-5 }]
+    rechner: { ausdruck: 'cAg*cCl', s: 'K_L', einheit: '$\mathrm{mol^2/L^2}$' }
+    gueltig: 'Für schwerlösliche Salze in stark verdünnter Lösung. Genau genommen gehören Aktivitäten statt Konzentrationen hinein, und $K_L$ hat dann keine Einheit. Bei anderen Salzformeln kommen Hochzahlen dazu, etwa $c(\mathrm{Ca^{2+}}) \cdot c(\mathrm{F^-})^2$.'
+    beispiel: 'Bei 25 °C ist $K_L(\mathrm{AgCl}) \approx 1{,}8 \cdot 10^{-10}\ \mathrm{mol^2/L^2}$.'
+  - id: loeslichkeit-aus-kl
+    name: Löslichkeit eines Salzes AB
+    latex: 'L = \sqrt{K_L}'
+    aussage: 'Aus dem Löslichkeitsprodukt folgt, wie viel Salz sich in reinem Wasser löst.'
+    variablen: [{ s: 'L', name: 'Löslichkeit', einheit: 'mol/L' }, { s: 'K_L', name: 'Löslichkeitsprodukt', einheit: '$\mathrm{mol^2/L^2}$', key: KL, wert: 1.77e-10 }]
+    rechner: { ausdruck: 'sqrt(KL)', s: 'L', einheit: 'mol/L' }
+    gueltig: 'Nur für Salze mit gleich vielen positiven und negativen Ionen, in reinem Wasser und ohne Nebenreaktionen.'
+    beispiel: 'Von Silberchlorid lösen sich $1{,}3 \cdot 10^{-5}\ \mathrm{mol/L}$, das sind nur etwa 2 mg pro Liter.'
+herleitung:
+  titel: Vom Löslichkeitsprodukt zur Löslichkeit
+  annahmen: ['Das Salz besteht aus gleich vielen positiven und negativen Ionen.', 'Im Wasser sind vorher keine dieser Ionen.', 'Alles Gelöste zerfällt ganz in Ionen.']
+  schritte:
+    - { text: 'Silberchlorid löst sich in Ionen auf.', latex: '\mathrm{AgCl\,(s) \rightleftharpoons Ag^+ + Cl^-}' }
+    - { text: 'Löst sich die Stoffmenge $L$ in einem Liter, entstehen von beiden Ionen gleich viele.', latex: 'c(\mathrm{Ag^+}) = c(\mathrm{Cl^-}) = L' }
+    - { text: 'In das Löslichkeitsprodukt einsetzen.', latex: 'K_L = L \cdot L = L^2' }
+    - { text: 'Die Wurzel ziehen.', latex: 'L = \sqrt{K_L}' }
+  ergebnis: 'Sind schon Chloridionen im Wasser, löst sich noch weniger. In einer Lösung mit 0,1 mol/L Chlorid sind es nur etwa $1{,}8 \cdot 10^{-9}\ \mathrm{mol/L}$. Das heißt gleichioniger Zusatz.'
+fehler:
+  - { falsch: 'Im Kochsalz gibt es NaCl-Moleküle.', richtig: 'Der Kristall ist ein Gitter aus Ionen ohne einzelne Moleküle. Die Formel nennt nur das Verhältnis.' }
+  - { falsch: 'In einer gesättigten Lösung löst sich nichts mehr.', richtig: 'Es lösen sich ständig Ionen, aber gleich viele lagern sich wieder an. Die Menge bleibt nur im Ganzen gleich.' }
+  - { falsch: 'Alle Salze lösen sich in heißem Wasser viel besser.', richtig: 'Bei Kochsalz ändert Wärme fast nichts. Manche Salze lösen sich heiß sogar schlechter.' }
+gefahr: 'Salz ist nicht gleich Speisesalz. Manche Salze sind giftig, zum Beispiel lösliche Barium- und Bleisalze. Laborsalze darf man nie probieren.'
+versuche:
+  - { titel: 'Zu viel Kochsalz', auftrag: 'Gib 60 g Kochsalz auf 100 g Wasser bei 20 °C. Wie viel bleibt liegen?', werte: { salz: 'nacl', m: 60, T: 20 }, beobachtung: 'Es lösen sich 35,9 g, rund 24 g bleiben als Bodensatz.' }
+  - { titel: 'Hilft Erhitzen?', auftrag: 'Erhitze die Kochsalzlösung auf 100 °C.', werte: { salz: 'nacl', m: 60, T: 100 }, beobachtung: 'Es lösen sich nur 39 g statt 35,9 g. Die Kurve ist fast waagerecht.' }
+  - { titel: 'Kristalle züchten', auftrag: 'Löse 100 g Kaliumnitrat bei 60 °C und kühle dann langsam auf 20 °C ab.', werte: { salz: 'kno3', m: 100, T: 60 }, beobachtung: 'Bei 60 °C löst sich alles. Bei 20 °C passen nur 31,6 g ins Wasser. Gut 68 g kristallisieren wieder aus. So reinigt man Salze.' }
+  - { titel: 'Der Kristall von innen', sim: kristallgitter, auftrag: 'Wie viele Nachbarn hat ein Ion im Kochsalz?', werte: { stoff: 'nacl', nachbarn: true }, beobachtung: 'Sechs: oben, unten, links, rechts, vorn und hinten. Alle tragen die entgegengesetzte Ladung.' }
+quiz:
+  - frage: Woraus besteht ein Salzkristall?
+    grad: 1
+    antworten: [{ t: 'Aus positiven und negativen Ionen', richtig: true, weil: 'Ihre Anziehung hält das Gitter zusammen.' }, { t: 'Aus Molekülen', weil: 'Es gibt keine abgegrenzten Paare. Jedes Ion hat mehrere gleich weit entfernte Nachbarn.' }, { t: 'Aus Metallatomen und freien Elektronen', weil: 'So sind Metalle gebaut.' }]
+  - frage: Bei 60 °C lösen sich 110 g Kaliumnitrat in 100 g Wasser, bei 20 °C nur 31,6 g. Wie viel kristallisiert beim Abkühlen einer gesättigten Lösung aus?
+    grad: 2
+    ergebnis: 78.4
+    einheit: g
+    weil: '$110 - 31{,}6 = 78{,}4$. Dabei bleibt die Wassermenge gleich.'
+  - frage: Was ist eine Hydrathülle?
+    grad: 1
+    antworten: [{ t: 'Wassermoleküle, die sich um ein Ion anordnen', richtig: true, weil: 'Sie zeigen mit der passend geladenen Seite zum Ion.' }, { t: 'Eine Wasserschicht außen auf dem Kristall', weil: 'Gemeint sind die Moleküle um jedes einzelne gelöste Ion.' }, { t: 'Eine Atombindung zwischen Ion und Wasser', weil: 'Bei den meisten Ionen ist es vor allem eine Anziehung zwischen Ladung und Dipol.' }]
+  - frage: 'Ein Salz AB hat $K_L = 4 \cdot 10^{-10}\ \mathrm{mol^2/L^2}$. Wie groß ist seine Löslichkeit in reinem Wasser?'
+    grad: 3
+    ergebnis: 2.0e-5
+    einheit: mol/L
+    weil: '$\sqrt{4 \cdot 10^{-10}} = 2 \cdot 10^{-5}$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 11.3: Solubility', url: 'https://openstax.org/books/chemistry-2e/pages/11-3-solubility', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 15.1: Precipitation and Dissolution', url: 'https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution', hinweis: 'Mit Löslichkeitsprodukten.' }
+  - { titel: 'PubChem: Sodium Chloride', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5234', hinweis: 'Eigenschaften von Kochsalz.' }
+verbindungen: [{ zu: ionenbindung, warum: 'Die Anziehung, die den Kristall zusammenhält.' }, { zu: gleichgewicht, warum: 'Die gesättigte Lösung ist ein Gleichgewicht.' }, { zu: mineralien-kristalle, warum: 'Viele Minerale sind Salze.' }, { zu: neutralisation, warum: 'Aus Säure und Base entsteht ein Salz.' }]

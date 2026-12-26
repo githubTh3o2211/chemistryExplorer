@@ -1,0 +1,86 @@
+id: orbitale
+titel: Orbitale
+bereich: atome
+grad: 3
+teaser: Kugeln, Hanteln, Kleeblätter. Schau dir an, wo sich Elektronen wirklich aufhalten.
+stichworte: [Orbital, Quantenzahl, Schrödingergleichung, s-Orbital, p-Orbital, d-Orbital, Aufenthaltswahrscheinlichkeit, Pauli, Hund, Spin, Elektronenkonfiguration, Kästchenschema, Knoten]
+fragen: ['Was ist ein Orbital?', 'Kreisen Elektronen um den Kern?', 'Warum haben p-Orbitale zwei Hälften?', 'Was bedeutet 1s² 2s² 2p⁴?']
+personen: [{ name: 'Erwin Schrödinger', rolle: 'Stellte 1926 die Gleichung auf, aus der die Orbitale folgen.' }, { name: 'Max Born', rolle: 'Deutete die Wellenfunktion 1926 als Wahrscheinlichkeit.' }, { name: 'Wolfgang Pauli', rolle: 'Fand 1925, dass sich zwei Elektronen nie in allen Quantenzahlen gleichen.' }]
+simulationen: [{ id: orbitale, titel: 'Orbitale des Wasserstoffs' }, { id: kastenschema, titel: 'Kästchenschema' }]
+was: |
+  Wo ist das Elektron gerade? Darauf gibt die Natur keine genaue Antwort. Man kann nur sagen, wo man es bei einer Messung mit welcher Wahrscheinlichkeit findet. Diese Wolken heißen Orbitale. Ändere die drei Quantenzahlen und beobachte, wie sich Größe, Form und Richtung ändern.
+warum: |
+  Elektronen verhalten sich wie Wellen. Eine Welle, die um den Kern herum passen muss, kann nur bestimmte Formen annehmen. Das ist wie bei einer Gitarrensaite: Sie schwingt nur mit einem Bauch, mit zwei, mit drei, aber nie mit anderthalb.
+  Jede erlaubte Form ist ein **Orbital**. Die runden heißen **s**, die hantelförmigen **p**, die mit vier Blättern meist **d**. In jedes Orbital passen höchstens zwei Elektronen, und die müssen entgegengesetzten **Spin** haben.
+vorstellung: |
+  Stell dir vor, du fotografierst nachts eine Mücke um eine Lampe, jede Sekunde ein Bild, und legst tausend Bilder übereinander. Die Punkte bilden eine Wolke: dicht nahe der Lampe, dünn weiter außen. So entsteht auch das Bild in der Simulation.
+  Der Vergleich hat eine Grenze: Die Mücke fliegt eine Bahn, die man nur nicht sieht. Beim Elektron gibt es diese Bahn gar nicht.
+alltag: |
+  - Bildschirme und Leuchtdioden erzeugen Farben, weil Elektronen zwischen erlaubten Energien wechseln.
+  - Magnete gibt es, weil in Eisen Orbitale nur mit einem Elektron besetzt sind.
+  - Medikamente werden heute auch am Computer entworfen. Programme berechnen dafür, wo sich die Elektronen der Moleküle aufhalten.
+wissenschaft: |
+  Die Lösungen der Schrödingergleichung für das Wasserstoffatom sind Wellenfunktionen $\psi_{n,l,m}$. Dabei legt $n$ Energie und Größe fest, $l = 0 \dots n-1$ die Form und $m = -l \dots l$ die Ausrichtung. $|\psi|^2$ ist die Dichte der Aufenthaltswahrscheinlichkeit.
+  Ein Orbital hat $n-1$ **Knoten**. Das sind Flächen, auf denen man das Elektron nie findet. Davon sind $l$ eben oder kegelförmig, der Rest sind Kugelflächen. Auf den beiden Seiten eines Knotens hat $\psi$ verschiedene Vorzeichen, im Bild gelb und blau. Das wird wichtig, wenn sich Orbitale zu Bindungen überlagern.
+  Bei mehreren Elektronen lassen sich die Gleichungen nicht mehr exakt lösen. Man nutzt dann Näherungen. Die Abschirmung hebt außerdem die Energiegleichheit auf: 2s liegt tiefer als 2p, und 4s wird vor 3d besetzt.
+formeln:
+  - id: orbitale-energie
+    name: Energie im Wasserstoffatom
+    latex: 'E_n = -\frac{13{,}6\ \mathrm{eV}}{n^2}'
+    aussage: Je größer die Schale, desto lockerer ist das Elektron gebunden.
+    variablen: [{ s: 'E_n', name: 'Energie des Elektrons', einheit: 'eV' }, { s: 'n', name: 'Hauptquantenzahl', key: n, wert: 2 }]
+    rechner: { ausdruck: '-13.6057/n^2', s: 'E_n', einheit: 'eV' }
+    gueltig: 'Nur für ein einzelnes Elektron am Wasserstoffkern. Für Ionen wie $\mathrm{He^+}$ kommt der Faktor $Z^2$ dazu. In Atomen mit mehreren Elektronen hängt die Energie auch von $l$ ab.'
+    beispiel: 'Für $n = 2$ sind es $-13{,}6/4 = -3{,}40$ eV.'
+  - id: orbitale-anzahl
+    name: Orbitale in einer Unterschale
+    latex: 'N_\mathrm{Orbitale} = 2l + 1'
+    aussage: 'So viele verschiedene Ausrichtungen gibt es zu einer Form. Jede fasst zwei Elektronen.'
+    variablen: [{ s: 'N_\mathrm{Orbitale}', name: 'Anzahl der Orbitale' }, { s: 'l', name: 'Nebenquantenzahl: 0 für s, 1 für p, 2 für d, 3 für f', key: l, wert: 2 }]
+    rechner: { ausdruck: '2*l+1', s: 'N_\mathrm{Orbitale}', einheit: 'Orbitale' }
+    gueltig: 'Für jede Unterschale. $l$ darf höchstens $n-1$ sein, ein 2d-Orbital gibt es also nicht.'
+    beispiel: 'Für d ist $l = 2$. Das ergibt fünf Orbitale mit Platz für zehn Elektronen.'
+herleitung:
+  titel: Woher kommt die Regel 2n²?
+  annahmen: ['Zu jeder Schale $n$ gehören die Formen $l = 0$ bis $n-1$.', 'Zu jeder Form gehören $2l+1$ Orbitale.', 'In jedes Orbital passen zwei Elektronen (Pauli-Prinzip).']
+  schritte:
+    - { text: 'Zähle die Orbitale einer Schale: Addiere die Ausrichtungen aller Formen.', latex: '\sum_{l=0}^{n-1} (2l+1) = 1 + 3 + 5 + \dots + (2n-1)' }
+    - { text: 'Die Summe der ersten $n$ ungeraden Zahlen ist immer eine Quadratzahl.', latex: '1 + 3 + 5 + \dots + (2n-1) = n^2' }
+    - { text: 'Mit zwei Elektronen je Orbital folgt die Höchstzahl.', latex: 'N_\mathrm{max} = 2\,n^2' }
+  ergebnis: 'Die Plätze 2, 8, 18, 32 sind keine willkürlichen Zahlen. Sie folgen aus den Formen, die eine Elektronenwelle um den Kern annehmen kann.'
+fehler:
+  - { falsch: 'Ein Orbital ist ein Behälter mit festem Rand.', richtig: 'Die Wolke wird nach außen nur immer dünner. Gezeichnete Ränder schließen meist 90 % der Aufenthaltswahrscheinlichkeit ein.' }
+  - { falsch: 'Gelb und Blau stehen für plus und minus geladen.', richtig: 'Die Farben zeigen das Vorzeichen der Wellenfunktion. Das Elektron ist überall gleich negativ geladen.' }
+  - { falsch: 'In einem p-Orbital springt das Elektron durch den Kern von einer Hälfte in die andere.', richtig: 'Es hat keine Bahn, also auch keinen Durchgang. Es ist als Welle in beiden Hälften zugleich beschrieben.' }
+versuche:
+  - { titel: 'Von 1s nach 2s', auftrag: 'Schneide das 2s-Orbital auf. Was findest du zwischen innen und außen?', werte: { n: 2, l: 0, schnitt: true }, beobachtung: 'Eine leere Kugelschale. Dort ist ein Knoten, die Farbe wechselt von innen nach außen.' }
+  - { titel: 'Eine Hantel', auftrag: 'Sieh dir 2p an. Wo hält sich das Elektron nie auf?', werte: { n: 2, l: 1, m: 0 }, beobachtung: 'In der Ebene durch den Kern, die beide Hälften trennt.' }
+  - { titel: 'Kleeblatt', auftrag: 'Wähle ein 3d-Orbital und zähle die Blätter. Wie viele ebene Knoten zeigt der Messwert?', werte: { n: 3, l: 2, m: 2 }, beobachtung: 'Vier Blätter mit wechselnder Farbe, getrennt durch zwei Ebenen.' }
+  - { titel: 'Hundsche Regel', sim: kastenschema, auftrag: 'Geh von Stickstoff (7) zu Sauerstoff (8). Wo landet das neue Elektron?', werte: { z: 8 }, beobachtung: 'Es muss sich ein 2p-Kästchen mit einem anderen Elektron teilen. Übrig bleiben zwei ungepaarte Elektronen.' }
+quiz:
+  - frage: Was sagt ein Orbital aus?
+    grad: 1
+    antworten: [{ t: 'Wo man das Elektron mit welcher Wahrscheinlichkeit findet', richtig: true, weil: 'Genau das beschreibt das Quadrat der Wellenfunktion.' }, { t: 'Auf welcher Bahn das Elektron kreist', weil: 'Feste Bahnen gibt es nur im alten Bohrschen Modell.' }, { t: 'Wie groß ein Elektron ist', weil: 'Die Wolke ist nicht das Elektron, sondern sein Aufenthaltsbereich.' }]
+  - frage: Wie viele Elektronen passen in die vier Unterschalen 4s, 4p, 4d und 4f zusammen?
+    grad: 2
+    ergebnis: 32
+    einheit: Elektronen
+    toleranz: 0.001
+    weil: '$2 + 6 + 10 + 14 = 32$, und das ist $2 \cdot 4^2$.'
+  - frage: Welches Orbital gibt es nicht?
+    grad: 2
+    antworten: [{ t: '2d', richtig: true, weil: 'd bedeutet $l = 2$. Bei $n = 2$ ist höchstens $l = 1$ erlaubt.' }, { t: '3d', weil: 'Bei $n = 3$ sind s, p und d erlaubt.' }, { t: '4s', weil: 'Ein s-Orbital gibt es in jeder Schale.' }]
+  - frage: Welche Energie hat das Elektron im Wasserstoffatom bei $n = 3$?
+    grad: 2
+    ergebnis: -1.51
+    einheit: eV
+    toleranz: 0.02
+    weil: '$-13{,}6 / 9 = -1{,}51$ eV.'
+  - frage: Warum hat Stickstoff drei ungepaarte Elektronen?
+    grad: 3
+    antworten: [{ t: 'Gleichwertige Orbitale werden erst einzeln besetzt', richtig: true, weil: 'So sind die Elektronen weiter voneinander entfernt und stoßen sich weniger ab. Das ist die Hundsche Regel.' }, { t: 'Weil in jedes Orbital nur ein Elektron passt', weil: 'Es passen zwei hinein, wenn ihr Spin verschieden ist.' }, { t: 'Weil Stickstoff drei Protonen hat', weil: 'Stickstoff hat sieben Protonen. Drei Protonen hat Lithium.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 6: Electronic Structure and Periodic Properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST Atomic Spectra Database', url: 'https://www.nist.gov/pml/atomic-spectra-database', hinweis: 'Gemessene Energien und Konfigurationen.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition von atomic orbital, englisch.' }
+verbindungen: [{ zu: atombau, warum: 'Das einfachere Schalenmodell.' }, { zu: hybridisierung, warum: 'Wie aus Orbitalen Bindungsrichtungen werden.' }, { zu: periodensystem, warum: 'Die Blöcke der Tabelle entsprechen den Orbitalarten.' }, { zu: komplexe, warum: 'Aufgespaltene d-Orbitale machen Lösungen bunt.' }]

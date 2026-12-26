@@ -1,0 +1,96 @@
+id: reaktionsgeschwindigkeit
+titel: Reaktionsgeschwindigkeit
+bereich: reaktionen
+grad: 2
+teaser: Heize ein, gib mehr Teilchen dazu und miss, wie schnell das Produkt entsteht.
+stichworte: [Reaktionsgeschwindigkeit, Kinetik, Stoßtheorie, Temperatur, Konzentration, RGT-Regel, Geschwindigkeitskonstante, Zerteilungsgrad, Oberfläche, Kühlschrank]
+fragen: ['Warum verdirbt Essen im Kühlschrank langsamer?', 'Warum löst sich Pulver schneller als ein Stück?', 'Wie macht man eine Reaktion schneller?', 'Warum kochen Kartoffeln im Schnellkochtopf schneller?']
+personen: [{ name: 'Jacobus van ’t Hoff', rolle: 'Untersuchte, wie Temperatur und Konzentration das Tempo bestimmen. Bekam 1901 den ersten Nobelpreis für Chemie.' }]
+simulationen: [{ id: kollision, titel: 'Stoßmodell' }, { id: energiediagramm, titel: 'Energieverteilung' }]
+was: |
+  Knallgas reagiert in Sekundenbruchteilen, Eisen rostet jahrelang. Das Tempo hängt davon ab, wie oft Teilchen zusammenstoßen und wie heftig. Beides kannst du hier ändern. Die gelbe Kurve zeigt, wie viele Produkte schon entstanden sind. Je steiler sie steigt, desto schneller läuft die Reaktion.
+warum: |
+  Damit Teilchen reagieren, müssen sie sich treffen. Vier Dinge machen es schneller:
+  - **Mehr Teilchen auf engem Raum** (höhere Konzentration) stoßen öfter zusammen.
+  - **Höhere Temperatur** macht die Teilchen schneller. Vor allem haben viel mehr von ihnen genug Energie.
+  - **Größere Oberfläche** bei festen Stoffen lässt mehr Teilchen an die Reaktion heran.
+  - **Ein Katalysator** senkt die Energiehürde.
+vorstellung: |
+  Denk an eine Tanzfläche mit verbundenen Augen. Sind viele Leute da, stößt du oft mit jemandem zusammen. Laufen alle schneller, gibt es mehr und heftigere Rempler.
+  Gegen Ende ist die Fläche leer, weil sich schon viele gefunden haben. Darum wird fast jede Reaktion mit der Zeit langsamer.
+alltag: |
+  - Im Kühlschrank laufen die Reaktionen von Bakterien und Enzymen langsamer. Milch hält Tage statt Stunden.
+  - Im Schnellkochtopf siedet Wasser erst bei etwa 120 °C. Das Essen ist deutlich schneller gar.
+  - Holzspäne brennen sofort, ein dicker Balken kaum. Bei gleicher Masse haben Späne viel mehr Oberfläche.
+wissenschaft: |
+  Die **mittlere Geschwindigkeit** ist die Änderung der Konzentration pro Zeit. Die momentane Geschwindigkeit ist die Steigung der Kurve in einem Punkt.
+  Oft gilt ein **Geschwindigkeitsgesetz** $v = k \cdot c(\mathrm{A})^x \cdot c(\mathrm{B})^y$. Die Hochzahlen heißen Ordnung und müssen gemessen werden. Aus der Reaktionsgleichung ablesen kann man sie nur bei einem einzelnen Elementarschritt.
+  Die Konstante $k$ steckt voller Temperatur: $k = A\,e^{-E_a/RT}$ (**Arrhenius-Gleichung**). Der Vorfaktor $A$ enthält Stoßhäufigkeit und passende Ausrichtung. Bei Aktivierungsenergien um 50 kJ/mol und Raumtemperatur folgt daraus die **RGT-Regel**: Zehn Grad mehr verdoppeln ungefähr das Tempo.
+formeln:
+  - id: reaktionsgeschwindigkeit-mittel
+    name: Mittlere Reaktionsgeschwindigkeit
+    latex: 'v = \frac{\Delta c}{\Delta t}'
+    aussage: Wie stark sich die Konzentration des Produkts pro Zeit ändert.
+    variablen:
+      - { s: 'v', name: 'Mittlere Geschwindigkeit', einheit: 'mol/(L·s)' }
+      - { s: '\Delta c', name: 'Änderung der Konzentration', einheit: 'mol/L', key: dc, wert: 0.3 }
+      - { s: '\Delta t', name: 'Vergangene Zeit', einheit: 's', key: dt, wert: 60 }
+    rechner: { ausdruck: 'dc/dt', s: 'v', einheit: 'mol/(L·s)' }
+    gueltig: 'Für ein Produkt mit dem Koeffizienten 1. Genau definiert ist $v = \frac{1}{\nu}\frac{\mathrm{d}c}{\mathrm{d}t}$, wobei $\nu$ der Koeffizient ist und für Ausgangsstoffe ein Minus bekommt.'
+    beispiel: 'Steigt die Konzentration in einer Minute um 0,3 mol/L, sind das 0,005 mol/(L·s).'
+  - id: arrhenius
+    name: Arrhenius-Gleichung im Vergleich zweier Temperaturen
+    latex: '\frac{k_2}{k_1} = e^{\frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)}'
+    aussage: So viel schneller wird eine Reaktion, wenn man sie von $T_1$ auf $T_2$ erwärmt.
+    variablen:
+      - { s: 'k_1', name: 'Geschwindigkeitskonstante bei der ersten Temperatur', einheit: 'je nach Ordnung' }
+      - { s: 'k_2', name: 'Geschwindigkeitskonstante bei der zweiten Temperatur', einheit: 'je nach Ordnung' }
+      - { s: 'E_a', name: 'Aktivierungsenergie', einheit: 'kJ/mol', key: Ea, wert: 50 }
+      - { s: 'T_1', name: 'Erste Temperatur', einheit: 'K', key: Ta, wert: 298 }
+      - { s: 'T_2', name: 'Zweite Temperatur', einheit: 'K', key: Tb, wert: 308 }
+      - { s: 'R', name: 'Gaskonstante, 8,314', einheit: 'J/(mol·K)' }
+    rechner: { ausdruck: 'exp(Ea*1000/R*(1/Ta-1/Tb))', s: 'k_2/k_1', einheit: '-fach' }
+    gueltig: 'Wenn Vorfaktor und Aktivierungsenergie sich im Temperaturbereich kaum ändern. Enzyme werden bei zu viel Wärme zerstört, dort gilt die Formel nicht mehr.'
+    beispiel: 'Bei 50 kJ/mol macht der Schritt von 25 auf 35 °C die Reaktion 1,9-mal so schnell.'
+herleitung:
+  titel: Woher kommt die RGT-Regel?
+  annahmen: ['Die Arrhenius-Gleichung gilt.', 'Vorfaktor und Aktivierungsenergie bleiben gleich.', 'Die Aktivierungsenergie beträgt 50 kJ/mol.']
+  schritte:
+    - { text: 'Schreib die Arrhenius-Gleichung für beide Temperaturen auf und teile die eine durch die andere. Der Vorfaktor kürzt sich weg.', latex: '\frac{k_2}{k_1} = \frac{A\,e^{-E_a/RT_2}}{A\,e^{-E_a/RT_1}} = e^{\frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)}' }
+    - { text: 'Setz 298 K und 308 K ein. Die Klammer ist winzig.', latex: '\frac{1}{298} - \frac{1}{308} = 1{,}09 \cdot 10^{-4}' }
+    - { text: 'Die Energie geteilt durch die Gaskonstante ist dafür groß.', latex: '\frac{50\,000}{8{,}314} = 6\,014 \quad\Rightarrow\quad \frac{k_2}{k_1} = e^{0{,}66} \approx 1{,}9' }
+  ergebnis: Zehn Grad mehr verdoppeln das Tempo ungefähr. Bei höheren Schwellen wirkt Wärme noch stärker, bei niedrigen schwächer. Die Regel ist also eine Faustregel und kein Naturgesetz.
+fehler:
+  - { falsch: 'Bei Wärme reagiert alles schneller, weil die Teilchen öfter zusammenstoßen.', richtig: 'Das ist nur ein kleiner Teil. Zehn Grad mehr bringen kaum zwei Prozent mehr Stöße. Entscheidend ist, dass viel mehr Stöße genug Energie haben.' }
+  - { falsch: 'Eine Reaktion läuft die ganze Zeit gleich schnell.', richtig: 'Meist wird sie langsamer, weil die Ausgangsstoffe weniger werden.' }
+  - { falsch: 'Je mehr Wärme frei wird, desto schneller ist die Reaktion.', richtig: 'Rosten setzt viel Wärme frei und dauert Jahre. Das Tempo hängt von der [Aktivierungsenergie](thema:aktivierungsenergie) ab.' }
+versuche:
+  - { titel: 'Ausgangspunkt', auftrag: 'Merk dir die Steigung der gelben Kurve am Anfang. Was passiert nach einer Weile?', werte: { T: 300, nA: 40, nB: 40, Ea: 3 }, beobachtung: 'Die Kurve wird flacher. Es sind weniger A und B übrig, sie treffen sich seltener.' }
+  - { titel: 'Heiß', auftrag: 'Gleiche Teilchen, doppelte absolute Temperatur. Wie ändert sich der Anteil erfolgreicher Stöße?', werte: { T: 600, nA: 40, nB: 40, Ea: 3 }, beobachtung: 'Der erwartete Anteil steigt von 5 auf 22 Prozent. Die Kurve geht viel steiler nach oben.' }
+  - { titel: 'Wenige Teilchen', auftrag: 'Jetzt sind nur je zehn Teilchen da. Wie oft stoßen sie zusammen?', werte: { T: 300, nA: 10, nB: 10, Ea: 3 }, beobachtung: 'Viel seltener. Ein Viertel von A und ein Viertel von B ergeben am Anfang nur ein Sechzehntel der Stöße.' }
+  - { titel: 'Der Blick auf die Verteilung', sim: energiediagramm, auftrag: 'Erhöhe die Temperatur langsam und achte auf die gelbe Fläche rechts.', werte: { Ea: 20, dH: -40, T: 300 }, beobachtung: 'Die Kurve wird breiter und flacher. Die Fläche rechts von der Schwelle wächst dabei sehr stark.' }
+quiz:
+  - frage: 'Warum hält Milch im Kühlschrank länger?'
+    grad: 1
+    antworten: [{ t: 'Bei Kälte laufen die Reaktionen langsamer ab', richtig: true, weil: 'Weniger Stöße haben genug Energie, auch in Bakterien.' }, { t: 'Kälte tötet alle Bakterien', weil: 'Die meisten überleben und vermehren sich nur langsamer.' }, { t: 'Im Kühlschrank ist kein Sauerstoff', weil: 'Die Luft darin ist dieselbe wie in der Küche.' }]
+  - frage: 'Eine Konzentration steigt in 40 s um 0,2 mol/L. Wie groß ist die mittlere Geschwindigkeit?'
+    grad: 1
+    ergebnis: 0.005
+    einheit: mol/(L·s)
+    weil: '$0{,}2 / 40 = 0{,}005$.'
+  - frage: 'Welche Änderung macht die Reaktion von Zink mit Säure nicht schneller?'
+    grad: 2
+    antworten: [{ t: 'Ein größeres Stück statt Pulver gleicher Masse', richtig: true, weil: 'Die Oberfläche wird kleiner, es wird langsamer.' }, { t: 'Wärmere Säure', weil: 'Wärme beschleunigt, mehr Stöße haben genug Energie.' }, { t: 'Stärker konzentrierte Säure', weil: 'Mehr Säureteilchen treffen pro Sekunde auf das Metall.' }]
+  - frage: 'Nach der RGT-Regel verdoppelt sich das Tempo alle 10 °C. Um welchen Faktor ist eine Reaktion bei 50 °C schneller als bei 20 °C?'
+    grad: 2
+    ergebnis: 8
+    einheit: '-fach'
+    toleranz: 0.001
+    weil: 'Drei Schritte zu 10 °C: $2 \cdot 2 \cdot 2 = 8$.'
+  - frage: 'Wie findet man die Reaktionsordnung einer unbekannten Reaktion?'
+    grad: 3
+    antworten: [{ t: 'Durch Messungen mit verschiedenen Konzentrationen', richtig: true, weil: 'Die Ordnung ist eine Messgröße.' }, { t: 'Aus den Koeffizienten der Gleichung', weil: 'Das klappt nur bei einem einzelnen Elementarschritt.' }, { t: 'Aus der Reaktionsenthalpie', weil: 'Sie sagt nichts über das Tempo.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 12: Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: rate of reaction', url: 'https://goldbook.iupac.org/terms/view/R05156', hinweis: 'Die genaue Fachdefinition.' }
+verbindungen: [{ zu: aktivierungsenergie, warum: 'Die Hürde, die das Tempo bestimmt.' }, { zu: gleichgewicht, warum: 'Hin- und Rückreaktion werden gleich schnell.' }, { zu: konzentration, warum: 'Wie dicht die Teilchen sitzen.' }, { zu: korrosion, warum: 'Eine sehr langsame Reaktion.' }]

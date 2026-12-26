@@ -1,0 +1,71 @@
+id: atombau
+titel: Aufbau der Atome
+bereich: atome
+grad: 1
+teaser: Bau jedes Element selbst und wechsle zwischen Schalenmodell und Orbitalen.
+stichworte: [Atom, Proton, Neutron, Elektron, Atomkern, Hülle, Schale, Schalenmodell, Bohr, Ordnungszahl, Massenzahl, Valenzelektron, Außenelektron]
+fragen: ['Woraus besteht ein Atom?', 'Wie groß ist ein Atom?', 'Was unterscheidet Gold von Blei?', 'Was ist die Ordnungszahl?']
+personen: [{ name: 'Ernest Rutherford', rolle: 'Entdeckte 1911 den Atomkern durch Streuung an einer Goldfolie.' }, { name: 'Niels Bohr', rolle: 'Schlug 1913 feste Energiestufen für Elektronen vor.' }]
+simulationen: [{ id: atommodell, titel: 'Atommodell' }, { id: kastenschema, titel: 'Elektronen verteilen' }]
+was: |
+  Alles um dich herum besteht aus Atomen. In der Mitte sitzt ein winziger Kern aus Protonen und Neutronen, darum herum sind die Elektronen verteilt. Die Zahl der Protonen bestimmt, welches Element es ist. Such dir ein Element aus und sieh nach, wie es gebaut ist.
+warum: |
+  Protonen sind positiv geladen, Elektronen negativ. Entgegengesetzte Ladungen ziehen sich an, deshalb bleiben die Elektronen beim Kern. **Neutronen** sind ungeladen und helfen, den Kern zusammenzuhalten.
+  Ein neutrales Atom hat gleich viele Protonen und Elektronen. Die Elektronen können nicht alle denselben Platz einnehmen. Sie verteilen sich auf **Schalen**: Zwei passen in die erste, acht in die zweite. Für die Chemie zählen fast nur die Elektronen ganz außen, die **Außenelektronen**.
+vorstellung: |
+  Stell dir ein Fußballstadion vor. Der Kern wäre eine Erbse auf dem Anstoßpunkt, die äußersten Elektronen wären auf den oberen Rängen unterwegs. Dazwischen ist nichts.
+  Die Schalen sind wie Stockwerke in einem Haus. Ein Elektron kann im ersten oder im zweiten Stock sein, aber nie dazwischen. Das Bild hat eine Grenze: Elektronen laufen nicht auf festen Bahnen. Das zeigt das Orbitalmodell besser.
+alltag: |
+  - Neonröhren leuchten, weil Elektronen zwischen den Stufen springen. Jedes Element hat dabei seine eigene Farbe.
+  - Feuerwerk ist aus demselben Grund bunt: Strontium leuchtet rot, Barium grün.
+  - Beim Röntgen dringt die Strahlung durch die leichten Atome im Gewebe. Das schwerere Calcium in den Knochen hält mehr davon auf.
+wissenschaft: |
+  Der Kern hat einen Durchmesser von einigen $10^{-15}\ \mathrm{m}$, das Atom etwa $10^{-10}\ \mathrm{m}$. Über 99,9 % der Masse stecken im Kern. Die **Ordnungszahl** $Z$ zählt die Protonen, die **Massenzahl** $A$ Protonen und Neutronen zusammen.
+  Das Schalenmodell ordnet Elektronen nach der Hauptquantenzahl $n$. Eine Schale fasst höchstens $2n^2$ Elektronen. Genauer beschreibt die Quantenmechanik den Zustand jedes Elektrons mit vier Quantenzahlen. Statt Bahnen gibt es [Orbitale](thema:orbitale), also Aufenthaltsbereiche mit berechenbarer Wahrscheinlichkeit.
+  Außenelektronen spüren den Kern nur abgeschwächt, weil die inneren Elektronen ihn abschirmen. Diese effektive Kernladung $Z_\mathrm{eff}$ erklärt viele Trends im [Periodensystem](thema:periodentrends).
+formeln:
+  - id: massenzahl
+    name: Massenzahl
+    latex: 'A = Z + N'
+    aussage: Die Massenzahl ist die Summe aus Protonen und Neutronen.
+    variablen: [{ s: A, name: 'Massenzahl' }, { s: Z, name: 'Ordnungszahl, Anzahl der Protonen', key: Z, wert: 6 }, { s: 'N', name: 'Anzahl der Neutronen', key: Nn, wert: 8 }]
+    rechner: { ausdruck: 'Z+Nn', s: A, einheit: 'Kernteilchen' }
+    gueltig: Immer. Die Massenzahl ist eine Anzahl und nicht die genaue Masse des Atoms.
+    beispiel: 'Kohlenstoff-14 hat 6 Protonen und 8 Neutronen, also $A = 14$.'
+  - id: schalenplaetze
+    name: Plätze in einer Schale
+    latex: 'N_\mathrm{max} = 2\,n^2'
+    aussage: So viele Elektronen passen höchstens in die Schale mit der Nummer $n$.
+    variablen: [{ s: 'N_\mathrm{max}', name: 'Höchstzahl der Elektronen' }, { s: n, name: 'Nummer der Schale', key: n, wert: 3 }]
+    rechner: { ausdruck: '2*n^2', s: 'N_\mathrm{max}', einheit: 'Elektronen' }
+    gueltig: Für jede Schale. Schwere Schalen werden aber nicht der Reihe nach gefüllt, beim Kalium kommt zum Beispiel erst die vierte Schale dran.
+    beispiel: In die dritte Schale passen $2 \cdot 3^2 = 18$ Elektronen.
+fehler:
+  - { falsch: 'Elektronen kreisen um den Kern wie Planeten um die Sonne.', richtig: 'Man kann nur angeben, wo ein Elektron mit welcher Wahrscheinlichkeit ist. Kreisbahnen sind eine Vereinfachung.' }
+  - { falsch: 'Mehr Neutronen machen daraus ein anderes Element.', richtig: 'Das Element hängt nur von den Protonen ab. Andere Neutronenzahlen ergeben ein [Isotop](thema:isotope).' }
+versuche:
+  - { titel: 'Kohlenstoff bauen', auftrag: 'Wie viele Elektronen sitzen beim Kohlenstoff in der äußeren Schale?', werte: { element: C, modell: schale }, beobachtung: 'Es sind vier. Darum geht Kohlenstoff meist vier Bindungen ein und bildet so viele Verbindungen.' }
+  - { titel: 'Dasselbe Atom als Orbitale', auftrag: 'Schalte auf das Orbitalmodell um. Was ist aus den Kreisen geworden?', werte: { element: C, modell: orbital, nur: alle }, beobachtung: 'Statt Bahnen siehst du Wolken. Wo sie dicht sind, findet man das Elektron häufig.' }
+  - { titel: 'Volle Schale', auftrag: 'Vergleiche Neon mit Natrium. Was ist außen anders?', werte: { element: Ne, modell: schale }, beobachtung: 'Bei Neon ist die zweite Schale voll. Natrium hat ein Elektron mehr, und das sitzt allein in der dritten Schale. Es geht leicht verloren.' }
+  - { titel: 'Elektronen einsortieren', sim: kastenschema, auftrag: 'In welcher Reihenfolge füllen sich die Kästchen bei Stickstoff?', werte: { z: 7 }, beobachtung: 'Die drei 2p-Kästchen bekommen erst je ein Elektron, bevor eines doppelt besetzt wird. Das ist die Hundsche Regel.' }
+quiz:
+  - frage: Was legt fest, zu welchem Element ein Atom gehört?
+    grad: 1
+    antworten: [{ t: 'Die Anzahl der Protonen', richtig: true, weil: 'Sie ist die Ordnungszahl. Jedes Element hat seine eigene.' }, { t: 'Die Anzahl der Neutronen', weil: 'Sie bestimmt nur, welches Isotop es ist.' }, { t: 'Die Anzahl der Elektronen', weil: 'Sie ändert sich beim Ion. Das Element bleibt gleich.' }]
+  - frage: Ein Atom hat 17 Protonen und 18 Neutronen. Wie groß ist die Massenzahl?
+    grad: 1
+    ergebnis: 35
+    einheit: Kernteilchen
+    weil: 'Protonen und Neutronen zusammen: $17 + 18 = 35$. Es ist Chlor-35.'
+  - frage: Wo steckt fast die ganze Masse eines Atoms?
+    grad: 1
+    antworten: [{ t: 'Im Kern', richtig: true, weil: 'Protonen und Neutronen sind rund 1800-mal so schwer wie ein Elektron.' }, { t: 'In der Hülle', weil: 'Die Hülle nimmt fast den ganzen Platz ein, wiegt aber kaum etwas.' }, { t: 'Gleichmäßig verteilt', weil: 'Das dachte man vor Rutherfords Versuch von 1911.' }]
+  - frage: Wie viele Elektronen passen höchstens in die vierte Schale?
+    grad: 2
+    ergebnis: 32
+    einheit: Elektronen
+    weil: '$2 \cdot 4^2 = 32$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 2: Atoms, Molecules, and Ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST Atomic Spectra Database', url: 'https://www.nist.gov/pml/atomic-spectra-database', hinweis: 'Gemessene Energiestufen und Konfigurationen.' }
+verbindungen: [{ zu: isotope, warum: 'Gleiches Element, andere Neutronenzahl.' }, { zu: ionen, warum: 'Was passiert, wenn Elektronen fehlen oder dazukommen.' }, { zu: orbitale, warum: 'Das genauere Bild der Elektronenhülle.' }, { zu: periodensystem, warum: 'Der Schalenaufbau erklärt die Tabelle.' }]

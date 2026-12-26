@@ -1,0 +1,81 @@
+id: aktivierungsenergie
+titel: Aktivierungsenergie und Katalysator
+bereich: reaktionen
+grad: 2
+teaser: Verschiebe den Energieberg und öffne mit einem Katalysator einen leichteren Weg.
+stichworte: [Aktivierungsenergie, Katalysator, Enzym, Energiediagramm, Übergangszustand, Zündung, Funke, Boltzmann, Arrhenius, Abgaskatalysator]
+fragen: ['Warum braucht ein Feuer einen Funken?', 'Was macht ein Katalysator?', 'Warum brennt Papier nicht von allein?', 'Wie funktionieren Enzyme?']
+personen: [{ name: 'Svante Arrhenius', rolle: 'Erklärte 1889 mit einer Energieschwelle, warum Wärme Reaktionen so stark beschleunigt.' }]
+simulationen: [{ id: energiediagramm, titel: 'Energiediagramm' }, { id: kollision, titel: 'Stöße mit und ohne Katalysator' }]
+was: |
+  Ein Streichholz liegt jahrelang in der Schachtel, ohne zu brennen. Erst das Reiben bringt es in Gang. Viele Reaktionen brauchen so einen Anstoß, obwohl sie danach viel Energie abgeben. Diese Hürde heißt Aktivierungsenergie. Verändere den Berg und sieh in der zweiten Kurve nach, wie viele Stöße dafür genug Energie haben.
+warum: |
+  Bevor neue Bindungen entstehen, müssen sich alte lockern. Dafür brauchen die Teilchen beim Zusammenstoß genug Energie. Die Mindestmenge ist die **Aktivierungsenergie**.
+  Bei Zimmertemperatur haben oft fast keine Teilchen so viel Energie. Erwärmst du, werden es sehr viel mehr. Ein **Katalysator** geht anders vor: Er öffnet einen neuen Weg mit niedrigerem Berg. Dabei wird er nicht verbraucht.
+vorstellung: |
+  Ein Ball liegt in einer Mulde auf einem Berg. Tief unten im Tal wäre es viel günstiger für ihn, aber erst muss er über den Rand. Ein Katalysator gräbt einen Tunnel durch den Rand. Start und Ziel bleiben dabei gleich hoch.
+alltag: |
+  - Der Katalysator im Auto lässt giftige Abgase an Platin, Palladium und Rhodium zu harmloseren Stoffen reagieren.
+  - **Enzyme** sind Katalysatoren des Körpers. Ohne sie wäre die Verdauung viel zu langsam.
+  - Ein Funke entzündet Gas am Herd. Danach liefert die Flamme selbst die nötige Energie.
+  - Waschmittel enthalten Enzyme, die Flecken schon bei 30 °C abbauen.
+wissenschaft: |
+  Der Anteil der Stöße, deren Energie mindestens $E_a$ erreicht, folgt näherungsweise dem **Boltzmann-Faktor** $e^{-E_a/RT}$. Weil $E_a$ in der Hochzahl steht, wirken kleine Änderungen enorm: 30 kJ/mol weniger machen eine Reaktion bei 300 K rund 170 000-mal schneller, wenn der Vorfaktor gleich bleibt.
+  Ein Katalysator senkt die Schwelle für Hin- und Rückreaktion um denselben Betrag. Die Reaktionsenthalpie $\Delta H$ und die Lage des [Gleichgewichts](thema:gleichgewicht) ändern sich nicht. Es stellt sich nur schneller ein.
+  Heterogene Katalysatoren binden Teilchen an ihrer Oberfläche und lockern dort Bindungen. Enzyme halten ihr Substrat in einer passenden Tasche fest, dem aktiven Zentrum. Der wirkliche Weg hat meist mehrere kleine Berge statt eines großen.
+formeln:
+  - id: aktivierungsenergie-boltzmannfaktor
+    name: Anteil energiereicher Stöße
+    latex: 'f = e^{-E_a / (R\,T)}'
+    aussage: Je höher der Berg und je kälter es ist, desto weniger Stöße reichen aus.
+    variablen:
+      - { s: 'f', name: 'Anteil der Stöße mit genug Energie' }
+      - { s: 'E_a', name: 'Aktivierungsenergie', einheit: 'kJ/mol', key: Ea, wert: 50 }
+      - { s: 'R', name: 'Gaskonstante, 8,314', einheit: 'J/(mol·K)' }
+      - { s: 'T', name: 'Temperatur', einheit: 'K', key: T, wert: 300 }
+    rechner: { ausdruck: 'exp(-Ea*1000/(R*T))', s: 'f', einheit: 'als Anteil' }
+    gueltig: 'Für Energie entlang der Stoßlinie zwischen Gasteilchen. Die gemessene Aktivierungsenergie ist über die Temperaturabhängigkeit definiert: $E_a = R T^2 \, \frac{\mathrm{d}\ln k}{\mathrm{d}T}$. Sie stimmt nur ungefähr mit der Höhe des Bergs überein.'
+    beispiel: 'Bei 50 kJ/mol und 300 K sind es $2 \cdot 10^{-9}$, also zwei von einer Milliarde Stößen.'
+  - id: aktivierungsenergie-rueckreaktion
+    name: Schwelle der Rückreaktion
+    latex: 'E_{a,\mathrm{rück}} = E_a - \Delta H'
+    aussage: Zurück muss die Reaktion denselben Berg von der anderen Seite hinauf.
+    variablen:
+      - { s: 'E_{a,\mathrm{rück}}', name: 'Aktivierungsenergie der Rückreaktion', einheit: 'kJ/mol' }
+      - { s: 'E_a', name: 'Aktivierungsenergie der Hinreaktion', einheit: 'kJ/mol', key: Ea, wert: 80 }
+      - { s: '\Delta H', name: 'Reaktionsenthalpie, bei exothermen Reaktionen negativ', einheit: 'kJ/mol', key: dH, wert: -60 }
+    rechner: { ausdruck: 'Ea-dH', s: 'E_{a,\mathrm{rück}}', einheit: 'kJ/mol' }
+    gueltig: Für einen einzelnen Reaktionsschritt, der in beide Richtungen über denselben Übergangszustand läuft.
+    beispiel: 'Mit $E_a = 80$ und $\Delta H = -60$ braucht die Rückreaktion 140 kJ/mol.'
+fehler:
+  - { falsch: 'Eine exotherme Reaktion startet von selbst.', richtig: 'Exotherm sagt nur, dass am Ende Wärme frei wird. Die Hürde am Anfang kann trotzdem hoch sein.' }
+  - { falsch: 'Ein Katalysator liefert Energie.', richtig: 'Er liefert keine Energie, sondern einen Weg mit niedrigerer Schwelle.' }
+  - { falsch: 'Mit Katalysator entsteht am Ende mehr Produkt.', richtig: 'Im Gleichgewicht liegt genau so viel vor wie ohne ihn. Es wird nur schneller erreicht.' }
+versuche:
+  - { titel: 'Kalt und hoher Berg', auftrag: 'Sieh dir den Anteil energiereicher Stöße an. Wie klein ist er?', werte: { Ea: 80, dH: -60, T: 300 }, beobachtung: 'Etwa $10^{-14}$. Das ist ein einziger Stoß unter hundert Billionen. Ohne Anstoß merkt man von der Reaktion nichts.' }
+  - { titel: 'Katalysator an', auftrag: 'Vergleiche den Berg mit und ohne Katalysator. Was bleibt gleich?', werte: { Ea: 80, dH: -60, T: 300, kat: true, senk: 30 }, beobachtung: 'Start, Ziel und $\Delta H$ bleiben gleich. Nur der Gipfel sinkt auf 50 kJ/mol, und das genügt für den Faktor von rund 170 000.' }
+  - { titel: 'Endotherm', auftrag: 'Was ist an diesem Diagramm anders?', werte: { Ea: 100, dH: 60, T: 600 }, beobachtung: 'Die Produkte liegen höher als die Ausgangsstoffe. Für den Rückweg reichen 40 kJ/mol.' }
+  - { titel: 'Im Teilchenbild', sim: kollision, auftrag: 'Schalte den Katalysator aus und wieder ein und setze jeweils zurück. Wie schnell steigt die Kurve?', werte: { T: 300, Ea: 5, kat: true }, beobachtung: 'Mit Katalysator steigt sie viel steiler. Der erwartete Anteil erfolgreicher Stöße wächst von 0,67 auf 6,4 Prozent.' }
+quiz:
+  - frage: 'Warum entzündet sich Papier an der Luft nicht von allein?'
+    grad: 1
+    antworten: [{ t: 'Die Aktivierungsenergie ist zu hoch', richtig: true, weil: 'Bei Raumtemperatur hat fast kein Teilchen genug Energie.' }, { t: 'Die Reaktion ist endotherm', weil: 'Papier gibt beim Brennen Wärme ab, sie ist exotherm.' }, { t: 'In der Luft fehlt Sauerstoff', weil: 'Rund 21 Prozent der Luft sind Sauerstoff.' }]
+  - frage: 'Was ändert ein Katalysator nicht?'
+    grad: 2
+    antworten: [{ t: 'Die Reaktionsenthalpie', richtig: true, weil: 'Ausgangsstoffe und Produkte liegen so hoch wie vorher.' }, { t: 'Die Aktivierungsenergie', weil: 'Genau die senkt er.' }, { t: 'Den Reaktionsweg', weil: 'Er öffnet einen anderen Weg.' }, { t: 'Die Geschwindigkeit', weil: 'Die Reaktion wird schneller, das ist ja der Zweck.' }]
+  - frage: 'Hinreaktion: $E_a = 75$ kJ/mol, $\Delta H = -40$ kJ/mol. Wie groß ist die Schwelle der Rückreaktion?'
+    grad: 2
+    ergebnis: 115
+    einheit: kJ/mol
+    weil: '$75 - (-40) = 115$. Zurück ist der Berg höher.'
+  - frage: 'Ohne Katalysator läuft eine Reaktion über 80 kJ/mol, mit ihm über 60 kJ/mol. Um welchen Faktor steigt der Boltzmann-Faktor bei 300 K?'
+    grad: 3
+    ergebnis: 3040
+    einheit: '-fach'
+    toleranz: 0.05
+    weil: '$e^{20000/(8{,}314 \cdot 300)} = e^{8{,}02} \approx 3\,040$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 12: Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: activation energy', url: 'https://goldbook.iupac.org/terms/view/A00102', hinweis: 'Definition über die Temperaturabhängigkeit.' }
+  - { titel: 'IUPAC Gold Book: catalyst', url: 'https://goldbook.iupac.org/terms/view/C00876' }
+verbindungen: [{ zu: reaktionsgeschwindigkeit, warum: 'Die Höhe des Bergs bestimmt das Tempo.' }, { zu: reaktionsablauf, warum: 'Was oben auf dem Berg mit den Bindungen passiert.' }, { zu: gleichgewicht, warum: 'Der Katalysator ändert die Lage nicht.' }, { zu: gibbs-energie, warum: 'Freiwillig heißt nicht schnell.' }]

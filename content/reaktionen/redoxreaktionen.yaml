@@ -1,0 +1,84 @@
+id: redoxreaktionen
+titel: Redoxreaktionen
+bereich: reaktionen
+grad: 2
+teaser: Tauch ein Metall in eine Salzlösung und finde heraus, wer wem die Elektronen abnimmt.
+stichworte: [Redox, Oxidation, Reduktion, Elektronenübertragung, Oxidationszahl, Oxidationsmittel, Reduktionsmittel, Spannungsreihe, edel, unedel, Hochofen]
+fragen: ['Was ist eine Oxidation?', 'Was ist der Unterschied zwischen Oxidation und Reduktion?', 'Warum löst sich Zink in Kupfersulfat auf?', 'Wie bestimme ich Oxidationszahlen?', 'Warum rostet Gold nicht?']
+simulationen: [{ id: spannungsreihe, titel: 'Metall in Salzlösung' }, { id: reaktion, titel: 'Reaktion Schritt für Schritt' }]
+was: |
+  Ein Zinkstab steht in blauer Kupfersulfatlösung. Nach kurzer Zeit überzieht er sich rotbraun, und das Blau verblasst. Zink gibt Elektronen ab, Kupfer-Ionen nehmen sie auf. Reaktionen, bei denen Elektronen den Besitzer wechseln, heißen Redoxreaktionen. Probier andere Paare aus.
+warum: |
+  Manche Metalle halten ihre Elektronen fest, andere geben sie leicht her. Metalle wie Zink und Magnesium geben sie leicht ab. Man nennt sie **unedel**. Silber und Gold sind **edel**.
+  - **Oxidation:** Ein Teilchen gibt Elektronen ab.
+  - **Reduktion:** Ein Teilchen nimmt Elektronen auf.
+  Eines geht nie ohne das andere. Die Elektronen müssen ja irgendwo hin. Deshalb heißt das Ganze Red-ox-Reaktion.
+vorstellung: |
+  Stell dir eine Treppe vor, auf der die Metalle sitzen, unedle oben, edle unten. Elektronen rollen wie Bälle nur abwärts. Zink sitzt höher als Kupfer, also rollen seine Elektronen zu den Kupfer-Ionen. Von selbst rollt kein Ball nach oben.
+  Eine Merkhilfe: **Oxi**dation heißt **ab**geben, **Red**uktion heißt aufnehmen. Bei der Reduktion wird die Ladung kleiner, sie wird reduziert.
+alltag: |
+  - Jede Verbrennung ist eine Redoxreaktion. Auch die Atmung in deinen Zellen gehört dazu.
+  - In [Batterien](thema:batterien-akkus) fließen die Elektronen durch ein Kabel, bevor sie ankommen.
+  - Im Hochofen nimmt Kohlenstoffmonoxid dem Eisenerz den Sauerstoff ab. Übrig bleibt Eisen.
+  - Silberbesteck läuft schwarz an, weil Silber mit Schwefelverbindungen reagiert.
+wissenschaft: |
+  Früher hieß Oxidation „Aufnahme von Sauerstoff“. Das ist nur ein Sonderfall. Allgemein zählt, dass die **Oxidationszahl** steigt. Sie ist die Ladung, die ein Atom hätte, wenn man jede Bindung ganz dem elektronegativeren Partner zuschlägt. Sie ist eine Rechenhilfe und keine echte Ladung.
+  Man teilt die Reaktion in zwei **Halbgleichungen**: $\mathrm{Zn \rightarrow Zn^{2+} + 2\,e^-}$ und $\mathrm{Cu^{2+} + 2\,e^- \rightarrow Cu}$. Die Elektronenzahlen müssen übereinstimmen, notfalls vervielfacht man eine Halbgleichung.
+  Der Stoff, der Elektronen abgibt, ist das **Reduktionsmittel**. Er wird selbst oxidiert. Wohin die Elektronen wollen, sagen die [Standardpotenziale](thema:elektrodenpotenziale): Sie fließen zum Paar mit dem höheren Wert.
+formeln:
+  - id: oxidationszahl-summe
+    name: Summe der Oxidationszahlen
+    latex: '\sum_i N_i \cdot \mathrm{OZ}_i = q'
+    aussage: Alle Oxidationszahlen zusammen ergeben die Ladung des Teilchens. So findest du die fehlende Zahl.
+    variablen:
+      - { s: 'q', name: 'Ladung des Teilchens', key: q, wert: -1 }
+      - { s: 'S', name: 'Summe der bekannten Oxidationszahlen', key: s, wert: -8 }
+      - { s: 'N', name: 'Anzahl der Atome des gesuchten Elements', key: n, wert: 1 }
+      - { s: '\mathrm{OZ}', name: 'Gesuchte Oxidationszahl' }
+    rechner: { ausdruck: '(q-s)/n', s: '\mathrm{OZ}', einheit: 'ohne Einheit' }
+    gueltig: 'Immer, denn so sind Oxidationszahlen festgelegt. In Verbindungen hat O meist $-2$ und H meist $+1$. Ausnahmen sind Peroxide ($-1$) und Metallhydride ($-1$).'
+    beispiel: 'Permanganat $\mathrm{MnO_4^-}$: Vier O ergeben $-8$, die Ladung ist $-1$. Also hat Mangan $+7$.'
+  - id: redox-potenzialdifferenz
+    name: Läuft die Reaktion von selbst?
+    latex: '\Delta E^\circ = E^\circ_\mathrm{Aufnahme} - E^\circ_\mathrm{Abgabe}'
+    aussage: Ist die Differenz positiv, läuft die Reaktion unter Standardbedingungen freiwillig.
+    variablen:
+      - { s: '\Delta E^\circ', name: 'Differenz der Standardpotenziale', einheit: 'V' }
+      - { s: 'E^\circ_\mathrm{Aufnahme}', name: 'Potenzial des Paars, das Elektronen aufnimmt', einheit: 'V', key: a, wert: 0.342 }
+      - { s: 'E^\circ_\mathrm{Abgabe}', name: 'Potenzial des Paars, das Elektronen abgibt', einheit: 'V', key: b, wert: -0.762 }
+    rechner: { ausdruck: 'a-b', s: '\Delta E^\circ', einheit: 'V' }
+    gueltig: Bei 25 °C und 1 mol/L, streng genommen bei Aktivität 1. Für andere Konzentrationen braucht man die Nernst-Gleichung. Über das Tempo sagt der Wert nichts.
+    beispiel: 'Zink und Kupfer-Ionen: $0{,}342 - (-0{,}762) = 1{,}10$ V.'
+fehler:
+  - { falsch: 'Eine Oxidation braucht immer Sauerstoff.', richtig: 'Entscheidend ist die Abgabe von Elektronen. Natrium wird auch von Chlor oxidiert.' }
+  - { falsch: 'Das Oxidationsmittel wird oxidiert.', richtig: 'Es oxidiert den anderen Stoff und wird dabei selbst reduziert.' }
+  - { falsch: 'In CO₂ hat Kohlenstoff die Ladung 4+.', richtig: 'Die Oxidationszahl ist $+4$, eine gedachte Ladung. Tatsächlich sind die Elektronen nur verschoben.' }
+gefahr: Viele Schwermetallsalze sind gesundheitsschädlich und schaden Gewässern. Kupfersulfat gehört nicht in den Abfluss.
+versuche:
+  - { titel: 'Zink in Kupferlösung', auftrag: 'Was passiert mit dem Stab und mit der Farbe der Lösung?', werte: { metall: Zn, loesung: Cu }, beobachtung: 'Kupfer setzt sich am Stab ab, Zink geht als $\mathrm{Zn^{2+}}$ in Lösung. Das Blau verschwindet nach und nach.' }
+  - { titel: 'Umgekehrt', auftrag: 'Jetzt steht Kupfer in Zinklösung. Reagiert es?', werte: { metall: Cu, loesung: Zn }, beobachtung: 'Nein. Kupfer ist edler und gibt seine Elektronen nicht an Zink-Ionen ab.' }
+  - { titel: 'Silberbaum', auftrag: 'Wie viele Silber-Ionen braucht ein Kupferatom?', werte: { metall: Cu, loesung: Ag }, beobachtung: 'Zwei. Kupfer gibt zwei Elektronen ab, jedes Silber-Ion nimmt nur eines auf.' }
+  - { titel: 'Rost als Redoxreaktion', sim: reaktion, auftrag: 'Such den Schritt, in dem Eisen zum ersten Mal Elektronen abgibt.', werte: { reaktion: rost, schritt: 1 }, beobachtung: 'Gleich im ersten Schritt: Vier Eisenatome werden zu $\mathrm{Fe^{2+}}$. Acht Elektronen gehen an zwei Sauerstoffmoleküle.' }
+quiz:
+  - frage: 'Was passiert bei einer Oxidation?'
+    grad: 1
+    antworten: [{ t: 'Ein Teilchen gibt Elektronen ab', richtig: true, weil: 'Seine Oxidationszahl steigt dabei.' }, { t: 'Ein Teilchen nimmt Elektronen auf', weil: 'Das ist die Reduktion.' }, { t: 'Ein Teilchen gibt Protonen ab', weil: 'Das ist eine Säure-Base-Reaktion.' }]
+  - frage: 'Ein Eisennagel steht in Kupfersulfatlösung. Was geschieht?'
+    grad: 1
+    antworten: [{ t: 'Der Nagel überzieht sich mit Kupfer', richtig: true, weil: 'Eisen ist unedler und gibt Elektronen an die Kupfer-Ionen ab.' }, { t: 'Es passiert nichts', weil: 'Das wäre so bei einem Metall, das edler ist als Kupfer, etwa Silber.' }, { t: 'Eisen-Ionen werden zu Eisen', weil: 'Am Anfang sind gar keine Eisen-Ionen da.' }]
+  - frage: 'Welche Oxidationszahl hat Schwefel in $\mathrm{H_2SO_4}$?'
+    grad: 2
+    ergebnis: 6
+    einheit: als positive Zahl
+    toleranz: 0.001
+    weil: 'Zwei H ergeben $+2$, vier O ergeben $-8$. Damit die Summe null ist, braucht Schwefel $+6$.'
+  - frage: 'Aluminium gibt 3 Elektronen ab, ein $\mathrm{Cu^{2+}}$ nimmt 2 auf. Wie viele Elektronen fließen in der kleinsten ausgeglichenen Gleichung?'
+    grad: 3
+    ergebnis: 6
+    einheit: Elektronen
+    toleranz: 0.001
+    weil: 'Das kleinste gemeinsame Vielfache von 3 und 2 ist 6: $\mathrm{2\,Al + 3\,Cu^{2+} \rightarrow 2\,Al^{3+} + 3\,Cu}$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 17: Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: oxidation', url: 'https://goldbook.iupac.org/terms/view/O04362' }
+verbindungen: [{ zu: galvanische-zelle, warum: 'Dieselbe Reaktion, aber die Elektronen gehen durchs Kabel.' }, { zu: elektrodenpotenziale, warum: 'Zahlen dafür, wie edel ein Metall ist.' }, { zu: korrosion, warum: 'Rost ist eine unerwünschte Oxidation.' }, { zu: saeuren-und-basen, warum: 'Dort wechseln Protonen statt Elektronen den Besitzer.' }]

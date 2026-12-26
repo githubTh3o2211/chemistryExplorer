@@ -1,0 +1,79 @@
+id: stoffmenge
+titel: Stoffmenge und Mol
+bereich: berechnungen
+grad: 1
+teaser: Leg ein Mol Wasser, Gold oder Gas auf die Waage und staune, wie verschieden groß es ist.
+stichworte: [Mol, Stoffmenge, Avogadro, Avogadro-Konstante, molare Masse, Teilchenzahl, Atommasse, Gramm, umrechnen, n = m/M]
+fragen: ['Was ist ein Mol?', 'Wie viele Moleküle sind in einem Glas Wasser?', 'Wie rechnet man Gramm in Mol um?', 'Wie groß ist die Avogadro-Zahl?']
+personen: [{ name: 'Amedeo Avogadro', rolle: 'Vermutete 1811, dass gleiche Gasvolumen gleich viele Teilchen enthalten.' }]
+simulationen: [{ id: stoffmenge, titel: 'Mol auf der Waage' }]
+was: |
+  Atome sind viel zu klein, um sie einzeln zu zählen. Darum zählt man sie in Paketen. So ein Paket heißt **Mol** und enthält etwa 602 Trilliarden Teilchen. Leg verschiedene Stoffe auf die Waage: Ein Mol ist immer gleich viele Teilchen, aber nicht gleich schwer.
+warum: |
+  Bei einer Reaktion treffen einzelne Teilchen aufeinander. Es kommt also darauf an, **wie viele** da sind. Eine Waage zeigt aber nur Gramm.
+  Das Mol verbindet beides. Es ist so gewählt, dass du nur ins Periodensystem schauen musst: Ein Kohlenstoffatom wiegt etwa 12 u, ein Mol Kohlenstoff wiegt etwa 12 Gramm. Dieser Wert heißt **molare Masse**.
+  Teilst du die Masse durch die molare Masse, hast du die Stoffmenge. Den Weg dazu zeigt dir der [Stoffmengen-Rechner](rechner:stoffmenge).
+vorstellung: |
+  Ein Mol ist wie ein Dutzend, nur viel größer. Ein Dutzend Eier und ein Dutzend Melonen sind gleich viele Stück, wiegen aber ganz verschieden.
+  In der Bank zählt man Münzen auch nicht einzeln, man wiegt sie. Weiß man, was eine Münze wiegt, kennt man die Anzahl. Genau so machst du es mit Atomen.
+alltag: |
+  - Ein Glas mit 200 mL Wasser enthält rund 11 Mol. Das sind etwa 6,7 Quadrillionen Moleküle.
+  - Ein Würfelzucker mit 3 Gramm enthält knapp 0,009 Mol Zucker, also immer noch gut fünf Trilliarden Moleküle.
+  - In der Medizin stehen Blutwerte oft in Millimol pro Liter, zum Beispiel der Blutzucker.
+wissenschaft: |
+  Das Mol ist eine Basiseinheit im Internationalen Einheitensystem. Seit 2019 ist es über eine feste Zahl definiert: Ein Mol enthält genau $6{,}022\,140\,76 \cdot 10^{23}$ Einzelteilchen. Vorher war es an 12 g Kohlenstoff-12 geknüpft.
+  Seitdem ist die molare Masse von Kohlenstoff-12 streng genommen nicht mehr exakt 12 g/mol, sondern ein Messwert. Die Abweichung ist kleiner als ein Milliardstel und spielt beim Rechnen keine Rolle.
+  Zur Stoffmenge gehört immer die Angabe, welche Teilchen gemeint sind. Ein Mol $\mathrm{O_2}$ enthält zwei Mol Sauerstoffatome. Bei Salzen zählt man Formeleinheiten, denn NaCl besteht nicht aus Molekülen.
+formeln:
+  - id: stoffmenge-masse
+    name: Stoffmenge aus der Masse
+    latex: 'n = \frac{m}{M}'
+    aussage: Masse geteilt durch molare Masse ergibt die Stoffmenge.
+    variablen: [{ s: 'n', name: 'Stoffmenge', einheit: 'mol' }, { s: 'm', name: 'Masse', einheit: 'g', key: m, wert: 200 }, { s: 'M', name: 'Molare Masse, hier Wasser', einheit: 'g/mol', key: M, wert: 18.015 }]
+    rechner: { ausdruck: 'm/M', s: 'n', einheit: 'mol' }
+    gueltig: Für jeden reinen Stoff, egal ob fest, flüssig oder gasförmig. Bei Gemischen rechnest du jeden Stoff einzeln.
+    beispiel: '200 g Wasser sind $200 / 18{,}015 \approx 11{,}1\ \mathrm{mol}$.'
+  - id: stoffmenge-teilchen
+    name: Anzahl der Teilchen
+    latex: 'N = n \cdot N_A'
+    aussage: Die Avogadro-Konstante rechnet Mol in eine Anzahl um.
+    variablen: [{ s: 'N', name: 'Anzahl der Teilchen' }, { s: 'n', name: 'Stoffmenge', einheit: 'mol', key: n, wert: 11.1 }, { s: 'N_A', name: 'Avogadro-Konstante', einheit: '1/mol' }]
+    rechner: { ausdruck: 'n*NA', s: 'N', einheit: 'Teilchen' }
+    gueltig: Immer. Der Zahlenwert der Avogadro-Konstante ist seit 2019 exakt festgelegt.
+    beispiel: 'In einem Glas Wasser sind es $11{,}1 \cdot 6{,}022 \cdot 10^{23} \approx 6{,}7 \cdot 10^{24}$ Moleküle.'
+fehler:
+  - { falsch: 'Ein Mol eines Stoffs wiegt immer gleich viel.', richtig: 'Es sind gleich viele Teilchen. Ein Mol Wasserstoffgas wiegt 2 Gramm, ein Mol Gold 197 Gramm.' }
+  - { falsch: 'Mol ist die Abkürzung für Molekül.', richtig: 'Mol ist eine Mengeneinheit. Man kann auch Atome, Ionen oder Elektronen in Mol zählen.' }
+  - { falsch: 'Ein Mol Sauerstoff wiegt 16 Gramm.', richtig: 'Das gilt für Sauerstoffatome. Sauerstoffgas besteht aus O₂ und wiegt 32 Gramm je Mol.' }
+versuche:
+  - { titel: 'Ein Mol Wasser', auftrag: 'Wie groß ist ein Mol Wasser? Schätze zuerst.', werte: { stoff: 'wasser', n: 1 }, beobachtung: 'Es sind nur 18 Gramm, also ein großer Schluck. Darin stecken trotzdem 602 Trilliarden Moleküle.' }
+  - { titel: 'Schwer und klein', auftrag: 'Vergleiche ein Mol Gold mit einem Mol Wasser: Masse und Volumen.', werte: { stoff: 'gold', n: 1 }, beobachtung: 'Gold wiegt 197 Gramm, braucht aber nur gut 10 Milliliter. Es sind genauso viele Teilchen wie beim Wasser.' }
+  - { titel: 'Ein Mol Gas', auftrag: 'Wie viel Platz braucht ein Mol Kohlenstoffdioxid? Schalte danach auf Wasserstoff um.', werte: { stoff: 'co2', n: 1 }, beobachtung: 'Beide füllen 22,4 Liter, obwohl Kohlenstoffdioxid 22-mal so schwer ist. Bei Gasen bestimmt fast nur die Anzahl das Volumen.' }
+  - { titel: 'Zucker abwiegen', auftrag: 'Wie viel Gramm sind 0,1 Mol Haushaltszucker?', werte: { stoff: 'zucker', n: 0.1 }, beobachtung: 'Etwa 34 Gramm. Ein Zuckermolekül hat 45 Atome und ist deshalb schwer.' }
+quiz:
+  - frage: Was haben ein Mol Eisen und ein Mol Kohlenstoff gemeinsam?
+    grad: 1
+    antworten: [{ t: 'Die Anzahl der Atome', richtig: true, weil: 'Ein Mol sind immer etwa $6{,}022 \cdot 10^{23}$ Teilchen.' }, { t: 'Die Masse', weil: 'Ein Eisenatom ist fast fünfmal so schwer wie ein Kohlenstoffatom, also auch das Mol.' }, { t: 'Das Volumen', weil: 'Das Volumen hängt von Atomgröße und Dichte ab und ist verschieden.' }]
+  - frage: Wie viel Mol sind 88 g Kohlenstoffdioxid? (M = 44 g/mol)
+    grad: 1
+    ergebnis: 2
+    einheit: mol
+    weil: '$n = m/M = 88 / 44 = 2\ \mathrm{mol}$.'
+  - frage: Wie viel Gramm wiegen 0,5 mol Kochsalz? (M = 58,44 g/mol)
+    grad: 2
+    ergebnis: 29.22
+    einheit: g
+    weil: '$m = n \cdot M = 0{,}5 \cdot 58{,}44 = 29{,}2\ \mathrm{g}$.'
+  - frage: Wie viele Mol Sauerstoffatome stecken in 3 mol Kohlenstoffdioxid?
+    grad: 2
+    antworten: [{ t: '6 mol', richtig: true, weil: 'Jedes Molekül CO₂ enthält zwei Sauerstoffatome.' }, { t: '3 mol', weil: 'So viele Mol Kohlenstoffatome sind es. Sauerstoff kommt im Molekül doppelt vor.' }, { t: '9 mol', weil: 'Das sind alle Atome zusammen, also auch der Kohlenstoff.' }]
+  - frage: 'Wie viel Gramm wiegt ein einzelnes Goldatom? Gib das Ergebnis in $10^{-22}\ \mathrm{g}$ an. (M = 197 g/mol)'
+    grad: 3
+    ergebnis: 3.27
+    einheit: '$10^{-22}$ g'
+    weil: '$m = M / N_A = 197 / (6{,}022 \cdot 10^{23}) = 3{,}27 \cdot 10^{-22}\ \mathrm{g}$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 3: Composition of Substances and Solutions', url: 'https://openstax.org/books/chemistry-2e/pages/3-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST, Naturkonstanten', url: 'https://physics.nist.gov/cuu/Constants/', hinweis: 'Wert der Avogadro-Konstante.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition des Mols.' }
+verbindungen: [{ zu: konzentration, warum: 'Mol pro Liter beschreibt Lösungen.' }, { zu: stoechiometrie, warum: 'Mit Mol rechnet man ganze Reaktionen durch.' }, { zu: gasvolumen, warum: 'Ein Mol Gas hat fast immer dasselbe Volumen.' }, { zu: isotope, warum: 'Sie erklären, warum molare Massen selten glatte Zahlen sind.' }]

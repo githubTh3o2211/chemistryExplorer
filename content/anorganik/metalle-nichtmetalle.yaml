@@ -1,0 +1,81 @@
+id: metalle-nichtmetalle
+titel: Metalle und Nichtmetalle
+bereich: anorganik
+grad: 1
+teaser: Biege ein Metall, zerbrich ein Salz und finde heraus, woran das liegt.
+stichworte: [Metall, Nichtmetall, Halbmetall, Legierung, Leitfähigkeit, Glanz, verformbar, Eisen, Kupfer, Gold, Silicium, Stahl, Bronze, Halbleiter, Karat, Widerstand]
+fragen: ['Warum leiten Metalle Strom?', 'Warum fühlt sich Metall kalt an?', 'Was bedeutet 18 Karat?', 'Was ist eine Legierung?']
+simulationen: [{ id: metallbindung, titel: 'Metall unter Druck' }, { id: trends, titel: 'Eigenschaften vergleichen' }]
+was: |
+  Rund vier Fünftel aller Elemente sind Metalle. Sie glänzen, leiten Strom und lassen sich biegen. Nichtmetalle können das meist nicht. Verschiebe die Schichten im Modell und lege eine Spannung an, dann siehst du den Grund.
+warum: |
+  Metallatome halten ihre Außenelektronen nur locker fest. Im Metall geben sie diese an alle ab. Zwischen den positiven Atomrümpfen bewegen sich die Elektronen frei. Das erklärt gleich mehrere Eigenschaften:
+  - **Strom:** Bewegliche Elektronen können fließen.
+  - **Wärme:** Sie tragen auch Energie schnell weiter.
+  - **Verformbarkeit:** Verschieben sich Schichten, halten die Elektronen das Metall weiter zusammen.
+  - **Glanz:** Die Elektronen werfen Licht zurück.
+  Nichtmetalle halten ihre Elektronen fest oder teilen sie in Atombindungen. Dann ist kein Elektron frei.
+vorstellung: |
+  Stell dir Murmeln in einer Schüssel mit Honig vor. Der Honig hält alles zusammen, auch wenn du die Murmeln verschiebst. So wirken die Elektronen im Metall. Ein Salz ist eher wie ein Schachbrett aus Magneten: Verschiebst du eine Reihe um ein Feld, stoßen sich alle ab.
+  Honig ist zäh, Elektronen sind es nicht. Das Bild erklärt nur den Zusammenhalt.
+alltag: |
+  - Kabel sind aus [Kupfer](element:Cu), Überlandleitungen meist aus leichtem [Aluminium](element:Al).
+  - Metall fühlt sich kälter an als Holz mit derselben Temperatur, weil es die Wärme deiner Hand schnell wegleitet.
+  - Reine Metalle sind oft weich. Mischungen, die **Legierungen**, sind härter: Stahl, Bronze, Messing.
+  - [Silicium](element:Si) ist ein Halbmetall und steckt in jedem Computerchip.
+  - Nichtmetalle sind lebenswichtig: Sauerstoff, Stickstoff, Kohlenstoff und Wasserstoff machen den größten Teil deines Körpers aus.
+wissenschaft: |
+  Metalle stehen links und in der Mitte des Periodensystems, Nichtmetalle rechts oben, dazu kommt Wasserstoff. Dazwischen liegen Halbmetalle. Metalle haben niedrige [Ionisierungsenergien](thema:periodentrends) und kleine Elektronegativität. Sie bilden positive Ionen und meist basische Oxide.
+  Das Modell vom **Elektronengas** erklärt viel, aber nicht alles. Genauer ist das **Bändermodell**: Aus sehr vielen Atomorbitalen entstehen dichte Energiebänder. Im Metall ist das oberste Band nur teilweise besetzt oder überlappt mit dem nächsten. In einem Nichtleiter trennt eine große **Bandlücke** volle und leere Zustände. Bei Halbleitern ist sie klein, bei Silicium etwa 1,1 eV.
+  Daraus folgt ein wichtiger Unterschied: Beim Erwärmen leiten Metalle schlechter, weil das schwingende Gitter die Elektronen streut. Halbleiter leiten besser, weil mehr Elektronen die Lücke überwinden.
+  In Legierungen stören Fremdatome das Gleiten der Schichten. Das macht sie härter.
+formeln:
+  - id: metall-widerstand
+    name: Widerstand und Temperatur
+    latex: 'R = R_{20}\,\bigl(1 + \alpha\,(\vartheta - 20\ ^\circ\mathrm{C})\bigr)'
+    aussage: 'Je wärmer ein Metall, desto größer ist sein Widerstand.'
+    variablen: [{ s: 'R', name: 'Widerstand bei der Temperatur $\vartheta$', einheit: '$\Omega$' }, { s: 'R_{20}', name: 'Widerstand bei 20 °C', einheit: '$\Omega$', key: R20, wert: 10 }, { s: '\alpha', name: 'Temperaturkoeffizient, hier Kupfer', einheit: '1/K', key: al, wert: 0.0039 }, { s: '\vartheta', name: 'Temperatur', einheit: '°C', key: t, wert: 100 }]
+    rechner: { ausdruck: 'R20*(1+al*(t-20))', s: 'R', einheit: '$\Omega$' }
+    gueltig: 'Näherung für reine Metalle, solange die Temperatur nicht zu weit von 20 °C abweicht. Bei sehr tiefen Temperaturen gilt sie nicht.'
+    beispiel: 'Eine Kupferspule mit 10 Ω hat bei 100 °C etwa 13,1 Ω.'
+  - id: karat
+    name: Goldgehalt aus Karat
+    latex: 'w(\mathrm{Au}) = \frac{k}{24} \cdot 100\ \%'
+    aussage: 'Karat gibt an, wie viele von 24 Gewichtsteilen Gold sind.'
+    variablen: [{ s: 'w(\mathrm{Au})', name: 'Massenanteil an Gold', einheit: '%' }, { s: 'k', name: 'Karat der Legierung', key: k, wert: 18 }]
+    rechner: { ausdruck: 'k/24*100', s: 'w(\mathrm{Au})', einheit: '%' }
+    gueltig: 'Für Goldlegierungen. Bei Edelsteinen ist Karat eine Masse: 1 Karat sind 0,2 g.'
+    beispiel: '18 Karat sind 75 % Gold. Auf dem Ring steht dann 750.'
+fehler:
+  - { falsch: 'Alle Metalle sind fest und hart.', richtig: '[Quecksilber](element:Hg) ist bei Zimmertemperatur flüssig. Natrium lässt sich mit dem Messer schneiden.' }
+  - { falsch: 'Alle Metalle sind magnetisch.', richtig: 'Bei Zimmertemperatur zieht ein Magnet von den reinen Metallen praktisch nur Eisen, Cobalt und Nickel kräftig an.' }
+  - { falsch: 'Eine Legierung ist eine chemische Verbindung mit fester Formel.', richtig: 'Die meisten Legierungen sind Mischungen. Ihr Verhältnis lässt sich in weiten Grenzen ändern.' }
+gefahr: 'Blei, Quecksilber und Cadmium sind giftig. Alkalimetalle wie Natrium reagieren heftig mit Wasser, dabei kann sich der entstehende Wasserstoff entzünden.'
+versuche:
+  - { titel: 'Metall verschieben', auftrag: 'Schieb die obere Hälfte des Metalls um einen ganzen Platz weiter.', werte: { stoff: 'metall', schub: 1 }, beobachtung: 'Das Metall verformt sich, bleibt aber ganz. Die Elektronen umgeben die Ionen an jedem Platz.' }
+  - { titel: 'Dasselbe mit Salz', auftrag: 'Verschiebe den Salzkristall um einen Platz.', werte: { stoff: 'salz', schub: 1 }, beobachtung: 'Nun stehen sich gleiche Ladungen gegenüber und stoßen sich ab. Der Kristall spaltet sich. Deshalb sind Salze spröde.' }
+  - { titel: 'Strom im heißen Draht', auftrag: 'Leg eine Spannung an und erhöhe dann die Temperatur auf 900 K. Wie bewegen sich die Elektronen?', werte: { stoff: 'metall', U: 2, T: 300 }, beobachtung: 'Die Ionen schwingen stärker, und die Elektronen driften langsamer zum Pluspol. Der Widerstand steigt.' }
+  - { titel: 'Rekord beim Schmelzpunkt', sim: trends, auftrag: 'Such unter den Metallen das mit dem höchsten Schmelzpunkt.', werte: { groesse: 'schmelz', ausschnitt: 'alle', z: 74 }, beobachtung: 'Es ist Wolfram mit 3695 K. Nur das Nichtmetall Kohlenstoff liegt noch höher.' }
+quiz:
+  - frage: Warum leiten Metalle elektrischen Strom?
+    grad: 1
+    antworten: [{ t: 'Sie enthalten frei bewegliche Elektronen.', richtig: true, weil: 'Schon eine kleine Spannung setzt sie in eine Richtung in Bewegung.' }, { t: 'Ihre Ionen wandern durch das Metall.', weil: 'Die Ionen bleiben an ihrem Platz und schwingen nur. Wandernde Ionen gibt es in Salzlösungen.' }, { t: 'Sie sind besonders schwer.', weil: 'Die Dichte spielt keine Rolle. Leichtes Aluminium leitet besser als schweres Blei.' }]
+  - frage: Ein Ring hat 14 Karat. Wie viel Prozent Gold enthält er?
+    grad: 1
+    ergebnis: 58.3
+    einheit: '%'
+    weil: '$14/24 \cdot 100 = 58{,}3$. Auf dem Ring steht 585.'
+  - frage: Was passiert mit der Leitfähigkeit beim Erwärmen?
+    grad: 3
+    antworten: [{ t: 'Bei Metallen sinkt sie, bei Halbleitern steigt sie.', richtig: true, weil: 'Im Metall stört das schwingende Gitter. Im Halbleiter kommen neue bewegliche Elektronen dazu.' }, { t: 'Sie steigt bei beiden.', weil: 'Bei Metallen ist die Zahl der freien Elektronen fast gleich, sie werden nur öfter gestreut.' }, { t: 'Sie sinkt bei beiden.', weil: 'Im Halbleiter überwiegt der Zuwachs an beweglichen Elektronen.' }]
+  - frage: Eine Kupferspule hat bei 20 °C einen Widerstand von 50 Ω. Welchen hat sie bei 70 °C, wenn $\alpha = 0{,}0039$ pro Kelvin ist?
+    grad: 2
+    ergebnis: 59.75
+    einheit: Ω
+    toleranz: 0.01
+    weil: '$50 \cdot (1 + 0{,}0039 \cdot 50) = 59{,}75$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 18.1: Periodicity', url: 'https://openstax.org/books/chemistry-2e/pages/18-1-periodicity', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 10.5: The Solid State of Matter', url: 'https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter', hinweis: 'Metalle im Vergleich zu anderen Feststoffen.' }
+  - { titel: 'PubChem, Periodic Table of Elements', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/', hinweis: 'Messwerte zu allen Elementen.' }
+verbindungen: [{ zu: metallbindung, warum: 'Die Bindung hinter den Eigenschaften.' }, { zu: periodentrends, warum: 'Wo im Periodensystem die Grenze verläuft.' }, { zu: korrosion, warum: 'Warum viele Metalle rosten oder anlaufen.' }, { zu: oxide-hydroxide, warum: 'Metalle und Nichtmetalle bilden verschiedene Oxide.' }]

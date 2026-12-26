@@ -1,0 +1,86 @@
+id: aromaten
+titel: Aromaten
+bereich: organik
+grad: 3
+teaser: Untersuche den Ring, in dem sechs Elektronen allen gehören.
+stichworte: [Aromat, Benzol, Benzen, Toluol, Phenol, Naphthalin, Mesomerie, Delokalisierung, Hückel-Regel, Kekulé, Ring, Resonanz, Grenzformel]
+fragen: ['Warum ist Benzol so stabil?', 'Was ist ein aromatischer Ring?', 'Riechen Aromaten gut?', 'Warum zeichnet man einen Kreis in das Sechseck?']
+personen: [{ name: 'Michael Faraday', rolle: 'Entdeckte Benzol 1825 in Rückständen von Leuchtgas.' }, { name: 'August Kekulé', rolle: 'Schlug 1865 den Sechsring für Benzol vor.' }, { name: 'Kathleen Lonsdale', rolle: 'Zeigte 1929 mit Röntgenstrahlen, dass ein Benzolring flach und gleichmäßig ist.' }]
+simulationen: [{ id: molekuel, titel: 'Aromaten in 3D' }]
+was: |
+  Benzol ist ein flacher Ring aus sechs Kohlenstoffatomen. Auf dem Papier wechseln sich Einfach- und Doppelbindungen ab. In Wirklichkeit sind alle sechs Bindungen gleich. Dreh den Ring und miss nach.
+warum: |
+  Jedes Kohlenstoffatom im Ring benutzt drei Außenelektronen für Bindungen zu seinen Nachbarn. Das vierte bleibt übrig. Diese sechs Elektronen gehören nicht zu einzelnen Paaren. Sie verteilen sich über den ganzen Ring, je zur Hälfte ober- und unterhalb der Ebene.
+  Elektronen mit mehr Platz haben weniger Energie. Darum ist der Ring besonders **stabil**. Er reagiert so, dass das Elektronensystem am Ende erhalten bleibt: Ein H-Atom wird ausgetauscht, statt dass sich etwas an die Doppelbindungen anlagert.
+vorstellung: |
+  Stell dir sechs Personen an einem runden Tisch vor, aber nur drei Decken. Statt dass drei Paare je eine Decke bekommen, nähen alle die Decken zu einem Ring zusammen. Nun ist jeder gleich gut zugedeckt.
+  Falsch wäre das Bild, dass die Decken ständig hin und her wandern. Benzol springt nicht zwischen zwei Formen. Es hat immer nur diese eine, gleichmäßige Gestalt. Unsere Strichformeln können sie nur nicht in einem Bild zeigen.
+alltag: |
+  - In [Koffein](molekuel:koffein), [Acetylsalicylsäure](molekuel:acetylsalicylsaeure) und Vanillin stecken aromatische Ringe.
+  - Aus [Styrol](molekuel:styrol) entsteht der Kunststoff Polystyrol, aufgeschäumt als Styropor bekannt.
+  - Naphthalin war lange der Stoff in Mottenkugeln.
+  - Der Name kommt vom Geruch der ersten bekannten Stoffe. Heute meint aromatisch nur noch die Bindungsart. Viele Aromaten riechen unangenehm.
+wissenschaft: |
+  Alle C-Atome im Benzol sind $sp^2$-[hybridisiert](thema:hybridisierung). Ihre $p$-Orbitale stehen senkrecht zur Ebene und überlappen rundherum zu einem **delokalisierten** $\pi$-System. Die Bindungslänge beträgt überall etwa 139 pm. Das liegt zwischen einer Doppelbindung (134 pm) und einer Einfachbindung (154 pm).
+  Man beschreibt das mit **mesomeren Grenzformeln**. Keine davon existiert, der echte Zustand liegt dazwischen und ist energieärmer als jede einzelne.
+  Nach der **Hückel-Regel** ist ein Ring aromatisch, wenn er eben ist, durchgehend konjugiert und $4n+2$ $\pi$-Elektronen enthält. Benzol hat 6, Naphthalin 10. Auch Ringe mit Stickstoff oder Sauerstoff können aromatisch sein.
+  Typisch ist die **elektrophile Substitution**: Ein elektronensuchendes Teilchen greift den Ring an, danach geht ein Proton. So bleibt das $\pi$-System bestehen. In [Phenol](molekuel:phenol) gibt der Sauerstoff Elektronen in den Ring, das macht ihn reaktionsfreudiger.
+formeln:
+  - id: hueckel
+    name: Hückel-Regel
+    latex: 'N_\pi = 4n + 2'
+    aussage: 'Ebene, durchgehend konjugierte Ringe mit dieser Zahl an $\pi$-Elektronen sind aromatisch.'
+    variablen: [{ s: 'N_\pi', name: 'Anzahl der $\pi$-Elektronen' }, { s: 'n', name: 'Ganze Zahl: 0, 1, 2 und so weiter', key: n, wert: 1 }]
+    rechner: { ausdruck: '4*n+2', s: 'N_\pi', einheit: 'Elektronen' }
+    gueltig: 'Streng nur für einzelne Ringe. Bei verbundenen Ringen wie Naphthalin funktioniert sie oft, aber nicht immer.'
+    beispiel: 'Benzol: $n = 1$, also 6 Elektronen. Naphthalin: $n = 2$, also 10.'
+  - id: mesomerieenergie
+    name: Mesomerieenergie von Benzol
+    latex: 'E_\mathrm{M} = \Delta H_\mathrm{gemessen} - 3 \cdot \Delta H_\mathrm{Cyclohexen}'
+    aussage: 'So viel energieärmer ist Benzol als ein gedachter Ring mit drei festen Doppelbindungen.'
+    variablen:
+      - { s: 'E_\mathrm{M}', name: 'Mesomerieenergie', einheit: 'kJ/mol' }
+      - { s: '\Delta H_\mathrm{gemessen}', name: 'Hydrierungsenthalpie von Benzol', einheit: 'kJ/mol', key: Hb, wert: -208 }
+      - { s: '\Delta H_\mathrm{Cyclohexen}', name: 'Hydrierungsenthalpie von Cyclohexen, eine Doppelbindung', einheit: 'kJ/mol', key: Hc, wert: -120 }
+    rechner: { ausdruck: 'Hb-3*Hc', s: 'E_\mathrm{M}', einheit: 'kJ/mol' }
+    gueltig: 'Der Vergleichsstoff ist gedacht, es gibt ihn nicht. Je nach Vergleich findet man deshalb etwas andere Werte.'
+    beispiel: '$-208 - 3 \cdot (-120) = 152$ kJ/mol.'
+herleitung:
+  titel: Wie misst man, dass Benzol stabiler ist?
+  annahmen: ['Beim Hydrieren lagert sich Wasserstoff an jede Doppelbindung an.', 'Drei getrennte Doppelbindungen würden dreimal so viel Wärme liefern wie eine.', 'Alle Wege enden beim selben Stoff, dem Cyclohexan. Deshalb lassen sich die Energien vergleichen.']
+  schritte:
+    - { text: 'Cyclohexen hat eine Doppelbindung. Beim Hydrieren wird diese Wärme frei.', latex: '\mathrm{C_6H_{10} + H_2 \rightarrow C_6H_{12}} \qquad \Delta H \approx -120\ \mathrm{kJ/mol}' }
+    - { text: 'Ein Ring mit drei festen Doppelbindungen müsste dreimal so viel liefern.', latex: '3 \cdot (-120) = -360\ \mathrm{kJ/mol}' }
+    - { text: 'Gemessen wird bei Benzol deutlich weniger.', latex: '\mathrm{C_6H_6 + 3\,H_2 \rightarrow C_6H_{12}} \qquad \Delta H \approx -208\ \mathrm{kJ/mol}' }
+    - { text: 'Benzol lag also schon vorher um den Unterschied tiefer.', latex: 'E_\mathrm{M} = -208 - (-360) \approx 150\ \mathrm{kJ/mol}' }
+  ergebnis: Der echte Ring ist um rund 150 kJ/mol energieärmer als die Strichformel vermuten lässt. Diese Stabilität ist das Kennzeichen der Aromaten.
+fehler:
+  - { falsch: 'Benzol wechselt schnell zwischen zwei Formen hin und her.', richtig: 'Es gibt nur eine Form mit sechs gleichen Bindungen. Die Grenzformeln sind Hilfszeichnungen.' }
+  - { falsch: 'Aromaten sind Stoffe, die gut riechen.', richtig: 'Der Name ist historisch. Entscheidend ist das ringförmige Elektronensystem.' }
+  - { falsch: 'Jeder Sechsring ist aromatisch.', richtig: '[Cyclohexan](molekuel:cyclohexan) ist auch ein Sechsring, hat aber nur Einfachbindungen. Es ist gewellt und nicht aromatisch.' }
+gefahr: 'Benzol ist giftig und krebserzeugend, es kann Leukämie auslösen. In Schulen darf damit nicht gearbeitet werden. Im Benzin ist der Anteil in der EU auf ein Prozent begrenzt. Phenol ist giftig und verätzt die Haut.'
+versuche:
+  - { titel: 'Sechs gleiche Bindungen', auftrag: 'Tippe nacheinander auf mehrere Bindungen im Ring und lies jedes Mal die Bindungslänge ab.', werte: { molekuel: 'benzol', symbole: true }, beobachtung: 'Alle sind praktisch gleich lang, rund 139 pm. Kurze und lange Bindungen wechseln sich also nicht ab.' }
+  - { titel: 'Flach oder gewellt?', auftrag: 'Dreh Cyclohexan auf die Kante. Vergleiche es mit Benzol.', werte: { molekuel: 'cyclohexan' }, beobachtung: 'Cyclohexan ist gewellt wie ein Liegestuhl. Benzol ist völlig flach. Nur so können sich seine Elektronen rundherum verteilen.' }
+  - { titel: 'Zwei Ringe, ein System', auftrag: 'Wie viele C-Atome teilen sich die beiden Ringe im Naphthalin?', werte: { molekuel: 'naphthalin', gruppen: true }, beobachtung: 'Zwei C-Atome gehören zu beiden Ringen. Daher sind es zehn und nicht zwölf C-Atome. Das ganze Molekül ist flach.' }
+quiz:
+  - frage: Wie viele $\pi$-Elektronen hat Benzol?
+    grad: 1
+    antworten: [{ t: 'Sechs', richtig: true, weil: 'Jedes der sechs C-Atome steuert eines bei.' }, { t: 'Drei', weil: 'Drei sind es, wenn man Doppelbindungen zählt. Zu jeder gehören aber zwei $\pi$-Elektronen.' }, { t: 'Zwölf', weil: 'Zwölf Elektronen stecken in den sechs $\sigma$-Bindungen des Rings.' }]
+  - frage: Welche Aussage über die Bindungen im Benzolring stimmt?
+    grad: 2
+    antworten: [{ t: 'Alle sind gleich lang, kürzer als eine Einfach- und länger als eine Doppelbindung.', richtig: true, weil: 'Die Elektronen sind gleichmäßig verteilt, die Bindungsordnung ist etwa 1,5.' }, { t: 'Drei sind kurz und drei sind lang.', weil: 'So sähe die einzelne Strichformel aus. Messungen zeigen es anders.' }, { t: 'Sie wechseln ständig ihre Länge zwischen kurz und lang.', weil: 'Es gibt keinen Wechsel zwischen Formen, nur einen einzigen Zustand.' }]
+  - frage: Wie viele $\pi$-Elektronen verlangt die Hückel-Regel für $n = 3$?
+    grad: 2
+    ergebnis: 14
+    einheit: Elektronen
+    toleranz: 0.001
+    weil: '$4 \cdot 3 + 2 = 14$. So viele hat zum Beispiel Anthracen mit seinen drei Ringen.'
+  - frage: Warum lagert Benzol andere Stoffe nicht so leicht an wie Ethen?
+    grad: 3
+    antworten: [{ t: 'Dabei ginge das stabile Elektronensystem verloren.', richtig: true, weil: 'Das würde rund 150 kJ/mol kosten. Beim Austausch eines H-Atoms bleibt es erhalten.' }, { t: 'Benzol hat gar keine beweglichen Elektronen.', weil: 'Es hat sechs, die sich über den Ring verteilen.' }, { t: 'Die H-Atome schirmen den Ring nach oben und unten ab.', weil: 'Die H-Atome liegen in der Ringebene. Ober- und unterhalb ist der Ring frei zugänglich.' }]
+quellen:
+  - { titel: 'OpenStax Organic Chemistry, Kapitel 15: Benzene and Aromaticity', url: 'https://openstax.org/books/organic-chemistry/pages/15-why-this-chapter', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'PubChem: Benzene', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/241', hinweis: 'Struktur, Eigenschaften und Gefahren.' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Gemessene Reaktionsenthalpien.' }
+verbindungen: [{ zu: kohlenwasserstoffe, warum: 'Zum Vergleich: Ketten mit festen Doppelbindungen.' }, { zu: hybridisierung, warum: 'Die sp²-Form macht den Ring flach.' }, { zu: orbitale, warum: 'Aus p-Orbitalen entsteht das gemeinsame Elektronensystem.' }, { zu: polymere, warum: 'Aus Styrol wird Polystyrol.' }]

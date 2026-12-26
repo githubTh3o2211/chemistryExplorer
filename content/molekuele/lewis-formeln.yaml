@@ -1,0 +1,81 @@
+id: lewis-formeln
+titel: Lewis-Formeln
+bereich: molekuele
+grad: 1
+teaser: Vier Schritte, und du kannst fast jedes kleine Molekül zeichnen.
+stichworte: [Lewis, Lewis-Formel, Valenzstrichformel, Strukturformel, Oktettregel, freies Elektronenpaar, bindendes Elektronenpaar, Formalladung, Mesomerie, Außenelektronen]
+fragen: ['Wie zeichnet man eine Lewis-Formel?', 'Was ist die Oktettregel?', 'Was sind freie Elektronenpaare?', 'Warum hat Wasser vier Striche am Sauerstoff?']
+personen: [{ name: 'Gilbert N. Lewis', rolle: 'Führte 1916 die Schreibweise mit Punkten und Paaren ein.' }]
+simulationen: [{ id: lewis, titel: 'Schritt für Schritt zur Formel' }]
+was: |
+  Eine Summenformel wie H₂O verrät, welche Atome da sind. Sie verrät nicht, wer mit wem verbunden ist. Das zeigt die Lewis-Formel: Jeder Strich steht für zwei Elektronen. Geh die vier Schritte durch und probiere danach andere Moleküle.
+warum: |
+  Bei einer Bindung kommt es nur auf die Außenelektronen an. Also zählst du sie zuerst. Danach verteilst du sie paarweise: **bindende Paare** zwischen den Atomen und **freie Paare** an einem einzelnen Atom.
+  Ziel ist meist, dass jedes Atom acht Elektronen um sich hat. Das ist die **Oktettregel**. Wasserstoff ist die Ausnahme, ihm reichen zwei. Mit acht Elektronen ist die äußere Schale so besetzt wie bei einem Edelgas, und das ist besonders stabil.
+vorstellung: |
+  Stell dir vor, jedes Atom braucht acht Stühle am Tisch, hat aber nur ein paar eigene mitgebracht. Stühle, die zwischen zwei Tischen stehen, zählen für beide. So werden alle satt, auch wenn insgesamt zu wenige da sind. Die gemeinsamen Stühle sind die Bindungen.
+alltag: |
+  - Auf Beipackzetteln und in Lehrbüchern stehen Strukturformeln. Sie sind verkürzte Lewis-Formeln.
+  - Die freien Elektronenpaare am Sauerstoff erklären, warum Wasser gekrümmt ist und Eis schwimmt.
+  - Kohlenstoffmonoxid ist giftig, weil sich sein freies Paar am Kohlenstoff an das Eisen im Blutfarbstoff bindet.
+gefahr: 'Kohlenstoffmonoxid ist geruchlos und tödlich. In geschlossenen Räumen darf nie gegrillt oder mit Holzkohle geheizt werden.'
+wissenschaft: |
+  Gibt es mehrere mögliche Formeln, hilft die **Formalladung**. Meist beschreibt die Formel mit den kleinsten Formalladungen das Molekül am besten. Negative Formalladungen gehören dabei an das elektronegativere Atom. Eine Formalladung ist nur Buchhaltung und keine wirkliche Ladung.
+  Manche Moleküle passen in keine einzelne Formel. Bei [Ozon](molekuel:o3) oder [Benzol](molekuel:benzol) zeichnet man mehrere **mesomere Grenzformeln**. Das Molekül springt nicht zwischen ihnen hin und her. Es ist immer ein und dieselbe Mischung.
+  Die Oktettregel gilt streng nur für Kohlenstoff, Stickstoff, Sauerstoff und Fluor. Bor kommt oft mit sechs Elektronen aus. Schwefel und Phosphor können mehr als vier Nachbarn haben, zum Beispiel in [Schwefelhexafluorid](molekuel:sf6). Moleküle wie NO haben eine ungerade Elektronenzahl.
+formeln:
+  - id: anzahl-bindungen-oktett
+    name: Anzahl der bindenden Paare
+    latex: 'b = \frac{S - A}{2}'
+    aussage: Was zum vollen Oktett fehlt, muss geteilt werden.
+    variablen: [{ s: 'b', name: 'Anzahl der bindenden Elektronenpaare' }, { s: 'S', name: 'Benötigte Elektronen: 8 je Atom, 2 je Wasserstoff', key: S, wert: 24 }, { s: 'A', name: 'Vorhandene Außenelektronen', key: A, wert: 16 }]
+    rechner: { ausdruck: '(S-A)/2', s: 'b', einheit: 'Paare' }
+    gueltig: 'Nur wenn alle Atome die Oktettregel erfüllen. Für BF₃, SF₆ oder NO liefert die Formel falsche Werte. Bei Ionen musst du die Ladung bei $A$ berücksichtigen.'
+    beispiel: 'CO₂: $S = 3 \cdot 8 = 24$, $A = 4 + 2 \cdot 6 = 16$, also $b = 4$. Das sind zwei Doppelbindungen.'
+  - id: formalladung
+    name: Formalladung
+    latex: 'q_F = V - F - \frac{B}{2}'
+    aussage: Vergleicht, wie viele Elektronen ein Atom mitbringt und wie viele ihm in der Formel zugerechnet werden.
+    variablen: [{ s: 'q_F', name: 'Formalladung' }, { s: 'V', name: 'Außenelektronen des freien Atoms', key: V, wert: 4 }, { s: 'F', name: 'Freie Elektronen am Atom', key: F, wert: 2 }, { s: 'B', name: 'Bindende Elektronen am Atom', key: B, wert: 6 }]
+    rechner: { ausdruck: 'V-F-B/2', s: 'q_F', einheit: 'Elementarladungen' }
+    gueltig: 'Für jede Lewis-Formel. Alle Formalladungen zusammen ergeben die Ladung des Teilchens. Mit der Oxidationszahl darf man sie nicht verwechseln, dort zählen die Elektronen anders.'
+    beispiel: 'Kohlenstoff in CO: $4 - 2 - 6/2 = -1$.'
+fehler:
+  - { falsch: 'Eine Lewis-Formel zeigt die Form des Moleküls.', richtig: 'Sie zeigt nur, wer mit wem verbunden ist. Methan sieht flach aus, ist aber ein Tetraeder. Die Form liefert die [Molekülgeometrie](thema:molekuelgeometrie).' }
+  - { falsch: 'Freie Elektronenpaare kann man weglassen.', richtig: 'Sie bestimmen Form und Reaktion mit. Ohne das freie Paar am Stickstoff wäre Ammoniak keine Base.' }
+  - { falsch: 'Mesomere Formeln wechseln sich im Molekül ab.', richtig: 'Das Molekül hat nur einen Zustand. Mehrere Formeln braucht nur unsere Schreibweise.' }
+versuche:
+  - { titel: 'Wasser', auftrag: 'Geh alle Schritte durch. Wie viele freie Paare bleiben am Sauerstoff?', werte: { molekuel: h2o, schritt: 0 }, beobachtung: 'Zwei. Von den vier Paaren stecken zwei in Bindungen, zwei gehören nur dem Sauerstoff.' }
+  - { titel: 'Kohlenstoffdioxid', auftrag: 'Warum reichen hier keine Einfachbindungen?', werte: { molekuel: co2, schritt: 1 }, beobachtung: 'Es gibt nur 16 Elektronen. Erst mit zwei Doppelbindungen kommt der Kohlenstoff auf acht.' }
+  - { titel: 'Stickstoff', auftrag: 'Wie viele Elektronen teilen sich die beiden Stickstoffatome?', werte: { molekuel: n2, schritt: 3 }, beobachtung: 'Sechs, also drei Paare. Dazu hat jedes Atom noch ein freies Paar und kommt so auf acht.' }
+  - { titel: 'Eine Ausnahme', auftrag: 'Prüfe das Oktett bei Bortrifluorid. Welches Atom fällt durch?', werte: { molekuel: bf3, schritt: 3 }, beobachtung: 'Bor hat nur sechs Elektronen, sein Kreis ist rot. Es nimmt deshalb gern ein fremdes Elektronenpaar auf.' }
+quiz:
+  - frage: Wofür steht ein Strich in einer Lewis-Formel?
+    grad: 1
+    antworten: [{ t: 'Für zwei Elektronen', richtig: true, weil: 'Egal ob er zwischen zwei Atomen oder an einem Atom steht.' }, { t: 'Für ein Elektron', weil: 'Einzelne Elektronen zeichnet man als Punkt.' }, { t: 'Für ein Atom', weil: 'Atome stehen als Symbole da.' }]
+  - frage: Wie viele Außenelektronen musst du bei Ammoniak NH₃ verteilen?
+    grad: 1
+    ergebnis: 8
+    einheit: Elektronen
+    toleranz: 0.001
+    weil: 'Stickstoff bringt fünf mit, jeder Wasserstoff eines: $5 + 3 = 8$.'
+  - frage: Wie viele bindende Paare hat Ethen C₂H₄?
+    grad: 2
+    ergebnis: 6
+    einheit: Paare
+    toleranz: 0.001
+    weil: '$S = 2 \cdot 8 + 4 \cdot 2 = 24$ und $A = 2 \cdot 4 + 4 = 12$. Also $(24 - 12)/2 = 6$: vier zu Wasserstoff, zwei zwischen den Kohlenstoffatomen.'
+  - frage: Welche Formalladung hat der Sauerstoff im Kohlenstoffmonoxid? Er hat ein freies Paar und drei Bindungen.
+    grad: 3
+    ergebnis: 1
+    einheit: Elementarladungen
+    toleranz: 0.001
+    weil: '$6 - 2 - 6/2 = +1$. Zusammen mit $-1$ am Kohlenstoff ergibt das null.'
+  - frage: Warum passt Schwefelhexafluorid nicht zur Oktettregel?
+    grad: 2
+    antworten: [{ t: 'Schwefel ist mit sechs Nachbarn verbunden, also mit mehr als vier', richtig: true, weil: 'Elemente ab der dritten Periode sind groß genug für mehr Nachbarn.' }, { t: 'Fluor hat dort nur sechs Elektronen', weil: 'Jedes Fluoratom hat acht: drei freie Paare und eine Bindung.' }, { t: 'Schwefel hat keine Außenelektronen', weil: 'Er hat sechs.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 7: Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definitionen von Lewis formula und formal charge, englisch.' }
+  - { titel: 'Chemistry LibreTexts', url: 'https://chem.libretexts.org/', hinweis: 'Freie Lehrbücher mit vielen Übungen, englisch.' }
+verbindungen: [{ zu: atombindung, warum: 'Was die Striche bedeuten.' }, { zu: molekuelgeometrie, warum: 'Aus den Elektronenpaaren folgt die Form.' }, { zu: aromaten, warum: 'Benzol braucht zwei Grenzformeln.' }, { zu: saeuren-und-basen, warum: 'Freie Paare nehmen Protonen auf.' }]

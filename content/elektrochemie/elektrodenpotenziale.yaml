@@ -1,0 +1,89 @@
+id: elektrodenpotenziale
+titel: Elektrodenpotenziale und Nernst-Gleichung
+bereich: elektrochemie
+grad: 3
+teaser: Verdünne eine Lösung und beobachte, wie sich die Spannung ändert, ohne dass du ein Metall austauschst.
+stichworte: [Elektrodenpotenzial, Standardpotenzial, Spannungsreihe, Nernst, Nernst-Gleichung, Wasserstoffelektrode, Konzentrationszelle, edel, unedel, Redoxpotenzial]
+fragen: ['Was ist die Spannungsreihe?', 'Warum ist Gold edel?', 'Hängt die Spannung einer Batterie von der Konzentration ab?', 'Welches Metall gibt leichter Elektronen ab?']
+personen: [{ name: 'Walther Nernst', rolle: 'Fand 1889 den Zusammenhang zwischen Konzentration und Potenzial.' }]
+simulationen: [{ id: galvanisch, titel: 'Zelle mit Konzentrationen' }, { id: spannungsreihe, titel: 'Spannungsreihe' }]
+was: |
+  Jedes Metall hat eine Zahl, die verrät, wie gern seine Ionen Elektronen aufnehmen: das Standardpotenzial. Sortiert man die Metalle danach, entsteht die Spannungsreihe. Mit ihr kannst du vorhersagen, ob eine Reaktion von selbst läuft. Verändere die Konzentrationen und finde heraus, was dann mit der Spannung passiert.
+warum: |
+  Unedle Metalle wie Magnesium geben ihre Elektronen leicht ab. Edle Metalle wie Gold halten sie fest. Das **Potenzial** misst diesen Unterschied in Volt.
+  Ein einzelnes Potenzial kann man nicht messen, nur Differenzen. Darum hat man sich auf einen Nullpunkt geeinigt: die **Standard-Wasserstoffelektrode**. Alles, was negativer ist, gibt leichter Elektronen ab als Wasserstoff.
+  Auch die Konzentration zählt. Sind viele Metallionen in der Lösung, treffen öfter welche auf das Metall und holen sich Elektronen. Das Potenzial steigt. In einer verdünnten Lösung sinkt es.
+vorstellung: |
+  Die Spannungsreihe ist wie eine Höhenangabe über dem Meeresspiegel. Der Meeresspiegel ist willkürlich festgelegt, hier ist es Wasserstoff. Für das Gefälle zwischen zwei Orten zählt nur die Differenz.
+  Die Konzentration verschiebt die Höhe ein wenig, aber nicht viel. Du musst auf ein Zehntel verdünnen, um bei Kupfer gerade 30 Millivolt zu verlieren.
+alltag: |
+  - Gold findet man in Flüssen als blankes Metall. Magnesium kommt in der Natur nie als Metall vor.
+  - Ein pH-Messgerät misst in Wahrheit eine Spannung und rechnet sie in den [pH-Wert](thema:ph-wert) um.
+  - Deine Nervenzellen arbeiten mit Konzentrationsunterschieden von Kalium- und Natriumionen. Die Spannung beträgt etwa 70 Millivolt.
+wissenschaft: |
+  Das Standardpotenzial $E^\circ$ gilt bei 25 °C und Aktivität 1 aller Teilchen, gemessen gegen die Standard-Wasserstoffelektrode mit $E^\circ = 0\ \mathrm{V}$. Alle Werte beziehen sich auf die Reduktion $\mathrm{M^{z+} + z\,e^- \rightarrow M}$.
+  Die **Nernst-Gleichung** beschreibt andere Bedingungen. Bei 25 °C lautet der Faktor vor dem Zehnerlogarithmus $0{,}059\ \mathrm{V}/z$. Eine Zelle aus zwei gleichen Metallen mit verschiedenen Konzentrationen heißt **Konzentrationszelle**. Sie liefert Spannung, bis beide Seiten gleich sind.
+  Im Gleichgewicht ist $\Delta E = 0$. Daraus folgt $\ln K = z F \Delta E^\circ / (R T)$. Schon $1{,}10\ \mathrm{V}$ beim Daniell-Element bedeuten eine Konstante von etwa $10^{37}$, die Reaktion läuft also praktisch vollständig ab.
+formeln:
+  - id: nernst-gleichung
+    name: Nernst-Gleichung für ein Metall
+    latex: 'E = E^\circ + \frac{R\,T}{z\,F}\,\ln \frac{c(\mathrm{M^{z+}})}{c^\circ}'
+    aussage: Je mehr Metallionen in der Lösung sind, desto höher ist das Potenzial.
+    variablen:
+      - { s: 'E', name: 'Potenzial der Halbzelle', einheit: 'V' }
+      - { s: 'E^\circ', name: 'Standardpotenzial, hier Kupfer', einheit: 'V', key: E0, wert: 0.342 }
+      - { s: 'z', name: 'Ladung des Ions', key: z, wert: 2 }
+      - { s: 'c(\mathrm{M^{z+}})', name: 'Konzentration der Ionen, $c^\circ = 1\ \mathrm{mol/L}$', einheit: 'mol/L', key: cM, wert: 0.01 }
+      - { s: 'T', name: 'Temperatur', einheit: 'K', key: T, wert: 298.15 }
+      - { s: 'R', name: 'Gaskonstante', einheit: 'J/(mol K)' }
+      - { s: 'F', name: 'Faraday-Konstante', einheit: 'C/mol' }
+    rechner: { ausdruck: 'E0+R*T/(z*Far)*ln(cM)', s: 'E', einheit: 'V' }
+    gueltig: 'In der Schule setzt man die Konzentration ein. Genau genommen steht im Logarithmus die Aktivität der Ionen. Der Unterschied ist nur in stark verdünnten Lösungen vernachlässigbar.'
+    beispiel: 'Kupferionen mit 0,01 mol/L: $E = 0{,}342 - 0{,}059 = 0{,}283\ \mathrm{V}$.'
+  - id: konzentrationszelle
+    name: Spannung einer Konzentrationszelle
+    latex: '\Delta E = \frac{0{,}059\ \mathrm{V}}{z}\,\lg \frac{c_\mathrm{hoch}}{c_\mathrm{tief}}'
+    aussage: Auch zwei gleiche Metalle liefern Spannung, wenn die Konzentrationen verschieden sind.
+    variablen: [{ s: '\Delta E', name: 'Spannung', einheit: 'V' }, { s: 'z', name: 'Ladung des Ions', key: z, wert: 1 }, { s: 'c_\mathrm{hoch}', name: 'Höhere Konzentration, dort ist der Pluspol', einheit: 'mol/L', key: ch, wert: 1 }, { s: 'c_\mathrm{tief}', name: 'Niedrigere Konzentration', einheit: 'mol/L', key: ct, wert: 0.001 }]
+    rechner: { ausdruck: '0.05916/z*lg(ch/ct)', s: '\Delta E', einheit: 'V' }
+    gueltig: Bei 25 °C und ohne Stromfluss. Streng genommen zählt auch hier das Verhältnis der Aktivitäten.
+    beispiel: 'Silberionen mit 1 und 0,001 mol/L: $0{,}059\ \mathrm{V} \cdot 3 = 0{,}18\ \mathrm{V}$.'
+herleitung:
+  titel: Woher kommt die Nernst-Gleichung?
+  annahmen: ['Die Zelle arbeitet umkehrbar, es fließt praktisch kein Strom.', 'Temperatur und Druck bleiben gleich.', 'Konzentrationen ersetzen die Aktivitäten.']
+  schritte:
+    - { text: 'Die freie Enthalpie einer Reaktion hängt von den Konzentrationen ab. $Q$ ist der Reaktionsquotient, also Produkte geteilt durch Ausgangsstoffe.', latex: '\Delta G = \Delta G^\circ + R\,T \ln Q' }
+    - { text: 'Die elektrische Arbeit entspricht der freien Enthalpie. Das gilt auch unter Standardbedingungen.', latex: '\Delta G = -z\,F\,\Delta E, \qquad \Delta G^\circ = -z\,F\,\Delta E^\circ' }
+    - { text: 'Beides einsetzen.', latex: '-z\,F\,\Delta E = -z\,F\,\Delta E^\circ + R\,T \ln Q' }
+    - { text: 'Durch $-zF$ teilen.', latex: '\Delta E = \Delta E^\circ - \frac{R\,T}{z\,F}\ln Q' }
+    - { text: 'Für die Halbzelle $\mathrm{M^{z+} + z\,e^- \rightarrow M}$ ist $Q = c^\circ/c(\mathrm{M^{z+}})$, denn das feste Metall zählt nicht mit. Das Minus kehrt den Bruch um.', latex: 'E = E^\circ + \frac{R\,T}{z\,F}\ln\frac{c(\mathrm{M^{z+}})}{c^\circ}' }
+  ergebnis: Die Spannung ist ein direkter Messwert für den Abstand vom Gleichgewicht. Ist sie auf null gesunken, ist die Batterie leer.
+fehler:
+  - { falsch: 'Ein doppelt so großer Zinkstab gibt die doppelte Spannung.', richtig: 'Die Spannung hängt nicht von der Größe ab. Ein größerer Stab liefert länger Strom.' }
+  - { falsch: 'Ein negatives Standardpotenzial heißt, dass die Reaktion nie abläuft.', richtig: 'Es zählt nur die Differenz zur anderen Halbzelle. Das Minus vergleicht mit Wasserstoff.' }
+  - { falsch: 'Verdoppelt man eine Halbgleichung, verdoppelt sich auch das Potenzial.', richtig: 'Das Potenzial bleibt gleich, denn es ist Energie je Ladung. Nur $\Delta G$ verdoppelt sich.' }
+versuche:
+  - { titel: 'Kupfer gegen Kupfer', auftrag: 'Beide Metalle sind gleich, nur die Konzentration ist verschieden. Gibt es trotzdem Spannung?', werte: { links: 'Cu', rechts: 'Cu', cl: 0.001, cr: 1 }, beobachtung: 'Ja, etwa 0,09 Volt. Links lösen sich Kupferatome auf, rechts scheiden sich Ionen ab. So gleichen sich die Konzentrationen an.' }
+  - { titel: 'Pluspol verdünnen', auftrag: 'Die Kupferlösung hat jetzt nur noch 0,0001 mol/L. Wie viel Spannung geht verloren?', werte: { links: 'Zn', rechts: 'Cu', cl: 1, cr: 0.0001 }, beobachtung: 'Die Spannung sinkt von 1,10 auf etwa 0,99 Volt. Ein Faktor 10 000 kostet also nur rund ein Zehntel Volt.' }
+  - { titel: 'Nah beieinander', auftrag: 'Zinn und Blei unterscheiden sich kaum. Wer ist der Minuspol, wenn du links viel Zinn und rechts wenig Blei hast?', werte: { links: 'Sn', rechts: 'Pb', cl: 1, cr: 0.01 }, beobachtung: 'Jetzt ist Blei der Minuspol. Bei so kleinen Unterschieden kann die Konzentration die Richtung umdrehen.' }
+  - { titel: 'Vorhersage prüfen', sim: spannungsreihe, auftrag: 'Kupfer in einer Silbersalzlösung: Sag erst voraus, was passiert, und sieh dann nach.', werte: { metall: 'Cu', loesung: 'Ag' }, beobachtung: 'Silber ist edler und nimmt dem Kupfer Elektronen ab. Silber scheidet sich ab, die Lösung wird durch Kupferionen blau.' }
+quiz:
+  - frage: Welches Metall in dieser Liste gibt am leichtesten Elektronen ab?
+    grad: 1
+    antworten: [{ t: 'Magnesium', richtig: true, weil: 'Sein Standardpotenzial ist mit etwa −2,37 Volt am negativsten.' }, { t: 'Kupfer', weil: 'Mit +0,34 Volt ist Kupfer edler als Wasserstoff und gibt Elektronen eher ungern ab.' }, { t: 'Gold', weil: 'Gold hat ein sehr hohes Potenzial und hält seine Elektronen fest. Es ist edel.' }]
+  - frage: Warum hat die Standard-Wasserstoffelektrode genau null Volt?
+    grad: 2
+    antworten: [{ t: 'Man hat es so festgelegt.', richtig: true, weil: 'Messen kann man nur Differenzen, also braucht man einen gemeinsamen Bezugspunkt.' }, { t: 'Wasserstoff kann keine Elektronen abgeben.', weil: 'Doch, dabei entstehen Oxoniumionen. Genau diese Reaktion läuft an der Elektrode ab.' }, { t: 'Wasserstoff ist ungeladen.', weil: 'Das sind Metalle auch. Mit dem Nullpunkt hat das nichts zu tun.' }]
+  - frage: 'Wie groß ist das Potenzial einer Silberelektrode ($E^\circ = 0{,}800\ \mathrm{V}$, $z = 1$) bei $c = 0{,}01\ \mathrm{mol/L}$ und 25 °C?'
+    grad: 3
+    ergebnis: 0.682
+    einheit: V
+    weil: '$E = 0{,}800 + 0{,}0592 \cdot \lg 0{,}01 = 0{,}800 - 0{,}118 = 0{,}682\ \mathrm{V}$.'
+  - frage: Eine Konzentrationszelle hat zwei gleiche Metalle. Wann ist sie leer?
+    grad: 3
+    antworten: [{ t: 'Wenn beide Konzentrationen gleich sind.', richtig: true, weil: 'Dann ist der Logarithmus null und damit auch die Spannung.' }, { t: 'Wenn eine Elektrode aufgelöst ist.', weil: 'Dann endet die Zelle zwar auch, normalerweise gleichen sich aber vorher die Konzentrationen an.' }, { t: 'Sie liefert nie Spannung.', weil: 'Bei verschiedenen Konzentrationen sind auch die Potenziale verschieden.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 17: Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction', hinweis: 'Englisch, mit Nernst-Gleichung und Tabelle der Potenziale.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Offizielle Definitionen, zum Beispiel zu Standardpotenzial und Aktivität.' }
+  - { titel: 'OpenStax: Chemistry 2e, Anhang L, Standardpotenziale', url: 'https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials', hinweis: 'Vergleichstabelle für die verwendeten Potenziale.' }
+verbindungen: [{ zu: galvanische-zelle, warum: 'Zwei Potenziale ergeben zusammen eine Spannung.' }, { zu: gibbs-energie, warum: 'Spannung ist freie Enthalpie je Ladung.' }, { zu: gleichgewicht, warum: 'Die Zelle liefert Strom, bis das Gleichgewicht erreicht ist.' }, { zu: korrosion, warum: 'Die Spannungsreihe erklärt, welches Metall sich opfert.' }]

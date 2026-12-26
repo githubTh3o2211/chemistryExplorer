@@ -1,0 +1,96 @@
+id: stoechiometrie
+titel: Stöchiometrie
+bereich: berechnungen
+grad: 2
+teaser: Misch zwei Stoffe in verschiedenen Mengen und finde heraus, wer zuerst ausgeht.
+stichworte: [Stöchiometrie, Massenberechnung, Ausbeute, limitierender Stoff, Überschuss, Verhältnis, Koeffizient, Massenanteil, prozentuale Zusammensetzung, Stoffmengenverhältnis]
+fragen: ['Wie berechnet man, wie viel bei einer Reaktion entsteht?', 'Was ist der begrenzende Stoff?', 'Wie viel CO₂ entsteht beim Verbrennen von Benzin?', 'Wie viel Prozent Kohlenstoff sind in Zucker?']
+personen: [{ name: 'Joseph Louis Proust', rolle: 'Zeigte um 1800, dass Verbindungen immer dieselbe Zusammensetzung haben.' }]
+simulationen: [{ id: limitierend, titel: 'Wer geht zuerst aus?' }, { id: ausgleichen, titel: 'Gleichung ausgleichen' }]
+was: |
+  Eine Reaktionsgleichung ist ein Rezept. Sie sagt, wie viele Teilchen von jedem Stoff du brauchst und wie viele Produkte entstehen. Hast du von einem Stoff zu wenig, bleibt vom anderen etwas übrig. Verändere die Mengen und finde das Verhältnis, bei dem nichts übrig bleibt.
+warum: |
+  Atome verschwinden nicht und entstehen nicht neu. Deshalb reagieren Stoffe immer in festen **Verhältnissen**. Bei $\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$ kommt auf zwei Wasserstoffmoleküle genau ein Sauerstoffmolekül.
+  Die Zahlen gelten für Teilchen und damit auch für Mol. Für Gramm gelten sie nicht. Der Weg ist deshalb immer derselbe: **Gramm in Mol, Verhältnis anwenden, Mol in Gramm**.
+  Der Stoff, der zuerst aufgebraucht ist, begrenzt alles. Man nennt ihn den **limitierenden Stoff**. Üben kannst du mit dem [Stöchiometrie-Rechner](rechner:stoechiometrie).
+vorstellung: |
+  Für ein Käsebrot brauchst du zwei Scheiben Brot und eine Scheibe Käse. Mit zehn Scheiben Brot und drei Scheiben Käse schaffst du nur drei Brote. Der Käse begrenzt, vier Scheiben Brot bleiben übrig.
+  Dass Brot und Käse verschieden schwer sind, ist fürs Zählen egal. Genau so ist es mit Molekülen.
+alltag: |
+  - Aus einem Liter Benzin entstehen etwa 2,3 Kilogramm Kohlenstoffdioxid. Der Sauerstoff dafür kommt aus der Luft, darum wiegt das Gas mehr als das Benzin.
+  - Ein Airbag muss genau so viel Gas liefern, dass er prall ist, aber nicht platzt.
+  - Bei Dünger gibt der Massenanteil an Stickstoff an, wie viel bei der Pflanze ankommt.
+  - Beim Kochen mit einem Rezept rechnest du im Grunde auch stöchiometrisch.
+wissenschaft: |
+  Für eine Reaktion $\nu_A \mathrm{A} + \nu_B \mathrm{B} \rightarrow \nu_C \mathrm{C}$ gilt bei vollständigem Umsatz $n_A/\nu_A = n_B/\nu_B = n_C/\nu_C$. Limitierend ist der Stoff mit dem kleinsten Quotienten $n/\nu$.
+  Die **Ausbeute** vergleicht die gewonnene Menge mit der berechneten. Sie liegt meist unter 100 Prozent. Gründe sind Gleichgewichte, Nebenreaktionen und Verluste beim Reinigen.
+  Der **Massenanteil** eines Elements folgt direkt aus der Formel. Umgekehrt bestimmt man aus gemessenen Anteilen die Verhältnisformel eines unbekannten Stoffs. Das macht der [Rechner zur Zusammensetzung](rechner:zusammensetzung) in der einen Richtung.
+  Manche Feststoffe wie Eisen(II)-oxid haben ein leicht schwankendes Verhältnis. Man nennt sie nichtstöchiometrisch.
+formeln:
+  - id: stoechiometrie-masse
+    name: Masse eines Produkts
+    latex: 'm_2 = \frac{m_1}{M_1}\cdot\frac{\nu_2}{\nu_1}\cdot M_2'
+    aussage: Erst in Mol umrechnen, dann das Verhältnis aus der Gleichung nutzen, dann zurück in Gramm.
+    variablen:
+      - { s: 'm_2', name: 'Gesuchte Masse, hier Wasser', einheit: 'g' }
+      - { s: 'm_1', name: 'Gegebene Masse, hier Wasserstoff', einheit: 'g', key: ma, wert: 4 }
+      - { s: 'M_1', name: 'Molare Masse des gegebenen Stoffs', einheit: 'g/mol', key: Ma, wert: 2.016 }
+      - { s: '\nu_1', name: 'Zahl vor dem gegebenen Stoff', key: na, wert: 2 }
+      - { s: '\nu_2', name: 'Zahl vor dem gesuchten Stoff', key: nb, wert: 2 }
+      - { s: 'M_2', name: 'Molare Masse des gesuchten Stoffs', einheit: 'g/mol', key: Mb, wert: 18.015 }
+    rechner: { ausdruck: 'ma/Ma*nb/na*Mb', s: 'm_2', einheit: 'g' }
+    gueltig: Bei vollständigem Umsatz und wenn der gegebene Stoff der begrenzende ist. Die Gleichung muss ausgeglichen sein.
+    beispiel: 'Aus 4 g Wasserstoff entstehen mit genug Sauerstoff 35,7 g Wasser.'
+  - id: massenanteil-element
+    name: Massenanteil eines Elements
+    latex: 'w(\mathrm{X}) = \frac{N \cdot M(\mathrm{X})}{M(\mathrm{Verbindung})}'
+    aussage: So viel der Masse einer Verbindung gehört zu einem Element.
+    variablen: [{ s: 'w(\mathrm{X})', name: 'Massenanteil', einheit: '%' }, { s: 'N', name: 'Anzahl der Atome X in der Formel', key: n, wert: 6 }, { s: 'M(\mathrm{X})', name: 'Molare Masse des Elements, hier Kohlenstoff', einheit: 'g/mol', key: Mx, wert: 12.011 }, { s: 'M(\mathrm{Verbindung})', name: 'Molare Masse der Verbindung, hier Traubenzucker', einheit: 'g/mol', key: Mv, wert: 180.156 }]
+    rechner: { ausdruck: 'n*Mx/Mv', faktor: 100, s: 'w(\mathrm{X})', einheit: '%' }
+    gueltig: Für Stoffe mit fester Zusammensetzung, also für Moleküle und die meisten Salze.
+    beispiel: 'Traubenzucker besteht zu 40 Prozent seiner Masse aus Kohlenstoff.'
+  - id: ausbeute
+    name: Ausbeute
+    latex: '\eta = \frac{m_\mathrm{gewonnen}}{m_\mathrm{berechnet}}'
+    aussage: Wie viel Prozent der möglichen Menge wirklich herauskommt.
+    variablen: [{ s: '\eta', name: 'Ausbeute', einheit: '%' }, { s: 'm_\mathrm{gewonnen}', name: 'Tatsächlich erhaltene Masse', einheit: 'g', key: a, wert: 30 }, { s: 'm_\mathrm{berechnet}', name: 'Berechnete Höchstmasse', einheit: 'g', key: b, wert: 35.7 }]
+    rechner: { ausdruck: 'a/b', faktor: 100, s: '\eta', einheit: '%' }
+    gueltig: Für reines, trockenes Produkt. Ein Wert über 100 Prozent bedeutet, dass noch etwas anderes mitgewogen wurde.
+    beispiel: 'Von 35,7 g berechnetem Wasser wurden 30 g aufgefangen: 84 Prozent Ausbeute.'
+fehler:
+  - { falsch: 'Zwei Gramm Wasserstoff reagieren mit einem Gramm Sauerstoff.', richtig: 'Das Verhältnis 2 zu 1 gilt für Teilchen. In Gramm sind es etwa 1 zu 8.' }
+  - { falsch: 'Der begrenzende Stoff ist der mit der kleineren Masse.', richtig: 'Du musst die Stoffmengen durch die Zahlen aus der Gleichung teilen und dann vergleichen.' }
+  - { falsch: 'Mehr vom überschüssigen Stoff ergibt mehr Produkt.', richtig: 'Es bleibt nur mehr übrig. Mehr Produkt gibt es nur mit mehr vom begrenzenden Stoff.' }
+versuche:
+  - { titel: 'Zu viel Sauerstoff', auftrag: 'Sechs H₂ treffen auf fünf O₂. Was bleibt übrig?', werte: { reaktion: 'wasser', nA: 6, nB: 5 }, beobachtung: 'Es entstehen sechs Wassermoleküle. Der Wasserstoff ist aufgebraucht, zwei O₂ bleiben übrig.' }
+  - { titel: 'Genau passend', auftrag: 'Vier Methan und acht Sauerstoff: Bleibt etwas übrig?', werte: { reaktion: 'methan', nA: 4, nB: 8 }, beobachtung: 'Nein, das Verhältnis 1 zu 2 stimmt genau. Die Masse ist vorher und nachher gleich.' }
+  - { titel: 'Ammoniak planen', auftrag: 'Du hast vier N₂. Wie viele H₂ brauchst du, damit nichts übrig bleibt?', werte: { reaktion: 'ammoniak', nA: 4, nB: 9 }, beobachtung: 'Mit neun H₂ reagieren nur drei N₂, eines bleibt übrig. Für vier N₂ brauchst du zwölf H₂.' }
+  - { titel: 'Erst ausgleichen', sim: ausgleichen, auftrag: 'Bevor du rechnest, muss die Gleichung stimmen. Gleiche die Verbrennung von Propan aus.', werte: { aufgabe: 'propan', a: 1, b: 1, c: 1, d: 1 }, beobachtung: 'Es passt mit 1, 5, 3 und 4. Beginn mit Kohlenstoff, dann Wasserstoff, zum Schluss Sauerstoff.' }
+quiz:
+  - frage: 'Bei $\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}$ reagieren 6 mol Wasserstoff vollständig. Wie viel mol Ammoniak entstehen?'
+    grad: 1
+    ergebnis: 4
+    einheit: mol
+    weil: 'Auf 3 H₂ kommen 2 NH₃. $6 \cdot 2/3 = 4\ \mathrm{mol}$.'
+  - frage: Du hast 5 mol Magnesium und 2 mol Sauerstoff. Es gilt 2 Mg + O₂ → 2 MgO. Welcher Stoff begrenzt?
+    grad: 2
+    antworten: [{ t: 'Sauerstoff', richtig: true, weil: 'Für 5 mol Magnesium bräuchtest du 2,5 mol Sauerstoff. Es sind nur 2 mol da.' }, { t: 'Magnesium', weil: 'Von 5 mol reagieren nur 4 mol. Ein Mol Magnesium bleibt übrig.' }, { t: 'Keiner, es passt genau.', weil: 'Dafür müsste das Verhältnis 2 zu 1 sein, hier ist es 2,5 zu 1.' }]
+  - frage: Wie viel Gramm Magnesiumoxid (M = 40,3 g/mol) entstehen aus 12,15 g Magnesium (M = 24,3 g/mol)?
+    grad: 2
+    ergebnis: 20.15
+    einheit: g
+    weil: '$n = 12{,}15/24{,}3 = 0{,}5\ \mathrm{mol}$. Das Verhältnis ist 1 zu 1, also $0{,}5 \cdot 40{,}3 = 20{,}2\ \mathrm{g}$.'
+  - frage: Wie viel Prozent der Masse von Wasser sind Sauerstoff? (H 1,008, O 15,999 g/mol)
+    grad: 2
+    ergebnis: 88.8
+    einheit: '%'
+    weil: '$15{,}999 / 18{,}015 = 0{,}888$. Obwohl zwei Wasserstoffatome dabei sind, wiegen sie zusammen kaum etwas.'
+  - frage: Bei der Verbrennung von 16 g Methan (M = 16 g/mol) entstehen 40 g Kohlenstoffdioxid (M = 44 g/mol). Wie groß ist die Ausbeute an Kohlenstoffdioxid?
+    grad: 3
+    ergebnis: 90.9
+    einheit: '%'
+    weil: '1 mol Methan kann höchstens 1 mol, also 44 g CO₂ liefern. $40/44 = 0{,}909$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 4: Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Chemistry LibreTexts', url: 'https://chem.libretexts.org/', hinweis: 'Freie Lehrtexte mit vielen Aufgaben, englisch.' }
+verbindungen: [{ zu: reaktionsgleichungen, warum: 'Ohne ausgeglichene Gleichung kein richtiges Verhältnis.' }, { zu: stoffmenge, warum: 'Mol ist die Brücke zwischen Teilchen und Gramm.' }, { zu: gasvolumen, warum: 'Bei Gasen rechnet man mit Litern statt Gramm weiter.' }, { zu: gleichgewicht, warum: 'Der Grund, warum oft weniger herauskommt als berechnet.' }]

@@ -1,0 +1,77 @@
+id: saeuren-und-basen
+titel: Säuren und Basen
+bereich: saeuren-basen
+grad: 1
+teaser: Sieh nach, wie viele Säureteilchen ihr Proton wirklich abgeben.
+stichworte: [Säure, Base, Lauge, Brønsted, Lewis, Proton, Protonenübertragung, Protolyse, Dissoziation, Oxoniumion, Hydroxidion, pKs, starke Säure, schwache Säure, Ampholyt]
+fragen: ['Was macht eine Säure sauer?', 'Was ist der Unterschied zwischen starken und schwachen Säuren?', 'Was ist eine Lauge?', 'Was ist eine Lewis-Säure?', 'Warum ist Essig nicht so gefährlich wie Salzsäure?']
+personen: [{ name: 'Johannes Nicolaus Brønsted', rolle: 'Beschrieb 1923 Säuren als Stoffe, die Protonen abgeben. Thomas Lowry kam im selben Jahr auf dieselbe Idee.' }, { name: 'Gilbert N. Lewis', rolle: 'Erweiterte 1923 den Begriff auf Stoffe, die Elektronenpaare aufnehmen.' }]
+simulationen: [{ id: dissoziation, titel: 'Protonen abgeben' }, { id: ph, titel: 'pH-Skala' }]
+was: |
+  Essig, Zitronensaft und Magensaft haben etwas gemeinsam: Ihre Teilchen geben Protonen an Wasser ab. Seife und Natron machen das Gegenteil, sie nehmen Protonen auf. Im Bild siehst du hundert Säureteilchen. Wähle eine Säure und zähle, wie viele ihr Proton losgeworden sind.
+warum: |
+  Ein Proton ist ein Wasserstoffatom ohne Elektron, kurz $\mathrm{H^+}$. Eine **Säure** gibt es ab, eine **Base** nimmt es auf. In Wasser schwimmt es nie allein herum. Es hängt sich an ein Wassermolekül, und es entsteht $\mathrm{H_3O^+}$, das **Oxoniumion**. Davon kommt der saure Geschmack.
+  **Starke Säuren** wie Salzsäure geben praktisch alle Protonen ab. **Schwache Säuren** wie Essigsäure geben nur wenige ab, der Rest bleibt ganz. Eine **Lauge** ist eine Base in Wasser. In ihr gibt es viele Hydroxidionen $\mathrm{OH^-}$.
+vorstellung: |
+  Das Proton ist wie ein heißer Ball. Säuren wollen ihn loswerden, Basen fangen ihn. Starke Säuren werfen ihn sofort weg. Schwache halten ihn meistens fest und werfen nur ab und zu. Dabei kommt der Ball auch immer wieder zurück.
+alltag: |
+  - Zitronen, Äpfel und Sauerkraut enthalten schwache Säuren.
+  - Dein Magen stellt Salzsäure her. Sie tötet Keime ab und hilft beim Verdauen.
+  - Natron nimmt Protonen auf. Deshalb hilft es gegen Sodbrennen.
+  - Rohrreiniger enthält Natriumhydroxid. Diese starke Base zersetzt Haare und Fett, aber auch Haut.
+wissenschaft: |
+  Nach **Brønsted** ist eine Säure ein Protonendonator, eine Base ein Protonenakzeptor: $\mathrm{HA + H_2O \rightleftharpoons H_3O^+ + A^-}$. HA und $\mathrm{A^-}$ bilden ein **konjugiertes Säure-Base-Paar**. Wasser kann beides und heißt deshalb Ampholyt.
+  Wie stark eine Säure ist, sagt die Säurekonstante $K_S$, meist als $\mathrm{p}K_S = -\lg K_S$ angegeben. Je kleiner der $\mathrm{p}K_S$, desto stärker die Säure. Verdünnt man eine schwache Säure, steigt der Anteil der abgegebenen Protonen. Die Zahl der Oxoniumionen pro Liter sinkt trotzdem.
+  Nach **Lewis** ist eine Säure ein Teilchen, das ein **Elektronenpaar aufnimmt**, eine Base stellt es zur Verfügung. So ist [Bortrifluorid](molekuel:bf3) eine Säure, obwohl es kein Proton hat: Dem Bor fehlt ein Elektronenpaar, [Ammoniak](molekuel:nh3) kann es liefern. Auch die Bindungen in [Komplexen](thema:komplexe) sind Lewis-Säure-Base-Reaktionen. Jede Brønsted-Base ist zugleich eine Lewis-Base.
+formeln:
+  - id: saeurekonstante
+    name: Säurekonstante
+    latex: 'K_S = \frac{c(\mathrm{H_3O^+}) \cdot c(\mathrm{A^-})}{c(\mathrm{HA})}'
+    aussage: Viele Ionen und wenig ganze Säure ergeben einen großen Wert. Dann ist die Säure stark.
+    variablen:
+      - { s: 'K_S', name: 'Säurekonstante', einheit: 'mol/L' }
+      - { s: 'c(\mathrm{H_3O^+})', name: 'Konzentration der Oxoniumionen, hier gleich der von $\mathrm{A^-}$', einheit: 'mol/L', key: x, wert: 0.00132 }
+      - { s: 'c_0', name: 'Eingesetzte Säure. Davon ist $c(\mathrm{HA}) = c_0 - c(\mathrm{H_3O^+})$ übrig', einheit: 'mol/L', key: c0, wert: 0.1 }
+    rechner: { ausdruck: 'x^2/(c0-x)', s: 'K_S', einheit: 'mol/L' }
+    gueltig: 'Für einprotonige Säuren in Wasser bei fester Temperatur. Genau definiert ist $K_S$ mit Aktivitäten und ohne Einheit. Das Wasser steht nicht in der Formel, weil sein Wert praktisch gleich bleibt.'
+    beispiel: 'Essigsäure mit 0,1 mol/L hat 0,00132 mol/L Oxoniumionen. Das ergibt $K_S = 1{,}8 \cdot 10^{-5}$ mol/L.'
+  - id: pks-pkb
+    name: Säure und ihre Base
+    latex: '\mathrm{p}K_S + \mathrm{p}K_B = 14'
+    aussage: Je stärker eine Säure, desto schwächer ist die Base, die von ihr übrig bleibt.
+    variablen:
+      - { s: '\mathrm{p}K_S', name: 'Säurestärke', key: ks, wert: 4.76 }
+      - { s: '\mathrm{p}K_B', name: 'Basenstärke der konjugierten Base' }
+    rechner: { ausdruck: '14-ks', s: '\mathrm{p}K_B', einheit: 'ohne Einheit' }
+    gueltig: 'Bei 25 °C für ein konjugiertes Paar in Wasser. Die 14 ist der gerundete $\mathrm{p}K_W$ und ändert sich mit der Temperatur.'
+    beispiel: 'Essigsäure hat 4,76, also hat das Acetat-Ion 9,24.'
+fehler:
+  - { falsch: 'Stark und konzentriert bedeuten dasselbe.', richtig: 'Stark heißt: Fast alle Teilchen geben ihr Proton ab. Konzentriert heißt: Es sind viele Säureteilchen im Liter.' }
+  - { falsch: 'In saurer Lösung schwimmen freie H⁺ herum.', richtig: 'Ein Proton bindet sofort an Wasser. Es liegt als $\mathrm{H_3O^+}$ vor, umgeben von weiteren Wassermolekülen.' }
+  - { falsch: 'Schwache Säuren sind harmlos.', richtig: 'Flusssäure gibt nur einen Teil ihrer Protonen ab und ist trotzdem sehr giftig. Auch konzentrierte Essigsäure verätzt die Haut.' }
+gefahr: Säuren und Laugen verätzen Haut und Augen. Reiniger nie mischen, vor allem nicht Chlorreiniger mit sauren Reinigern, dabei entsteht giftiges Chlorgas. Bei Spritzern sofort lange mit Wasser spülen und bei Augenkontakt den Notruf wählen.
+versuche:
+  - { titel: 'Starke Säure', auftrag: 'Wie viele Teilchen der Salzsäure sind noch ganz?', werte: { saeure: hcl, c: 0.1 }, beobachtung: 'Keines. Alle haben ihr Proton abgegeben, der pH-Wert ist 1.' }
+  - { titel: 'Schwache Säure', auftrag: 'Gleiche Konzentration, aber Essigsäure. Vergleiche den pH-Wert.', werte: { saeure: essig, c: 0.1 }, beobachtung: 'Nur etwa eines von hundert Teilchen hat reagiert. Der pH-Wert ist 2,9. Es wechseln sich ständig andere ab.' }
+  - { titel: 'Verdünnen', auftrag: 'Hier ist die Essigsäure tausendmal so stark verdünnt. Was passiert mit dem Anteil?', werte: { saeure: essig, c: 0.0001 }, beobachtung: 'Jetzt hat rund ein Drittel sein Proton abgegeben. Sauer ist die Lösung trotzdem weniger, der pH-Wert liegt bei 4,5.' }
+  - { titel: 'Eine schwache Base', sim: ph, auftrag: 'Ist diese Ammoniaklösung sauer oder basisch?', werte: { probe: ammoniak, verd: 0, ind: universal }, beobachtung: 'Basisch, pH etwa 11,1. Ammoniak nimmt Wasser ein Proton ab, dabei entsteht $\mathrm{OH^-}$.' }
+quiz:
+  - frage: 'Was macht eine Säure nach Brønsted?'
+    grad: 1
+    antworten: [{ t: 'Sie gibt Protonen ab', richtig: true, weil: 'Säuren sind Protonendonatoren.' }, { t: 'Sie nimmt Protonen auf', weil: 'Das macht eine Base.' }, { t: 'Sie gibt Elektronen ab', weil: 'Das wäre eine Oxidation.' }]
+  - frage: 'Welches Teilchen bleibt übrig, wenn $\mathrm{NH_4^+}$ ein Proton abgibt?'
+    grad: 1
+    antworten: [{ t: '$\mathrm{NH_3}$', richtig: true, weil: 'Ein H und eine positive Ladung weniger. Es ist die konjugierte Base.' }, { t: '$\mathrm{NH_2^-}$', weil: 'Dafür müssten zwei Protonen weg.' }, { t: '$\mathrm{NH_4}$', weil: 'Hier fehlt nur die Ladung. Mit dem Proton geht auch ein H-Atom.' }]
+  - frage: 'Eine Säure hat $K_S = 10^{-4}$ mol/L. Wie groß ist ihr $\mathrm{p}K_S$-Wert?'
+    grad: 2
+    ergebnis: 4
+    einheit: 'ohne Einheit'
+    weil: '$-\lg 10^{-4} = 4$.'
+  - frage: 'Warum ist $\mathrm{BF_3}$ eine Lewis-Säure?'
+    grad: 3
+    antworten: [{ t: 'Es nimmt ein Elektronenpaar auf', richtig: true, weil: 'Bor hat dort nur sechs Außenelektronen, ein Paar fehlt.' }, { t: 'Es gibt ein Proton ab', weil: 'In $\mathrm{BF_3}$ gibt es gar keinen Wasserstoff.' }, { t: 'Es gibt ein Elektronenpaar ab', weil: 'So verhält sich eine Lewis-Base, zum Beispiel Ammoniak.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 14: Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: Brønsted acid', url: 'https://goldbook.iupac.org/terms/view/B00744' }
+  - { titel: 'IUPAC Gold Book: Lewis acid', url: 'https://goldbook.iupac.org/terms/view/L03508' }
+verbindungen: [{ zu: ph-wert, warum: 'Die Zahl dafür, wie sauer eine Lösung ist.' }, { zu: neutralisation, warum: 'Was passiert, wenn Säure und Base sich treffen.' }, { zu: gleichgewicht, warum: 'Schwache Säuren reagieren nur teilweise.' }, { zu: komplexe, warum: 'Lewis-Säuren und Lewis-Basen in Farbe.' }]

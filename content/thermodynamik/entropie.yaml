@@ -1,0 +1,79 @@
+id: entropie
+titel: Entropie
+bereich: thermodynamik
+grad: 2
+teaser: Zieh die Trennwand heraus und warte, ob die Teilchen je zurückkommen.
+stichworte: [Entropie, Unordnung, Wahrscheinlichkeit, zweiter Hauptsatz, Mischen, Diffusion, Boltzmann, Zeitrichtung, Verteilung]
+fragen: ['Warum mischen sich Gase von selbst?', 'Warum räumt sich ein Zimmer nicht von allein auf?', 'Was ist Entropie?', 'Warum schmilzt Eis?', 'Warum riecht man Parfüm im ganzen Raum?']
+personen: [{ name: 'Rudolf Clausius', rolle: 'Führte 1865 den Begriff Entropie ein.' }, { name: 'Ludwig Boltzmann', rolle: 'Erkannte, dass Entropie zählt, auf wie viele Arten ein Zustand möglich ist.' }]
+simulationen: [{ id: entropie, titel: 'Teilchen verteilen sich' }]
+was: |
+  Alle Teilchen sind links, dann verschwindet die Trennwand. Nach kurzer Zeit sind sie überall verteilt. Niemand hat sie geschoben, sie bewegen sich nur zufällig. Warum kehrt sich das nie um? Nimm die Wand heraus und probiere es mit vielen und mit wenigen Teilchen.
+warum: |
+  Es gibt nur eine einzige Möglichkeit, dass alle Teilchen links sind. Für eine gleichmäßige Verteilung gibt es dagegen riesig viele. Bewegt sich alles zufällig, landet man fast sicher bei dem, was auf die meisten Arten möglich ist.
+  Die **Entropie** misst genau diese Anzahl der Möglichkeiten. Der **zweite Hauptsatz** sagt: In einem abgeschlossenen System nimmt die Entropie insgesamt nicht ab. Das ist keine geheimnisvolle Kraft. Es ist Wahrscheinlichkeit mit sehr großen Zahlen.
+vorstellung: |
+  Wirf vier Münzen. Viermal Kopf kommt mit einer Chance von 1 zu 16 vor, das erlebst du bald. Wirf hundert Münzen. Hundertmal Kopf wirst du nie sehen, obwohl es nicht verboten ist.
+  Oft heißt es, Entropie sei „Unordnung“. Das hilft als erster Eindruck, führt aber manchmal in die Irre. „Anzahl der Möglichkeiten“ trifft es besser.
+alltag: |
+  - Parfüm verteilt sich im ganzen Zimmer und kriecht nie in die Flasche zurück.
+  - Milch im Kaffee mischt sich, entmischen musst du mühsam.
+  - Heißer Tee kühlt ab. Die Energie verteilt sich auf viel mehr Teilchen im Raum.
+  - Dein Kühlschrank schafft innen kleine Entropie. Dafür gibt er hinten umso mehr Wärme ab.
+wissenschaft: |
+  Boltzmann verband die Entropie mit der Anzahl $W$ der **Mikrozustände**, die zu einem äußerlich gleichen Zustand gehören: $S = k_B \ln W$. Der Logarithmus sorgt dafür, dass sich Entropien addieren, wenn man zwei Systeme zusammennimmt.
+  Clausius beschrieb sie über Wärme: Fließt bei der Temperatur $T$ die Wärme $q_\mathrm{rev}$ umkehrbar in ein System, steigt seine Entropie um $q_\mathrm{rev}/T$. Bei tiefer Temperatur wirkt dieselbe Wärme stärker.
+  Die Entropie wächst in der Regel, wenn aus Festem Flüssiges oder aus Flüssigem Gas wird, wenn mehr Gasteilchen entstehen und wenn es wärmer wird. Ein System kann Entropie verlieren, wenn die Umgebung mindestens so viel gewinnt. Diese Bilanz steckt in der [freien Enthalpie](thema:gibbs-energie).
+formeln:
+  - id: boltzmann-entropie
+    name: Entropie nach Boltzmann
+    latex: 'S = k_B \cdot \ln W'
+    aussage: Je mehr Möglichkeiten es für einen Zustand gibt, desto größer ist seine Entropie.
+    variablen:
+      - { s: 'S', name: 'Entropie', einheit: 'J/K' }
+      - { s: 'k_B', name: 'Boltzmann-Konstante, $1{,}38 \cdot 10^{-23}$', einheit: 'J/K' }
+      - { s: 'W', name: 'Anzahl der Mikrozustände', key: W, wert: 1.18e17 }
+    rechner: { ausdruck: 'kB*ln(W)', s: 'S', einheit: 'J/K' }
+    gueltig: 'Wenn alle Mikrozustände gleich wahrscheinlich sind, also für ein abgeschlossenes System im Gleichgewicht. Die Simulation zählt nur, wie viele Teilchen links und rechts sind.'
+    beispiel: 'Bei 60 Teilchen gibt es $1{,}18 \cdot 10^{17}$ Möglichkeiten, sie genau halb und halb zu verteilen. Das ergibt $5{,}4 \cdot 10^{-22}$ J/K.'
+  - id: clausius-entropie
+    name: Entropieänderung durch Wärme
+    latex: '\Delta S = \frac{q_\mathrm{rev}}{T}'
+    aussage: Wärme erhöht die Entropie, bei tiefer Temperatur stärker als bei hoher.
+    variablen:
+      - { s: '\Delta S', name: 'Änderung der Entropie', einheit: 'J/(mol·K)' }
+      - { s: 'q_\mathrm{rev}', name: 'Umkehrbar aufgenommene Wärme', einheit: 'J/mol', key: q, wert: 6010 }
+      - { s: 'T', name: 'Absolute Temperatur', einheit: 'K', key: T, wert: 273.15 }
+    rechner: { ausdruck: 'q/T', s: '\Delta S', einheit: 'J/(mol·K)' }
+    gueltig: 'Für einen umkehrbaren Vorgang bei fester Temperatur, zum Beispiel Schmelzen am Schmelzpunkt. Ändert sich die Temperatur, muss man viele kleine Schritte zusammenzählen: $\Delta S = \int \mathrm{d}q_\mathrm{rev}/T$.'
+    beispiel: 'Schmelzendes Eis bei 0 °C: $6010 / 273{,}15 = 22{,}0$ J/(mol·K).'
+fehler:
+  - { falsch: 'Entropie kann nirgendwo abnehmen.', richtig: 'In einem Teil schon, zum Beispiel wenn Wasser gefriert. Dafür nimmt die Umgebung mehr Entropie auf. Nur die Summe sinkt nicht.' }
+  - { falsch: 'Die Teilchen wollen sich verteilen.', richtig: 'Sie bewegen sich ohne Ziel. Verteilt sind sie nur, weil es dafür viel mehr Möglichkeiten gibt.' }
+  - { falsch: 'Entropie ist dasselbe wie Energie.', richtig: 'Energie bleibt immer gleich groß. Entropie sagt, wie breit sie und die Teilchen verteilt sind.' }
+versuche:
+  - { titel: 'Wand geschlossen', auftrag: 'Beobachte die Entropiekurve. Dann schalte die Wand aus.', werte: { wand: true, N: 60, T: 300 }, beobachtung: 'Mit Wand ist die Entropie der Verteilung null, es gibt nur eine Möglichkeit. Ohne Wand steigt sie schnell fast bis zum Höchstwert.' }
+  - { titel: 'Nur vier Teilchen', auftrag: 'Warte ab. Sind irgendwann wieder alle links?', werte: { wand: false, N: 4, T: 600 }, beobachtung: 'Ja, das passiert immer wieder. Die Chance ist 1 zu 16. Die Entropie schwankt stark.' }
+  - { titel: 'Zweihundert Teilchen', auftrag: 'Und jetzt? Sieh dir die Chance an, dass alle links sind.', werte: { wand: false, N: 200, T: 300 }, beobachtung: 'Sie steht bei 1 zu $10^{60}$. So lange könntest du nie warten. Die Kurve bleibt dicht am Höchstwert.' }
+quiz:
+  - frage: 'Warum verteilen sich Gasteilchen im ganzen Raum?'
+    grad: 1
+    antworten: [{ t: 'Weil es dafür die meisten Möglichkeiten gibt', richtig: true, weil: 'Bei zufälliger Bewegung setzt sich das Wahrscheinlichste durch.' }, { t: 'Weil sie sich abstoßen', weil: 'Es geschieht auch ganz ohne Kräfte, wie in der Simulation.' }, { t: 'Weil dabei Energie frei wird', weil: 'Bei einem idealen Gas bleibt die Energie gleich.' }]
+  - frage: 'Vier Teilchen verteilen sich zufällig auf zwei Hälften. Wie viele gleich wahrscheinliche Anordnungen gibt es, wenn man die Teilchen unterscheidet?'
+    grad: 2
+    ergebnis: 16
+    einheit: Anordnungen
+    toleranz: 0.001
+    weil: 'Jedes Teilchen hat zwei Möglichkeiten: $2^4 = 16$.'
+  - frage: 'Bei welchem Vorgang nimmt die Entropie der Stoffe am stärksten zu?'
+    grad: 2
+    antworten: [{ t: 'Wasser verdampft', richtig: true, weil: 'Im Gas haben die Moleküle viel mehr Platz und Möglichkeiten.' }, { t: 'Wasser gefriert', weil: 'Im Eiskristall sind die Plätze festgelegt, die Entropie sinkt.' }, { t: 'Eis schmilzt', weil: 'Sie nimmt zu, aber viel weniger als beim Verdampfen: 22 gegen 109 J/(mol·K).' }]
+  - frage: 'Wasser siedet bei 373 K und nimmt dabei 40,65 kJ/mol auf. Wie groß ist die Entropieänderung?'
+    grad: 3
+    ergebnis: 109
+    einheit: J/(mol·K)
+    weil: '$40\,650 / 373 = 109$.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 16: Thermodynamics', url: 'https://openstax.org/books/chemistry-2e/pages/16-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: entropy', url: 'https://goldbook.iupac.org/terms/view/E02149' }
+verbindungen: [{ zu: gibbs-energie, warum: 'Hier kommen Energie und Entropie zusammen.' }, { zu: energie-waerme, warum: 'Der andere Antrieb von Reaktionen.' }, { zu: salze, warum: 'Warum sich auch Salze lösen, die dabei abkühlen.' }, { zu: gasvolumen, warum: 'Gasteilchen in ständiger Bewegung.' }]

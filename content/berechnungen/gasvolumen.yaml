@@ -1,0 +1,91 @@
+id: gasvolumen
+titel: Gase und Gasvolumen
+bereich: berechnungen
+grad: 2
+teaser: Schieb den Kolben, heiz das Gas auf und sieh zu, wie der Druck reagiert.
+stichworte: [Gas, Gasgesetz, ideales Gas, molares Volumen, Druck, Volumen, Temperatur, Kelvin, Boyle, Avogadro, Normbedingungen, absoluter Nullpunkt]
+fragen: ['Wie viel Platz braucht ein Mol Gas?', 'Warum platzt eine Spraydose in der Hitze?', 'Warum steigt ein Heißluftballon?', 'Was ist ein ideales Gas?']
+personen: [{ name: 'Robert Boyle', rolle: 'Beschrieb 1662, wie Druck und Volumen eines Gases zusammenhängen.' }, { name: 'Jacques Charles', rolle: 'Untersuchte um 1787, wie sich Gase beim Erwärmen ausdehnen.' }]
+simulationen: [{ id: gasgesetz, titel: 'Gas im Zylinder' }]
+was: |
+  Gasteilchen fliegen schnell durcheinander und prallen ständig gegen die Wände. Diese Stöße spürst du als Druck. Machst du den Raum kleiner oder das Gas heißer, wird der Druck größer. Zieh am Kolben und verändere die Temperatur.
+warum: |
+  Bei halbem Volumen haben die Teilchen einen kürzeren Weg bis zur Wand. Sie prallen doppelt so oft dagegen, der Druck verdoppelt sich.
+  Bei höherer **Temperatur** sind sie schneller. Sie stoßen öfter und kräftiger an.
+  In einem Gas ist zwischen den Teilchen fast nur leerer Raum. Darum ist es beinahe egal, welches Gas es ist. Ein Mol nimmt bei 0 °C und normalem Luftdruck etwa **22,4 Liter** ein, bei Zimmertemperatur rund 24 Liter.
+vorstellung: |
+  Stell dir einen Raum voller Flummis vor, die nie langsamer werden. Schiebst du eine Wand hinein, knallt es öfter. Wirfst du mehr Flummis dazu, auch.
+  Das Modell tut so, als wären die Teilchen winzig und würden sich nicht anziehen. Bei normaler Luft passt das sehr gut. Kurz bevor ein Gas flüssig wird, passt es nicht mehr.
+alltag: |
+  - Eine Spraydose darf nicht über 50 °C warm werden. Der Druck steigt, und sie kann platzen.
+  - Warme Luft dehnt sich aus. Im Heißluftballon ist sie dadurch leichter als die kalte Luft ringsum.
+  - Eine Luftpumpe presst Luft in ein kleines Volumen. Dabei steigt der Druck.
+  - Im Flugzeug bläht sich eine Chipstüte auf, weil der Luftdruck in der Kabine niedriger ist als am Boden.
+wissenschaft: |
+  Das **ideale Gasgesetz** $pV = nRT$ fasst mehrere alte Gesetze zusammen: Boyle und Mariotte ($p \sim 1/V$), Gay-Lussac und Charles ($V \sim T$) und Avogadro ($V \sim n$). Die Temperatur muss in Kelvin stehen, denn sie misst die mittlere Bewegungsenergie der Teilchen. Bei 0 K wäre sie im Modell null.
+  „Normbedingungen“ sind nicht einheitlich festgelegt. Bei 0 °C und 1013,25 hPa ist das molare Volumen 22,41 L/mol. Die IUPAC empfiehlt 1000 hPa, dann sind es 22,71 L/mol. Gib die Bedingungen deshalb immer an.
+  Reale Gase weichen ab, weil die Teilchen Platz brauchen und sich anziehen. Die Van-der-Waals-Gleichung berücksichtigt beides mit zwei Stoffkonstanten.
+formeln:
+  - id: ideales-gasgesetz
+    name: Ideales Gasgesetz
+    latex: 'V = \frac{n \cdot R \cdot T}{p}'
+    aussage: Mehr Teilchen oder mehr Wärme brauchen mehr Platz, mehr Druck verkleinert das Volumen.
+    variablen: [{ s: 'V', name: 'Volumen', einheit: 'L' }, { s: 'n', name: 'Stoffmenge', einheit: 'mol', key: n, wert: 1 }, { s: 'T', name: 'Temperatur in Kelvin', einheit: 'K', key: T, wert: 293.15 }, { s: 'p', name: 'Druck', einheit: 'hPa', key: p, wert: 1013.25 }, { s: 'R', name: 'Gaskonstante, 8,314 J/(mol K)', einheit: 'J/(mol K)' }]
+    rechner: { ausdruck: 'n*R*T/(p*100)*1000', s: 'V', einheit: 'L' }
+    gueltig: Für ideale Gase. Bei Zimmertemperatur und normalem Druck stimmt es für die meisten Gase auf etwa ein Prozent. Bei hohem Druck oder nahe am Siedepunkt braucht man genauere Gleichungen.
+    beispiel: 'Ein Mol bei 20 °C und 1013,25 hPa: 24,1 Liter.'
+  - id: molares-volumen
+    name: Stoffmenge aus dem Gasvolumen
+    latex: 'n = \frac{V}{V_m}'
+    aussage: Gasvolumen geteilt durch molares Volumen ergibt die Stoffmenge.
+    variablen: [{ s: 'n', name: 'Stoffmenge', einheit: 'mol' }, { s: 'V', name: 'Volumen des Gases', einheit: 'L', key: V, wert: 5 }, { s: 'V_m', name: 'Molares Volumen, 22,4 bei 0 °C und 24,1 bei 20 °C', einheit: 'L/mol', key: Vmol, wert: 24.1 }]
+    rechner: { ausdruck: 'V/Vmol', s: 'n', einheit: 'mol' }
+    gueltig: 'Nur wenn das molare Volumen zu Temperatur und Druck passt. Der Schulwert 24 L/mol gilt ungefähr bei Zimmertemperatur.'
+    beispiel: 'Ein Luftballon mit 5 Litern enthält bei 20 °C etwa 0,21 mol Gas.'
+herleitung:
+  titel: Woher kommen die 22,4 Liter?
+  annahmen: ['Das Gas verhält sich ideal.', 'Es sind 0 °C und 1013,25 hPa.']
+  schritte:
+    - { text: 'Nach Boyle ist das Volumen umgekehrt proportional zum Druck, nach Charles proportional zur absoluten Temperatur, nach Avogadro proportional zur Stoffmenge.', latex: 'V \sim \frac{n \cdot T}{p}' }
+    - { text: 'Der Umrechnungsfaktor ist für alle idealen Gase gleich. Er heißt Gaskonstante $R$.', latex: 'p \cdot V = n \cdot R \cdot T' }
+    - { text: 'Durch die Stoffmenge teilen ergibt das molare Volumen.', latex: 'V_m = \frac{V}{n} = \frac{R \cdot T}{p}' }
+    - { text: 'Zahlen einsetzen, alles in Grundeinheiten.', latex: 'V_m = \frac{8{,}314\ \mathrm{J/(mol\,K)} \cdot 273{,}15\ \mathrm{K}}{101\,325\ \mathrm{Pa}} = 0{,}02241\ \mathrm{m^3/mol} = 22{,}41\ \mathrm{L/mol}' }
+  ergebnis: In der Rechnung kommt kein Stoffname vor. Deshalb gilt der Wert für jedes ideale Gas, ob Wasserstoff oder Kohlenstoffdioxid.
+fehler:
+  - { falsch: 'Doppelte Temperatur in Grad Celsius heißt doppelter Druck.', richtig: 'Das gilt nur in Kelvin. Von 20 °C auf 40 °C steigt der Druck bei gleichem Volumen nur um etwa 7 Prozent.' }
+  - { falsch: 'Ein Mol Gas hat immer 22,4 Liter.', richtig: 'Das gilt bei 0 °C und 1013 hPa. In deinem Zimmer sind es rund 24 Liter.' }
+  - { falsch: 'Schwere Gasteilchen brauchen mehr Platz.', richtig: 'Bei gleichem Druck und gleicher Temperatur zählt nur die Anzahl. Das Gas aus schweren Teilchen hat dann eine höhere Dichte.' }
+gefahr: Gase in geschlossenen Behältern können beim Erhitzen mit großer Wucht bersten. Spraydosen, Gaskartuschen und Flaschen nie in die Nähe von Feuer oder in die pralle Sonne legen.
+versuche:
+  - { titel: 'Volumen halbieren', auftrag: 'Start mit 22 Litern: Merke dir den Druck. Zieh den Kolben dann auf 11 Liter.', werte: { V: 22, t: 0, n: 1 }, beobachtung: 'Aus etwa 1,03 bar werden 2,06 bar. Halbes Volumen, doppelter Druck.' }
+  - { titel: 'Absolute Temperatur verdoppeln', auftrag: '273 °C sind 546 Kelvin, also doppelt so viel wie bei 0 °C. Was macht der Druck?', werte: { V: 22, t: 273, n: 1 }, beobachtung: 'Er verdoppelt sich auf etwa 2,06 bar. Die Teilchen im Bild sind sichtbar schneller.' }
+  - { titel: 'Mehr Teilchen', auftrag: 'Zwei Mol im selben Raum: Welcher Druck stellt sich ein?', werte: { V: 22, t: 0, n: 2 }, beobachtung: 'Wieder der doppelte Druck, etwa 2,06 bar. Doppelt so viele Teilchen stoßen doppelt so oft an.' }
+  - { titel: 'Eiskalt', auftrag: 'Kühl das Gas auf −100 °C ab. Wird der Druck null?', werte: { V: 22, t: -100, n: 1 }, beobachtung: 'Nein, er sinkt nur auf 0,65 bar. −100 °C sind immer noch 173 Kelvin.' }
+quiz:
+  - frage: Du drückst ein Gas bei gleicher Temperatur auf ein Drittel seines Volumens zusammen. Was passiert mit dem Druck?
+    grad: 1
+    antworten: [{ t: 'Er verdreifacht sich.', richtig: true, weil: 'Druck mal Volumen bleibt bei gleicher Temperatur gleich.' }, { t: 'Er sinkt auf ein Drittel.', weil: 'Das wäre beim Ausdehnen auf das Dreifache der Fall.' }, { t: 'Er bleibt gleich.', weil: 'Die Teilchen treffen im kleineren Raum öfter auf die Wände.' }]
+  - frage: Wie viel Kelvin sind 27 °C? (gerundet auf ganze Kelvin)
+    grad: 1
+    ergebnis: 300
+    einheit: K
+    toleranz: 0.001
+    weil: '$27 + 273{,}15 = 300{,}15$, also rund 300 K.'
+  - frage: Wie viel Liter nehmen 3 mol Gas bei 0 °C und 1013 hPa ein? (molares Volumen 22,4 L/mol)
+    grad: 2
+    ergebnis: 67.2
+    einheit: L
+    weil: '$V = n \cdot V_m = 3 \cdot 22{,}4 = 67{,}2\ \mathrm{L}$.'
+  - frage: Zwei gleich große Ballons enthalten Helium und Kohlenstoffdioxid bei gleichem Druck und gleicher Temperatur. Was stimmt?
+    grad: 2
+    antworten: [{ t: 'In beiden sind gleich viele Teilchen.', richtig: true, weil: 'Das ist die Aussage von Avogadro. Verschieden ist nur die Masse.' }, { t: 'Im Heliumballon sind mehr Teilchen, weil sie kleiner sind.', weil: 'Die Größe der Teilchen spielt kaum eine Rolle, denn sie füllen nur einen winzigen Teil des Raums.' }, { t: 'Beide wiegen gleich viel.', weil: 'Ein Molekül CO₂ ist elfmal so schwer wie ein Heliumatom.' }]
+  - frage: 'In einer verschlossenen Dose herrschen bei 20 °C 3,0 bar. Welcher Druck herrscht bei 300 °C, wenn sie dicht bleibt?'
+    grad: 3
+    ergebnis: 5.87
+    einheit: bar
+    weil: 'Bei gleichem Volumen gilt $p_2 = p_1 \cdot T_2/T_1 = 3{,}0 \cdot 573/293 = 5{,}87\ \mathrm{bar}$. Deshalb sind Dosen im Feuer gefährlich.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 9: Gases', url: 'https://openstax.org/books/chemistry-2e/pages/9-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST, Naturkonstanten', url: 'https://physics.nist.gov/cuu/Constants/', hinweis: 'Gaskonstante und molares Volumen.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition der Normbedingungen.' }
+verbindungen: [{ zu: stoffmenge, warum: 'Das Gasvolumen ist ein einfacher Weg, Mol zu messen.' }, { zu: stoechiometrie, warum: 'Damit berechnest du, wie viel Gas eine Reaktion liefert.' }, { zu: gleichgewicht, warum: 'Druck verschiebt Gleichgewichte mit Gasen.' }, { zu: reaktionsgeschwindigkeit, warum: 'Schnellere Teilchen stoßen öfter zusammen.' }]

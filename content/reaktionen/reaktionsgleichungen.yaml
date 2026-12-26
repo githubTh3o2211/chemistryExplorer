@@ -1,0 +1,80 @@
+id: reaktionsgleichungen
+titel: Reaktionsgleichungen
+bereich: reaktionen
+grad: 1
+teaser: Bring eine Waage ins Gleichgewicht, auf der Atome statt Gewichte liegen.
+stichworte: [Reaktionsgleichung, ausgleichen, Koeffizient, Index, Edukt, Produkt, Ausgangsstoff, Atomerhaltung, Massenerhaltung, Lavoisier, Verbrennung]
+fragen: ['Wie gleiche ich eine Reaktionsgleichung aus?', 'Was bedeuten die Zahlen vor den Formeln?', 'Wohin verschwindet Holz beim Verbrennen?', 'Was ist ein Edukt?']
+personen: [{ name: 'Antoine Lavoisier', rolle: 'Wog im 18. Jahrhundert Stoffe vor und nach Reaktionen und machte die Erhaltung der Masse zur Grundlage der Chemie.' }, { name: 'Marie Lavoisier', rolle: 'Führte Laborbuch, übersetzte Fachtexte und zeichnete die Versuchsaufbauten.' }]
+simulationen: [{ id: ausgleichen, titel: 'Gleichung ausgleichen' }, { id: reaktion, titel: 'Reaktion ansehen' }]
+was: |
+  Eine Reaktionsgleichung ist ein Rezept in Kurzschrift. Links stehen die Ausgangsstoffe, rechts die Produkte. Weil Atome bei einer Reaktion nicht verschwinden, müssen links und rechts gleich viele von jeder Sorte stehen. Stell die Anzahlen so ein, dass die Waage stimmt.
+warum: |
+  Bei einer chemischen Reaktion werden **Atome nur neu verbunden**. Kein Atom entsteht neu, keines geht verloren, und aus Kohlenstoff wird nie Eisen.
+  Deshalb setzt man Zahlen vor die Formeln. Diese Zahlen heißen **Koeffizienten**. $2\,\mathrm{H_2O}$ heißt: zwei ganze Wassermoleküle. Die kleine Zahl unten in der Formel ist der **Index**. Sie gehört fest zum Stoff. Wer aus $\mathrm{H_2O}$ einfach $\mathrm{H_2O_2}$ macht, hat kein Wasser mehr, sondern Wasserstoffperoxid.
+vorstellung: |
+  Denk an Klemmbausteine. Du nimmst ein Auto auseinander und baust ein Haus daraus. Die Steine sind dieselben, nur ihre Anordnung ist neu.
+  Beim Ausgleichen fragst du: Wie viele Autos brauche ich, damit genau ganze Häuser herauskommen und kein Stein übrig bleibt?
+alltag: |
+  - Brennt Holz, bleibt nur wenig Asche. Der größte Teil der Atome ist als Kohlenstoffdioxid und Wasserdampf in die Luft gegangen.
+  - Im Automotor wird pro Liter Benzin mehr als zwei Kilogramm $\mathrm{CO_2}$ frei. Es wiegt mehr als das Benzin, weil Sauerstoff aus der Luft dazukommt.
+  - Fabriken berechnen aus Gleichungen, wie viel Rohstoff sie einkaufen müssen.
+wissenschaft: |
+  Beim Ausgleichen stellt man für jedes Element eine Bilanz auf. Bei $a\,\mathrm{CH_4} + b\,\mathrm{O_2} \rightarrow c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$ gilt für C: $a = c$, für H: $4a = 2d$, für O: $2b = 2c + d$. Mit $a = 1$ folgt $c = 1$, $d = 2$, $b = 2$.
+  Mathematisch ist das ein **lineares Gleichungssystem**. Üblich ist die Lösung mit den kleinsten ganzen Zahlen. Bei Ionengleichungen muss zusätzlich die **Ladung** auf beiden Seiten gleich sein.
+  Die Koeffizienten geben auch das Verhältnis der [Stoffmengen](thema:stoffmenge) an. Damit beginnt die [Stöchiometrie](thema:stoechiometrie). Über Tempo, Zwischenstufen oder darüber, ob die Reaktion überhaupt abläuft, sagt die Gleichung nichts.
+formeln:
+  - id: massenerhaltung
+    name: Erhaltung der Masse
+    latex: 'm_\mathrm{vorher} = m_\mathrm{nachher}'
+    aussage: Alle Ausgangsstoffe zusammen wiegen so viel wie alle Produkte zusammen.
+    variablen:
+      - { s: 'm_1', name: 'Masse des ersten Ausgangsstoffs', einheit: 'g', key: m1, wert: 4 }
+      - { s: 'm_2', name: 'Masse des zweiten Ausgangsstoffs', einheit: 'g', key: m2, wert: 32 }
+      - { s: 'm_\mathrm{nachher}', name: 'Masse aller Produkte', einheit: 'g' }
+    rechner: { ausdruck: 'm1+m2', s: 'm_\mathrm{nachher}', einheit: 'g' }
+    gueltig: 'Wenn nichts entweicht und alles reagiert. Streng genommen ändert die frei werdende Energie die Masse um $\Delta m = E/c^2$. Bei chemischen Reaktionen ist das so wenig, dass keine normale Waage es anzeigt.'
+    beispiel: '4 g Wasserstoff und 32 g Sauerstoff ergeben 36 g Wasser.'
+  - id: koeffizienten-verhaeltnis
+    name: Verhältnis der Stoffmengen
+    latex: '\frac{n_\mathrm{A}}{\nu_\mathrm{A}} = \frac{n_\mathrm{B}}{\nu_\mathrm{B}}'
+    aussage: Die Koeffizienten verraten, wie viel Mol eines Stoffs auf wie viel Mol eines anderen kommen.
+    variablen:
+      - { s: 'n_\mathrm{A}', name: 'Stoffmenge des bekannten Stoffs', einheit: 'mol', key: nA, wert: 1 }
+      - { s: '\nu_\mathrm{A}', name: 'Koeffizient des bekannten Stoffs', key: vA, wert: 1 }
+      - { s: '\nu_\mathrm{B}', name: 'Koeffizient des gesuchten Stoffs', key: vB, wert: 2 }
+      - { s: 'n_\mathrm{B}', name: 'Stoffmenge des gesuchten Stoffs', einheit: 'mol' }
+    rechner: { ausdruck: 'nA*vB/vA', s: 'n_\mathrm{B}', einheit: 'mol' }
+    gueltig: Für vollständigen Umsatz und eine richtig ausgeglichene Gleichung.
+    beispiel: 'Für 1 mol Methan braucht man 2 mol Sauerstoff.'
+fehler:
+  - { falsch: 'Zum Ausgleichen darf man die kleinen Zahlen in der Formel ändern.', richtig: 'Dann steht dort ein anderer Stoff. Verändern darfst du nur die großen Zahlen davor.' }
+  - { falsch: 'Beim Verbrennen wird Stoff vernichtet.', richtig: 'Die Atome stecken in Gasen, die man nicht sieht. In einem geschlossenen Gefäß bleibt die Masse gleich.' }
+  - { falsch: 'Links und rechts müssen gleich viele Moleküle stehen.', richtig: 'Gleich bleiben muss nur die Zahl der Atome. Bei $\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$ werden aus drei Molekülen zwei.' }
+versuche:
+  - { titel: 'Methan ausgleichen', auftrag: 'Alle Zahlen stehen auf 1. Welche Elemente stimmen schon, welche nicht?', werte: { aufgabe: methan, a: 1, b: 1, c: 1, d: 1 }, beobachtung: 'Nur Kohlenstoff stimmt. Links sind 4 H und 2 O, rechts 2 H und 3 O. Mit zwei Wassermolekülen und zwei Sauerstoffmolekülen passt alles.' }
+  - { titel: 'Zu große Zahlen', auftrag: 'Hier ist die Gleichung ausgeglichen. Geht es auch mit weniger?', werte: { aufgabe: wasser, a: 4, b: 2, c: 4 }, beobachtung: 'Ja. Alle Zahlen lassen sich durch zwei teilen: 2, 1 und 2. Man schreibt immer die kleinsten ganzen Zahlen.' }
+  - { titel: 'Eisen aus Erz', auftrag: 'Bring diese Reaktion aus dem Hochofen ins Gleichgewicht. Fang beim Eisen an.', werte: { aufgabe: eisen, a: 1, b: 1, c: 1, d: 1 }, beobachtung: 'Es braucht 1, 3, 2 und 3. Drei CO nehmen dem Eisenoxid seine drei O-Atome ab.' }
+  - { titel: 'Atome verfolgen', sim: reaktion, auftrag: 'Geh die Verbrennung von Methan Schritt für Schritt durch und zähle die Atome.', werte: { reaktion: methan, schritt: 0 }, beobachtung: 'In jedem Schritt sind es ein C, vier H und vier O. Nur ihre Partner wechseln.' }
+quiz:
+  - frage: 'Welche Zahl darfst du beim Ausgleichen verändern?'
+    grad: 1
+    antworten: [{ t: 'Die Zahl vor der Formel', richtig: true, weil: 'Sie gibt an, wie viele Teilchen beteiligt sind.' }, { t: 'Die kleine Zahl in der Formel', weil: 'Damit würdest du den Stoff selbst ändern.' }, { t: 'Beide', weil: 'Der Index gehört fest zum Stoff, er bleibt immer stehen.' }]
+  - frage: 'Gleiche aus: $\mathrm{N_2 + H_2 \rightarrow NH_3}$. Welche Zahl steht vor $\mathrm{H_2}$?'
+    grad: 2
+    ergebnis: 3
+    einheit: Moleküle
+    toleranz: 0.001
+    weil: 'Aus einem $\mathrm{N_2}$ werden zwei $\mathrm{NH_3}$. Darin stecken sechs H-Atome, also drei $\mathrm{H_2}$.'
+  - frage: '12 g Kohlenstoff verbrennen vollständig zu 44 g Kohlenstoffdioxid. Wie viel Gramm Sauerstoff waren nötig?'
+    grad: 2
+    ergebnis: 32
+    einheit: g
+    weil: 'Die Masse bleibt erhalten: $44 - 12 = 32$.'
+  - frage: 'Wie lauten die Koeffizienten für $\mathrm{Al + O_2 \rightarrow Al_2O_3}$?'
+    grad: 3
+    antworten: [{ t: '4, 3, 2', richtig: true, weil: 'Links und rechts stehen dann 4 Al und 6 O.' }, { t: '2, 3, 1', weil: 'Rechts wären nur 3 O-Atome, links aber 6.' }, { t: '2, 1, 1', weil: 'Links stehen 2 O-Atome, rechts 3. Das passt nicht.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 4: Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'IUPAC Gold Book: chemical reaction equation', url: 'https://goldbook.iupac.org/terms/view/C01034', hinweis: 'Die genaue Fachdefinition.' }
+verbindungen: [{ zu: reaktionsablauf, warum: 'Was zwischen linker und rechter Seite passiert.' }, { zu: stoechiometrie, warum: 'Mit den Koeffizienten Mengen berechnen.' }, { zu: stoffmenge, warum: 'Koeffizienten zählen Mol genauso wie Teilchen.' }, { zu: redoxreaktionen, warum: 'Hier gleicht man auch die Elektronen aus.' }]

@@ -1,0 +1,89 @@
+id: polare-bindung
+titel: Polare Bindungen
+bereich: molekuele
+grad: 2
+teaser: Wer zieht stärker? Stell zwei Atome gegeneinander und beobachte die Elektronen.
+stichworte: [polar, Polarität, Elektronegativität, Teilladung, Dipol, Dipolmoment, polare Atombindung, Delta plus, Debye, ionischer Anteil]
+fragen: ['Was ist eine polare Bindung?', 'Warum ist Wasser polar?', 'Warum mischen sich Öl und Wasser nicht?', 'Warum ist CO₂ unpolar?']
+personen: [{ name: 'Linus Pauling', rolle: 'Führte die Elektronegativität ein.' }, { name: 'Peter Debye', rolle: 'Untersuchte Dipolmomente. Nach ihm ist die Einheit benannt.' }]
+simulationen: [{ id: polaritaet, titel: 'Tauziehen um Elektronen' }, { id: molekuel, titel: 'Polare Moleküle in 3D' }]
+was: |
+  Nicht jedes Atom zieht gleich stark an den gemeinsamen Elektronen. Im Chlorwasserstoff gewinnt das Chlor. Es wird ein wenig negativ, der Wasserstoff ein wenig positiv. So eine Bindung heißt polar. Wähle zwei Atome und schau, wohin die Wolke rutscht.
+warum: |
+  Wie stark ein Atom in einer Bindung an den Elektronen zieht, gibt die **Elektronegativität** an. Fluor hat mit 3,98 den höchsten Wert, Caesium mit 0,79 einen der niedrigsten.
+  Sind die Werte gleich, wird gerecht geteilt. Je größer der Unterschied, desto stärker verschieben sich die Elektronen. Es entstehen **Teilladungen**, geschrieben als δ+ und δ−. Ist der Unterschied sehr groß, gehört das Paar praktisch ganz einem Atom. Dann spricht man von einer [Ionenbindung](thema:ionenbindung).
+vorstellung: |
+  Zwei Leute ziehen an einem Seil, in der Mitte hängt ein Tuch. Sind beide gleich stark, bleibt das Tuch in der Mitte. Ist einer stärker, wandert es zu ihm. Das Tuch ist das Elektronenpaar. Bei der Ionenbindung hat einer das Tuch ganz zu sich gezogen.
+alltag: |
+  - Die Mikrowelle versetzt polare Wassermoleküle in Drehung. Der Teller aus Porzellan bleibt eher kühl.
+  - Öl ist unpolar und mischt sich nicht mit Wasser. Seife vermittelt, weil sie ein polares und ein unpolares Ende hat.
+  - Ein geriebener Luftballon lenkt einen dünnen Wasserstrahl ab. Wasser wird von elektrischen Ladungen angezogen.
+wissenschaft: |
+  Das Maß für die Polarität ist das **Dipolmoment** $\mu$. Es wird in Debye angegeben: $1\ \mathrm{D} = 3{,}336 \cdot 10^{-30}\ \mathrm{C\,m}$. In der Chemie zeigt der Pfeil meist von δ+ nach δ−, in der Physik ist es andersherum.
+  Ein Molekül mit polaren Bindungen kann trotzdem unpolar sein. In $\mathrm{CO_2}$ zeigen zwei gleich große Dipole genau in entgegengesetzte Richtungen und heben sich auf. In $\mathrm{H_2O}$ ist das Molekül gewinkelt, deshalb bleibt etwas übrig. Es kommt also immer auch auf die [Form](thema:molekuelgeometrie) an.
+  Die Grenzen 0,4 und 1,7 sind reine Faustregeln. Fluorwasserstoff hat $\Delta EN = 1{,}78$ und besteht trotzdem aus Molekülen. Auch die Elektronegativität allein reicht nicht immer: In CO zeigt der winzige Dipol andersherum als erwartet.
+formeln:
+  - id: elektronegativitaetsdifferenz
+    name: Unterschied der Elektronegativität
+    latex: '\Delta EN = |EN_A - EN_B|'
+    aussage: Je größer der Unterschied, desto polarer ist die Bindung.
+    variablen: [{ s: '\Delta EN', name: 'Differenz der Elektronegativität' }, { s: 'EN_A', name: 'Elektronegativität des ersten Atoms', key: a, wert: 3.44 }, { s: 'EN_B', name: 'Elektronegativität des zweiten Atoms', key: b, wert: 2.2 }]
+    rechner: { ausdruck: 'abs(a-b)', s: '\Delta EN', einheit: 'nach Pauling' }
+    gueltig: 'Unter 0,4 nennt man die Bindung meist unpolar, darüber polar, ab etwa 1,7 überwiegend ionisch. Diese Grenzen sind Schulregeln. In Wirklichkeit ist der Übergang fließend.'
+    beispiel: 'O und H: $|3{,}44 - 2{,}20| = 1{,}24$. Die Bindung ist polar.'
+  - id: ionischer-anteil-pauling
+    name: Ionischer Anteil nach Pauling
+    latex: 'I = 1 - e^{-\Delta EN^2/4}'
+    aussage: Schätzt, wie viel Prozent Ionenbindung in einer Bindung stecken.
+    variablen: [{ s: 'I', name: 'Ionischer Anteil', einheit: '%' }, { s: '\Delta EN', name: 'Differenz der Elektronegativität', key: d, wert: 0.96 }]
+    rechner: { ausdruck: '100*(1-exp(-d^2/4))', s: 'I', einheit: '%' }
+    gueltig: 'Eine Näherung, die Pauling an gemessene Dipolmomente angepasst hat. Der ionische Anteil ist keine direkt messbare Größe.'
+    beispiel: 'Für HCl mit $\Delta EN = 0{,}96$ ergibt sich rund 21 %.'
+  - id: dipolmoment
+    name: Dipolmoment
+    latex: '\mu = q \cdot d'
+    aussage: Ladung mal Abstand ergibt die Stärke des Dipols.
+    variablen: [{ s: '\mu', name: 'Dipolmoment', einheit: 'D' }, { s: 'q', name: 'Teilladung in Elementarladungen', key: q, wert: 0.18 }, { s: 'd', name: 'Abstand der Ladungen', einheit: 'pm', key: d, wert: 127.5 }]
+    rechner: { ausdruck: '0.048032*q*d', s: '\mu', einheit: 'D' }
+    gueltig: 'Für zwei punktförmige Ladungen. Echte Elektronenwolken sind verschmiert, deshalb ist $q$ hier nur eine gedachte Teilladung. Der Rechner rechnet Elementarladung und Pikometer in Debye um.'
+    beispiel: 'Mit $q = 0{,}18$ und 127,5 pm ergibt sich 1,10 D. Gemessen sind für HCl 1,11 D.'
+herleitung:
+  titel: Wie ionisch ist Chlorwasserstoff?
+  annahmen: ['Das gemessene Dipolmoment von HCl beträgt 1,11 D.', 'Der Abstand der Kerne ist 127,5 pm.', 'Die Ladungen sitzen als Punkte an den Kernen.']
+  schritte:
+    - { text: 'Wäre HCl vollständig aus Ionen aufgebaut, trüge jedes Atom eine ganze Elementarladung.', latex: '\mu_\mathrm{ion} = e \cdot d = 1{,}602\cdot10^{-19}\ \mathrm{C} \cdot 127{,}5\cdot10^{-12}\ \mathrm{m} = 2{,}04\cdot10^{-29}\ \mathrm{C\,m}' }
+    - { text: 'Umgerechnet in Debye ist das viel mehr als gemessen.', latex: '\mu_\mathrm{ion} = \frac{2{,}04\cdot10^{-29}}{3{,}336\cdot10^{-30}}\ \mathrm{D} = 6{,}12\ \mathrm{D}' }
+    - { text: 'Das Verhältnis zeigt, welcher Teil einer Elementarladung wirklich verschoben ist.', latex: '\frac{1{,}11}{6{,}12} = 0{,}18' }
+  ergebnis: 'In HCl ist etwa ein Fünftel einer Elementarladung verschoben. Die Bindung ist also eine polare Atombindung und keine Ionenbindung. Paulings Formel liefert mit 21 % fast dasselbe.'
+fehler:
+  - { falsch: 'Ein Molekül mit polaren Bindungen ist immer polar.', richtig: 'Bei symmetrischer Form heben sich die Dipole auf, zum Beispiel in CO₂ und CCl₄.' }
+  - { falsch: 'δ+ bedeutet, dass ein Elektron fehlt.', richtig: 'Es fehlt nur ein Bruchteil der Elektronendichte. Eine ganze Ladung hätte erst ein Ion.' }
+  - { falsch: 'Bei ΔEN = 1,7 schaltet die Bindung auf ionisch um.', richtig: 'Es gibt keinen Schalter. Der ionische Anteil steigt nach und nach an.' }
+versuche:
+  - { titel: 'Gerecht geteilt', auftrag: 'Stell zweimal Wasserstoff ein. Wo sitzt die Wolke?', werte: { a: H, b: H }, beobachtung: 'Genau in der Mitte. Bei gleichen Atomen ist die Bindung völlig unpolar.' }
+  - { titel: 'Chlor zieht', auftrag: 'Wie groß ist der ionische Anteil bei HCl?', werte: { a: H, b: Cl }, beobachtung: 'Etwa 21 %. Die Wolke ist zum Chlor verschoben, es bleibt aber eine Atombindung.' }
+  - { titel: 'Fast alles auf einer Seite', auftrag: 'Vergleiche HCl mit Natrium und Chlor.', werte: { a: Na, b: Cl }, beobachtung: 'ΔEN ist 2,23, der ionische Anteil liegt über 70 %. Das Elektronenpaar gehört praktisch dem Chlor.' }
+  - { titel: 'Dipole heben sich auf', sim: molekuel, auftrag: 'Schalte bei CO₂ die Polarität ein und vergleiche mit Wasser.', werte: { molekuel: co2, polar: true }, beobachtung: 'Die Sauerstoffatome sind negativ, der Kohlenstoff ist positiv. Weil alles auf einer Linie liegt, ist das Dipolmoment trotzdem null. Bei Wasser sind es 1,85 D.' }
+quiz:
+  - frage: Welche Bindung ist am stärksten polar?
+    grad: 1
+    antworten: [{ t: 'H und F', richtig: true, weil: 'Der Unterschied ist mit 1,78 am größten.' }, { t: 'H und Cl', weil: 'Hier sind es 0,96.' }, { t: 'H und H', weil: 'Gleiche Atome teilen genau gleich.' }]
+  - frage: Berechne ΔEN für Kohlenstoff (2,55) und Sauerstoff (3,44).
+    grad: 1
+    ergebnis: 0.89
+    einheit: nach Pauling
+    toleranz: 0.01
+    weil: '$3{,}44 - 2{,}55 = 0{,}89$. Die Bindung ist polar.'
+  - frage: Warum ist Tetrachlormethan CCl₄ unpolar?
+    grad: 2
+    antworten: [{ t: 'Die vier Bindungsdipole zeigen in die Ecken eines Tetraeders und heben sich auf', richtig: true, weil: 'Gleich große Dipole in symmetrischer Anordnung ergeben zusammen null.' }, { t: 'C und Cl haben die gleiche Elektronegativität', weil: 'Der Unterschied beträgt 0,61. Jede einzelne Bindung ist polar.' }, { t: 'Es enthält keinen Wasserstoff', weil: 'Das ist für die Polarität nicht entscheidend, SO₂ ist auch ohne Wasserstoff polar.' }]
+  - frage: 'Ein Molekül AB hat den Abstand 100 pm und ein Dipolmoment von 2,40 D. Eine volle Ladung ergäbe 4,80 D. Wie groß ist der ionische Anteil?'
+    grad: 3
+    ergebnis: 50
+    einheit: '%'
+    weil: '$2{,}40 / 4{,}80 = 0{,}50$, also 50 %.'
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 7: Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST CCCBDB', url: 'https://cccbdb.nist.gov/', hinweis: 'Gemessene Geometrien und Dipolmomente.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition von electronegativity, englisch.' }
+verbindungen: [{ zu: periodentrends, warum: 'Woher die Elektronegativität kommt.' }, { zu: zwischenmolekulare-kraefte, warum: 'Polare Moleküle ziehen sich an.' }, { zu: ionenbindung, warum: 'Der Grenzfall mit großem Unterschied.' }, { zu: molekuelgeometrie, warum: 'Die Form entscheidet, ob sich Dipole aufheben.' }]

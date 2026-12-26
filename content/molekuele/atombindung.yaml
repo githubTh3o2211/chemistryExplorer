@@ -1,0 +1,82 @@
+id: atombindung
+titel: Die Atombindung
+bereich: molekuele
+grad: 1
+teaser: Schieb zwei Atome zusammen, bis sie einrasten. Und dann noch ein Stück weiter.
+stichworte: [Atombindung, kovalente Bindung, Elektronenpaarbindung, Elektronenpaar, Molekül, Bindungslänge, Bindungsenergie, Einfachbindung, Doppelbindung, Dreifachbindung, Morse]
+fragen: ['Was hält zwei Atome zusammen?', 'Warum gibt es Wasserstoff nur als H₂?', 'Was ist eine Doppelbindung?', 'Warum reagiert Stickstoff so ungern?']
+personen: [{ name: 'Gilbert N. Lewis', rolle: 'Erklärte 1916 die Bindung durch gemeinsame Elektronenpaare.' }, { name: 'Walter Heitler und Fritz London', rolle: 'Berechneten 1927 als Erste die Bindung in H₂ mit der Quantenmechanik.' }]
+simulationen: [{ id: bindungskurve, titel: 'Zwei Atome nähern sich an' }, { id: molekuel, titel: 'Moleküle in 3D' }]
+was: |
+  Zwei Wasserstoffatome treffen sich und bleiben zusammen. Sie teilen sich ein Elektronenpaar. Das ist eine Atombindung, auch kovalente Bindung genannt. Zieh die Atome näher zusammen und beobachte die Energie: Irgendwo gibt es einen Abstand, an dem alles passt.
+warum: |
+  Zwischen den beiden positiven Kernen halten sich die gemeinsamen Elektronen auf. Sie ziehen beide Kerne an und wirken wie Klebstoff.
+  Kommen sich die Atome zu nahe, stoßen sich die Kerne und die inneren Elektronen ab. Beim richtigen Abstand sind Anziehung und Abstoßung gleich groß. Das ist die **Bindungslänge**.
+  Beim Verbinden wird Energie frei. Genau diese **Bindungsenergie** musst du aufbringen, um die Atome wieder zu trennen. Teilen sich Atome zwei oder drei Elektronenpaare, ist die Bindung kürzer und fester.
+vorstellung: |
+  Stell dir eine Murmel in einer Mulde vor. Links steigt der Boden steil an, rechts flach. Die Murmel rollt an die tiefste Stelle und bleibt dort liegen. Um sie aus der Mulde zu holen, musst du Arbeit leisten. Die Kurve in der Simulation ist so eine Mulde.
+  Oder denk an zwei Kinder, die zusammen eine Decke haben. Beide wollen warm bleiben, also rücken sie zusammen. Zu eng wird es aber auch ungemütlich.
+alltag: |
+  - Fast alles, was dich ausmacht, hält durch Atombindungen: Eiweiß, Fett, Erbgut.
+  - Stickstoff macht 78 % der Luft aus. Seine Dreifachbindung ist so fest, dass er beim Atmen einfach wieder herauskommt.
+  - Diamant ist so hart, weil jedes Atom vier feste Atombindungen hat.
+wissenschaft: |
+  Die Bindung ist ein Effekt der Quantenmechanik. Überlappen zwei Atomorbitale passend, entsteht ein bindendes Molekülorbital mit niedrigerer Energie. Zwei Elektronen mit entgegengesetztem Spin füllen es. Es gibt immer auch ein antibindendes Orbital. Bei Helium wären beide voll, deshalb ist $\mathrm{He_2}$ nicht als normale Bindung stabil.
+  Überlappen die Orbitale auf der Verbindungslinie der Kerne, heißt die Bindung **σ-Bindung**. Überlappen p-Orbitale seitlich, entsteht eine **π-Bindung**. Eine Doppelbindung besteht aus einer σ- und einer π-Bindung.
+  Die Kurve lässt sich gut mit dem Morse-Potenzial beschreiben. Selbst im tiefsten Zustand schwingt das Molekül noch ein wenig. Diese Nullpunktsenergie macht die messbare Bindungsenergie etwas kleiner als die Tiefe der Mulde.
+formeln:
+  - id: reaktionsenthalpie-bindungen
+    name: Reaktionswärme aus Bindungsenergien
+    latex: '\Delta H \approx \sum D_\mathrm{gebrochen} - \sum D_\mathrm{gebildet}'
+    aussage: Bindungen zu brechen kostet Energie, Bindungen zu bilden liefert welche.
+    variablen: [{ s: '\Delta H', name: 'Reaktionsenthalpie', einheit: 'kJ/mol' }, { s: '\sum D_\mathrm{gebrochen}', name: 'Summe der gebrochenen Bindungen', einheit: 'kJ/mol', key: a, wert: 679 }, { s: '\sum D_\mathrm{gebildet}', name: 'Summe der neuen Bindungen', einheit: 'kJ/mol', key: b, wert: 862 }]
+    rechner: { ausdruck: 'a-b', s: '\Delta H', einheit: 'kJ/mol' }
+    gueltig: 'Nur für Gase. In größeren Molekülen nimmt man Mittelwerte, das Ergebnis ist dann eine Schätzung. Genau rechnet man mit Bildungsenthalpien.'
+    beispiel: '$\mathrm{H_2 + Cl_2 \rightarrow 2\,HCl}$: Es brechen $436 + 243 = 679$, es entstehen $2 \cdot 431 = 862$. Also $\Delta H \approx -183\ \mathrm{kJ}$.'
+  - id: bindungslaenge-schaetzen
+    name: Bindungslänge schätzen
+    latex: 'd \approx r_A + r_B'
+    aussage: Der Abstand der Kerne ist ungefähr die Summe der Kovalenzradien.
+    variablen: [{ s: 'd', name: 'Bindungslänge', einheit: 'pm' }, { s: 'r_A', name: 'Kovalenzradius des ersten Atoms', einheit: 'pm', key: a, wert: 76 }, { s: 'r_B', name: 'Kovalenzradius des zweiten Atoms', einheit: 'pm', key: b, wert: 102 }]
+    rechner: { ausdruck: 'a+b', s: 'd', einheit: 'pm' }
+    gueltig: 'Für Einfachbindungen. Mehrfachbindungen sind kürzer, stark polare Bindungen meist auch.'
+    beispiel: 'Kohlenstoff und Chlor: $76 + 102 = 178$ pm. In Tetrachlormethan misst man 177 pm.'
+herleitung:
+  titel: Wo liegt der tiefste Punkt der Kurve?
+  annahmen: ['Die Energie folgt dem Morse-Potenzial.', 'Getrennte Atome haben die Energie null.']
+  schritte:
+    - { text: 'So hängt die Energie vom Abstand $r$ ab. $D$ ist die Tiefe der Mulde, $a$ ihre Steilheit.', latex: 'E(r) = D\left[\left(1 - e^{-a(r-r_0)}\right)^2 - 1\right]' }
+    - { text: 'Am tiefsten Punkt ist die Steigung null. Dort wirkt keine Kraft.', latex: '\frac{dE}{dr} = 2Da\,\left(1 - e^{-a(r-r_0)}\right) e^{-a(r-r_0)} = 0' }
+    - { text: 'Das geht nur, wenn die Klammer null ist, also genau beim Abstand $r_0$.', latex: 'e^{-a(r-r_0)} = 1 \;\Rightarrow\; r = r_0' }
+    - { text: 'Einsetzen liefert die Energie an dieser Stelle.', latex: 'E(r_0) = -D' }
+  ergebnis: 'Der Abstand mit der kleinsten Energie ist die Bindungslänge. Die Tiefe der Mulde ist die Energie, die du zum Trennen brauchst.'
+fehler:
+  - { falsch: 'In chemischen Bindungen steckt Energie, die beim Zerbrechen frei wird.', richtig: 'Es ist umgekehrt. Brechen kostet Energie, Bilden setzt sie frei. Beim Verbrennen entstehen einfach festere Bindungen, als vorher da waren.' }
+  - { falsch: 'Eine Bindung ist ein fester Stab.', richtig: 'Sie verhält sich eher wie eine Feder. Die Atome schwingen ständig um den Gleichgewichtsabstand.' }
+  - { falsch: 'Eine Doppelbindung ist genau doppelt so stark wie eine Einfachbindung.', richtig: 'Meist weniger. Zwischen Kohlenstoffatomen sind es rund 610 statt 350 kJ/mol, denn die π-Bindung ist schwächer als die σ-Bindung.' }
+versuche:
+  - { titel: 'Einrasten', auftrag: 'Schieb zwei Wasserstoffatome langsam zusammen. Bei welchem Abstand ist die Energie am kleinsten?', werte: { paar: h2, r: 200 }, beobachtung: 'Bei 74 pm. Dort wirkt keine Kraft mehr, weder anziehend noch abstoßend.' }
+  - { titel: 'Zu nah', auftrag: 'Drück die Atome auf 45 pm zusammen. Was macht die Energie?', werte: { paar: h2, r: 45 }, beobachtung: 'Sie steigt steil an. Die Kerne stoßen sich ab und treiben die Atome wieder auseinander.' }
+  - { titel: 'Dreifach verbunden', auftrag: 'Vergleiche Stickstoff mit Fluor. Welche Mulde ist tiefer?', werte: { paar: n2, r: 110 }, beobachtung: 'Stickstoff: 945 gegen 159 kJ/mol. Drei gemeinsame Paare halten fast sechsmal so fest wie das eine bei Fluor.' }
+  - { titel: 'Bindungslängen messen', sim: molekuel, auftrag: 'Tippe in Ethen die Bindung zwischen den Kohlenstoffatomen an und lies die Länge ab. Mach dasselbe bei Ethan.', werte: { molekuel: ethen, stil: kugelstab }, beobachtung: 'Die Doppelbindung im Ethen ist kürzer als die Einfachbindung im Ethan, etwa 133 gegen 151 pm.' }
+quiz:
+  - frage: Was hält die Atome in einer Atombindung zusammen?
+    grad: 1
+    antworten: [{ t: 'Gemeinsame Elektronen, die von beiden Kernen angezogen werden', richtig: true, weil: 'Sie halten sich vor allem zwischen den Kernen auf.' }, { t: 'Die Schwerkraft', weil: 'Zwischen Atomen ist sie unvorstellbar viel schwächer als die elektrische Anziehung.' }, { t: 'Entgegengesetzt geladene Ionen', weil: 'Das ist die Ionenbindung.' }]
+  - frage: Was passiert, wenn zwei Wasserstoffatome ein Molekül bilden?
+    grad: 1
+    antworten: [{ t: 'Energie wird frei', richtig: true, weil: 'Das Molekül hat weniger Energie als die getrennten Atome.' }, { t: 'Energie wird verbraucht', weil: 'Energie kostet nur das Trennen.' }, { t: 'Die Energie bleibt gleich', weil: 'Dann gäbe es keinen Grund, zusammenzubleiben.' }]
+  - frage: Schätze $\Delta H$ für $\mathrm{H_2 + F_2 \rightarrow 2\,HF}$ mit H₂ 436, F₂ 159 und HF 570 kJ/mol.
+    grad: 2
+    ergebnis: -545
+    einheit: kJ
+    toleranz: 0.01
+    weil: '$436 + 159 - 2 \cdot 570 = -545$. Die Reaktion setzt sehr viel Wärme frei.'
+  - frage: Warum gibt es kein stabiles Molekül $\mathrm{He_2}$ mit normaler Bindung?
+    grad: 3
+    antworten: [{ t: 'Auch das antibindende Orbital wäre voll besetzt', richtig: true, weil: 'Es hebt die Wirkung des bindenden Orbitals mehr als auf.' }, { t: 'Helium hat keine Elektronen', weil: 'Es hat zwei. Sie füllen die erste Schale.' }, { t: 'Heliumkerne stoßen sich nicht ab', weil: 'Doch, sie sind sogar zweifach positiv.' }]
+quellen:
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 7: Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'NIST Chemistry WebBook', url: 'https://webbook.nist.gov/chemistry/', hinweis: 'Bindungslängen und Energien zweiatomiger Moleküle.' }
+  - { titel: 'IUPAC Gold Book', url: 'https://goldbook.iupac.org/', hinweis: 'Definition von covalent bond, englisch.' }
+verbindungen: [{ zu: lewis-formeln, warum: 'So zeichnest du die Elektronenpaare.' }, { zu: polare-bindung, warum: 'Wenn ungleich geteilt wird.' }, { zu: molekuelgeometrie, warum: 'In welche Richtung Bindungen zeigen.' }, { zu: energie-waerme, warum: 'Aus Bindungsenergien wird Reaktionswärme.' }]

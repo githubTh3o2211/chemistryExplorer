@@ -1,0 +1,93 @@
+id: ph-wert
+titel: Der pH-Wert
+bereich: saeuren-basen
+grad: 2
+teaser: Verdünne Säuren und Laugen und sieh zu, wie Farbe und Zahl sich ändern.
+stichworte: [pH, pOH, Logarithmus, Indikator, sauer, basisch, neutral, Oxoniumion, Hydroxidion, Ionenprodukt, Verdünnung, Rotkohl, Aktivität]
+fragen: ['Wie sauer ist Cola?', 'Was bedeutet pH 7?', 'Warum ändert Rotkohl seine Farbe?', 'Kann der pH-Wert negativ sein?', 'Was ist der pOH-Wert?']
+personen: [{ name: 'Søren Sørensen', rolle: 'Führte 1909 im Labor der Carlsberg-Brauerei die pH-Skala ein.' }]
+simulationen: [{ id: ph, titel: 'pH-Simulator' }]
+was: |
+  Der pH-Wert sagt mit einer einzigen Zahl, wie sauer oder basisch eine Lösung ist. Unter 7 ist sie sauer, bei 7 neutral, darüber basisch. Wähle eine Lösung, verdünne sie und wechsle den Indikator. Achte darauf, wie sich die roten und blauen Ionen verschieben.
+warum: |
+  In jeder wässrigen Lösung gibt es zwei Sorten Ionen: $\mathrm{H_3O^+}$ macht sauer, $\mathrm{OH^-}$ macht basisch. Sind von einer Sorte viele da, gibt es von der anderen wenige.
+  Die Konzentrationen unterscheiden sich um viele Zehnerpotenzen. Deshalb schreibt man nur die Hochzahl auf. Sind es $10^{-3}$ mol/L Oxoniumionen, ist der pH-Wert 3. **Ein pH-Schritt bedeutet Faktor zehn.** Eine Lösung mit pH 3 enthält hundertmal so viele Oxoniumionen wie eine mit pH 5.
+vorstellung: |
+  Die Skala funktioniert wie die Stockwerke eines Hauses, bei dem in jedem Stock nach unten zehnmal so viele Leute wohnen. Vom siebten in den dritten Stock ist es nicht vier Leute mehr, sondern 10 · 10 · 10 · 10, also zehntausendmal so viele.
+alltag: |
+  - Magensaft liegt bei etwa 1,5, Zitronensaft und Cola zwischen 2 und 3.
+  - Rotkohl ist mit Essig rot und mit Natron blau. Sein Farbstoff ist ein Indikator.
+  - Blut hat ziemlich genau 7,4. Schon 0,3 daneben ist gefährlich.
+  - Auch sauberer Regen ist mit etwa 5,6 leicht sauer, weil er Kohlenstoffdioxid aus der Luft löst.
+wissenschaft: |
+  Wasser reagiert mit sich selbst: $\mathrm{2\,H_2O \rightleftharpoons H_3O^+ + OH^-}$. Diese Eigenprotolyse führt zum **Ionenprodukt** $K_W = c(\mathrm{H_3O^+}) \cdot c(\mathrm{OH^-}) = 10^{-14}\ \mathrm{mol^2/L^2}$ bei 25 °C. Daraus folgt $\mathrm{pH} + \mathrm{pOH} = 14$. In heißem Wasser ist $K_W$ größer. Neutrales Wasser hat bei 100 °C etwa pH 6,1.
+  Die genaue Definition verwendet die **Aktivität** $a$, also die wirksame Konzentration: $\mathrm{pH} = -\lg a(\mathrm{H^+})$. In verdünnten Lösungen ist sie fast gleich der Konzentration. Ab etwa 0,1 mol/L behindern sich die Ionen merklich, dann weicht die Schulformel ab.
+  Verdünnt man eine **starke** Säure auf das Zehnfache, steigt der pH-Wert um 1. Bei einer **schwachen** Säure steigt er nur um etwa 0,5, weil weitere Säureteilchen ihr Proton abgeben. Über 7 kommt man durch Verdünnen einer Säure nie, denn die Oxoniumionen aus dem Wasser bleiben. Werte unter 0 und über 14 sind möglich, aber selten.
+formeln:
+  - id: ph-definition
+    name: pH-Wert
+    latex: '\mathrm{pH} = -\lg \frac{c(\mathrm{H_3O^+})}{1\ \mathrm{mol/L}}'
+    aussage: Der negative Zehnerlogarithmus der Oxoniumionen-Konzentration.
+    variablen:
+      - { s: '\mathrm{pH}', name: 'pH-Wert' }
+      - { s: 'c(\mathrm{H_3O^+})', name: 'Konzentration der Oxoniumionen', einheit: 'mol/L', key: h, wert: 0.001 }
+    rechner: { ausdruck: '-lg(h)', s: '\mathrm{pH}', einheit: 'ohne Einheit' }
+    gueltig: 'Schulformel für verdünnte Lösungen bis etwa 0,1 mol/L. Exakt definiert ist $\mathrm{pH} = -\lg a(\mathrm{H^+})$ mit der Aktivität. Gemessen wird er im Vergleich zu Pufferlösungen mit festgelegtem Wert.'
+    beispiel: 'Bei 0,001 mol/L ist $\mathrm{pH} = -\lg 10^{-3} = 3$.'
+  - id: poh-wert
+    name: pH und pOH
+    latex: '\mathrm{pH} + \mathrm{pOH} = 14'
+    aussage: Steigt der eine, sinkt der andere um denselben Betrag.
+    variablen:
+      - { s: '\mathrm{pH}', name: 'pH-Wert' }
+      - { s: '\mathrm{pOH}', name: 'Dasselbe für Hydroxidionen, $-\lg c(\mathrm{OH^-})$', key: p, wert: 2 }
+    rechner: { ausdruck: '14-p', s: '\mathrm{pH}', einheit: 'ohne Einheit' }
+    gueltig: 'In Wasser bei 25 °C. Genau genommen steht rechts $\mathrm{p}K_W$, der mit steigender Temperatur kleiner wird.'
+    beispiel: 'Natronlauge mit 0,01 mol/L hat pOH 2 und damit pH 12.'
+  - id: ph-verduennung
+    name: Starke Säure verdünnen
+    latex: '\mathrm{pH}_\mathrm{neu} = \mathrm{pH}_\mathrm{alt} + \lg f'
+    aussage: Zehnfaches Volumen heißt ein pH-Schritt mehr.
+    variablen:
+      - { s: '\mathrm{pH}_\mathrm{alt}', name: 'pH-Wert vor dem Verdünnen', key: a, wert: 1 }
+      - { s: 'f', name: 'Verdünnungsfaktor, neues durch altes Volumen', key: f, wert: 100 }
+      - { s: '\mathrm{pH}_\mathrm{neu}', name: 'pH-Wert nach dem Verdünnen' }
+    rechner: { ausdruck: 'a+lg(f)', s: '\mathrm{pH}_\mathrm{neu}', einheit: 'ohne Einheit' }
+    gueltig: Nur für starke Säuren und nur, solange das Ergebnis deutlich unter 7 bleibt. Für schwache Säuren und nahe 7 muss man die Ionen aus Säure und Wasser zusammen betrachten.
+    beispiel: 'Salzsäure mit pH 1 hat nach hundertfacher Verdünnung pH 3.'
+fehler:
+  - { falsch: 'pH 4 ist doppelt so sauer wie pH 8.', richtig: 'Die Skala ist logarithmisch. Bei pH 4 sind es zehntausendmal so viele Oxoniumionen wie bei pH 8.' }
+  - { falsch: 'Bei pH 7 gibt es keine Ionen.', richtig: 'Es sind gleich viele $\mathrm{H_3O^+}$ und $\mathrm{OH^-}$ da, je $10^{-7}$ mol/L.' }
+  - { falsch: 'Verdünnt man Säure lange genug, wird sie basisch.', richtig: 'Der pH-Wert nähert sich 7 und bleibt knapp darunter.' }
+gefahr: Lösungen mit sehr kleinem oder sehr großem pH-Wert verätzen Haut und Augen. Laugen sind besonders tückisch, weil man die Verätzung oft erst spät spürt.
+versuche:
+  - { titel: 'Starke Säure verdünnen', auftrag: 'Verdünne in Schritten auf das Zehnfache. Wie ändert sich der pH-Wert?', werte: { probe: salzsaeure, verd: 2, ind: universal }, beobachtung: 'Er steigt bei jedem Schritt um genau 1. Hier ist es bei hundertfacher Verdünnung pH 3.' }
+  - { titel: 'Schwache Säure verdünnen', auftrag: 'Mach dasselbe mit Essig. Sind die Schritte gleich groß?', werte: { probe: essig, verd: 2, ind: universal }, beobachtung: 'Nein. Von 2,4 geht es nur auf 3,4. Pro Zehnerschritt sind es etwa 0,5, weil weitere Moleküle ihr Proton abgeben.' }
+  - { titel: 'Die Grenze', auftrag: 'Salzsäure, zehnmillionenfach verdünnt. Ist der pH-Wert jetzt 8?', werte: { probe: salzsaeure, verd: 7, ind: bromthymolblau }, beobachtung: 'Er liegt bei 6,98. Die Ionen aus dem Wasser selbst bestimmen jetzt den Wert.' }
+  - { titel: 'Rotkohl als Indikator', auftrag: 'Vergleiche die Farbe bei Natron, Essig und Natronlauge.', werte: { probe: natron, verd: 0, ind: rotkohl }, beobachtung: 'Natron mit pH 8,3 färbt bläulich, Essig rot, Natronlauge gelbgrün. Der Farbstoff ändert mit dem pH-Wert seinen Bau.' }
+quiz:
+  - frage: 'Eine Lösung hat pH 9. Was ist sie?'
+    grad: 1
+    antworten: [{ t: 'Basisch', richtig: true, weil: 'Über 7 überwiegen die Hydroxidionen.' }, { t: 'Sauer', weil: 'Sauer ist alles unter 7.' }, { t: 'Neutral', weil: 'Neutral ist bei 25 °C nur pH 7.' }]
+  - frage: 'Wie groß ist der pH-Wert von Salzsäure mit 0,01 mol/L?'
+    grad: 1
+    ergebnis: 2
+    einheit: 'ohne Einheit'
+    weil: 'Eine starke Säure gibt alle Protonen ab. $-\lg 0{,}01 = 2$.'
+  - frage: 'Wie viel mal mehr Oxoniumionen enthält eine Lösung mit pH 2 als eine mit pH 5?'
+    grad: 2
+    ergebnis: 1000
+    einheit: '-mal'
+    weil: 'Drei pH-Schritte: $10^3 = 1000$.'
+  - frage: 'Welchen pH-Wert hat Natronlauge mit 0,001 mol/L?'
+    grad: 2
+    ergebnis: 11
+    einheit: 'ohne Einheit'
+    weil: 'pOH ist 3, also $14 - 3 = 11$.'
+  - frage: 'Reines Wasser hat bei 100 °C etwa pH 6,1. Ist es dann sauer?'
+    grad: 3
+    antworten: [{ t: 'Nein, es ist neutral', richtig: true, weil: 'Es gibt weiter gleich viele $\mathrm{H_3O^+}$ und $\mathrm{OH^-}$. Nur der Neutralpunkt hat sich verschoben.' }, { t: 'Ja, denn der Wert ist kleiner als 7', weil: 'Die 7 gilt nur bei 25 °C als neutral.' }, { t: 'Ja, weil Hydroxidionen verdampfen', weil: 'Ionen verdampfen nicht. Beide Sorten werden sogar mehr.' }]
+quellen:
+  - { titel: 'IUPAC Gold Book: pH', url: 'https://goldbook.iupac.org/terms/view/P04524', hinweis: 'Exakte Definition über die Aktivität.' }
+  - { titel: 'OpenStax Chemistry 2e, Kapitel 14: Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction', hinweis: 'Englisch, frei zugänglich.' }
+verbindungen: [{ zu: saeuren-und-basen, warum: 'Woher die Oxoniumionen kommen.' }, { zu: neutralisation, warum: 'Der Weg zu pH 7.' }, { zu: puffer, warum: 'Wie Blut seinen pH-Wert festhält.' }, { zu: konzentration, warum: 'Mol pro Liter und Verdünnung.' }]
